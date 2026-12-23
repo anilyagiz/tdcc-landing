@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#e6e9e8" />
+  <meta name="theme-color" content="#f1f3f3" />
   <meta name="color-scheme" content="light" />
   <title>GPU Marketplace | The Decentralized Compute Company</title>
   <meta name="description" content="Rent GPUs from data centers, micro-clusters, and independent hosts on the TDCC network, or list your own GPU in two minutes. Free to list, no card needed to request." />
@@ -14,7 +14,7 @@
   <meta property="og:title" content="TDCC GPU Marketplace" />
   <meta property="og:description" content="Rent a GPU, or pay for the result. One account, the same hosts, reputation from verified work." />
   <meta property="og:url" content="https://decentralizedcompute.company/marketplace.html" />
-  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v3.jpg" />
+  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v4.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@computecompany" />
   <link rel="stylesheet" href="/styles/site.css" />
@@ -42,7 +42,7 @@
     .summary.launch > div:not(.launch-note) { display: none; }
     .summary.launch > .launch-note { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; padding: clamp(24px, 3vw, 36px); border-radius: 14px; background: var(--surface); }
     .launch-note .eyebrow { grid-column: 1; margin: 0; color: var(--ok); }
-    .launch-note h2 { grid-column: 1; font-family: var(--sans); font-weight: 700; color: var(--text); font-size: clamp(26px, 2.8vw, 36px); line-height: 1.1; letter-spacing: -.02em; }
+    .launch-note h2 { grid-column: 1; font-family: var(--sans); font-weight: 500; color: var(--text); font-size: clamp(26px, 2.8vw, 36px); line-height: 1.1; letter-spacing: -.02em; }
     .launch-note p:not(.eyebrow) { grid-column: 1; max-width: 60ch; color: var(--body); font-size: 15px; }
     .launch-note .btn { grid-column: 2; grid-row: 1 / span 3; }
     @media (max-width: 760px) { .summary.launch > .launch-note { grid-template-columns: minmax(0, 1fr); } .launch-note .btn { grid-column: 1; grid-row: auto; margin-top: 12px; justify-self: start; } }
@@ -120,7 +120,7 @@
     .open .scrim { opacity: 1; pointer-events: auto; }
     .open .drawer { transform: none; }
     .d-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 22px 24px; border-bottom: 1px solid var(--line); }
-    .d-head h2 { font-family: var(--sans); font-weight: 700; color: var(--text); font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
+    .d-head h2 { font-family: var(--sans); font-weight: 500; color: var(--text); font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
     .d-head p { margin-top: 6px; color: var(--muted); font-size: 14px; }
     .x { width: 38px; height: 38px; flex: none; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 18px; cursor: pointer; }
     .x:hover { border-color: var(--line-2); }
@@ -169,7 +169,7 @@
     .term .tl.dim { color: var(--night-muted); }
     .term .caret { background: var(--hot); }
     .form { display: grid; gap: 14px; padding: 28px; border-radius: 14px; background: var(--surface); }
-    .form h3 { color: var(--text); font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+    .form h3 { color: var(--text); font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
     .form label { display: grid; gap: 6px; color: var(--text); font-size: 14px; font-weight: 500; }
     .form .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
     .form small { color: var(--muted); font-size: 14px; font-weight: 400; }
@@ -207,7 +207,7 @@
     .d-desc { margin-top: 12px; color: var(--body); font-size: 14px; white-space: pre-line; }
     .d-desc code { font-family: var(--mono); font-size: .86em; }
     .done { display: grid; gap: 12px; padding: 28px; border: 1px solid var(--ok-wash); border-radius: 14px; background: linear-gradient(160deg, var(--hot-wash), var(--surface) 70%); }
-    .done h3 { font-family: var(--sans); font-weight: 700; color: var(--text); font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
+    .done h3 { font-family: var(--sans); font-weight: 500; color: var(--text); font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
     .done p { color: var(--body); font-size: 14.5px; }
   </style>
 </head>
@@ -255,9 +255,9 @@
   <!-- /chrome:nav -->
 
   <main id="content">
-    <section class="page-head m-head" data-field>
+    <section class="page-head night m-head" data-scene3d="gpu">
       <div class="stage" aria-hidden="true"></div>
-      <div class="chap" data-scene="gpu" data-theme="cold"><div class="wrap">
+      <div><div class="wrap">
         <div>
           <div>
             <p class="eyebrow">GPU marketplace</p>
@@ -849,6 +849,6 @@
       });
     })();
   </script>
-  <script src="/js/field.js"></script>
+  <script src="/js/scene.js"></script>
 </body>
 </html>

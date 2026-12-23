@@ -3,8 +3,8 @@
   "short_name": "TDCC",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#e6e9e8",
-  "theme_color": "#e6e9e8",
+  "background_color": "#f1f3f3",
+  "theme_color": "#f1f3f3",
   "icons": [
     {
       "src": "/assets/icon-192.png",

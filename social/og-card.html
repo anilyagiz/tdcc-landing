@@ -6,11 +6,12 @@
 <link rel="stylesheet" href="/styles/site.css" />
 <style>
   /* Link preview (og:image / twitter:image), 1200x630, in the site's design.
-     Render with `node social/render-og.mjs` -> assets/og-image-v3.jpg. */
-  .page-head[data-field] { height: 630px; min-height: 630px; }
-  .copy { position: absolute; left: 56px; top: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 26px; height: 630px; }
-  .copy h1 { max-width: 9.5ch; font-size: 88px; }
-  .copy p { max-width: 26ch; font-size: 25px; line-height: 1.35; }
+     Render with `node social/render-og.mjs` -> assets/og-image-v4.jpg. */
+  .card { height: 630px; margin: 0; border-radius: 0; }
+  .copy { position: absolute; left: 60px; top: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px; height: 630px; }
+  .copy h1 { max-width: 12ch; font-size: 76px; }
+  .copy p { max-width: 27ch; color: #c3cccd; font-size: 26px; line-height: 1.35; }
+  .copy .brand { color: var(--night-text); }
   .copy .brand svg { width: 60px; height: 40px; }
   .copy .brand-name { font-size: 34px; }
 </style>
@@ -32,9 +33,9 @@
         <rect x="59.5" y="57" width="5" height="5" /><rect x="47" y="27" width="4" height="4" /><rect x="73" y="27" width="4" height="4" />
       </g>
     </symbol></svg>
-<header class="page-head" data-field><div class="stage"></div><div class="chap" data-scene="globe" data-theme="cold"></div></header>
+<div class="night card" data-scene3d="hall" data-cell="5"><div class="stage"></div>
 <div class="copy"><span class="brand"><svg><use href="#mark" /></svg><span class="brand-name">tdcc</span></span>
-<h1 class="display">Every GPU on Earth, working as one.</h1><p>Chat, an API, GPUs by the hour, and jobs checked before you pay.</p></div>
-<script src="/js/field.js"></script>
+<h1 class="display">The world&rsquo;s idle GPUs, ready for your work.</h1><p>Rent by the hour, chat by the token, or pay for checked results.</p></div></div>
+<script src="/js/scene.js"></script>
 </body>
 </html>

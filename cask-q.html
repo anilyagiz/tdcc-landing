@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#e6e9e8" />
+  <meta name="theme-color" content="#f1f3f3" />
   <meta name="color-scheme" content="light" />
   <meta name="robots" content="index,follow" />
   <title>CASK-Q: Joint Query–Key Quantization | TDCC Research</title>
@@ -71,7 +71,7 @@
     .fig-box .table-wrap { border: 0; border-radius: 0; box-shadow: none; }
     .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; background: var(--surface); }
     .chart { padding: 18px 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--sunk); }
-    .chart h3.chart-t { margin: 0 0 16px; color: var(--text); font-size: 14px; font-weight: 600; }
+    .chart h3.chart-t { margin: 0 0 16px; color: var(--text); font-size: 14px; font-weight: 500; }
     .bars { display: grid; gap: 12px; }
     .bar-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 4px 12px; align-items: center; font-size: 14px; line-height: 1.3; }
     .bar-row .lbl { color: var(--body); }
@@ -97,7 +97,7 @@
     .steps { display: grid; gap: 12px; margin-top: 1.6em; }
     .step { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 10px 24px; padding: 22px 24px; border-radius: var(--radius); background: var(--surface); }
     .step .n { align-self: start; justify-self: start; padding: 3px 10px; border: 1px solid var(--hot-wash); border-radius: 6px; background: var(--hot-wash); color: var(--hot-ink); font-size: 14px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
-    .step h3 { margin: 0; color: var(--text); font-family: var(--sans); font-size: 22px; font-weight: 700; line-height: 1.2; }
+    .step h3 { margin: 0; color: var(--text); font-family: var(--sans); font-size: 22px; font-weight: 500; line-height: 1.2; }
     .step p { margin-top: 8px; color: var(--body); font-size: 15.5px; line-height: 1.65; }
     @media (max-width: 600px) { .step { grid-template-columns: minmax(0, 1fr); padding: 18px; } }
     .formula { margin: 0; padding: 20px; overflow-x: auto; color: var(--text); font-family: var(--mono); font-size: 14px; line-height: 1.7; white-space: nowrap; }
@@ -185,9 +185,9 @@
   </header>
   <!-- /chrome:nav -->
   <main id="content">
-    <header class="page-head" data-field>
+    <header class="page-head night" data-scene3d="bits">
       <div class="stage" aria-hidden="true"></div>
-      <div class="chap" data-scene="lattice" data-theme="cold"><div class="wrap">
+      <div><div class="wrap">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>Research</span><span>CASK-Q</span></nav>
           <p class="eyebrow"><span class="new">● New paper</span> · Oct 12, 2026 · Quantization</p>
@@ -403,6 +403,6 @@
   </script>
   <script src="/js/market.js"></script>
   <script src="/js/site.js"></script>
-  <script src="/js/field.js"></script>
+  <script src="/js/scene.js"></script>
 </body>
 </html>

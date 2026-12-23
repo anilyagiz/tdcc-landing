@@ -1,4 +1,4 @@
-// Renders the link preview card to assets/og-image-v3.jpg (1200x630, ~180 KB
+// Renders the link preview card to assets/og-image-v4.jpg (1200x630, ~180 KB
 // so WhatsApp and others that cap preview size still show it).
 // Usage: node social/render-og.mjs   (requires playwright, and the site served
 // at http://localhost:8787, e.g. with `npm run dev:e2e`; set BASE to change it)
@@ -14,5 +14,5 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, dev
 await page.goto((process.env.BASE || 'http://localhost:8787') + '/social/og-card.html', { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(2500);
-await page.screenshot({ path: path.join(here, '..', 'assets', 'og-image-v3.jpg'), type: 'jpeg', quality: 88 });
+await page.screenshot({ path: path.join(here, '..', 'assets', 'og-image-v4.jpg'), type: 'jpeg', quality: 88 });
 await browser.close();

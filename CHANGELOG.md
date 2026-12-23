@@ -6,15 +6,16 @@ All notable landing-site and public desktop-release changes are documented here.
 
 ### Changed
 
-- **Site redesign.** One system on every page: cold aluminium ground, near-black
-  ink, and orange only where something is working. Archivo and JetBrains Mono
+- **Site redesign.** Light pages with dark inset panels, medium-weight type and
+  one accent: orange, for work in progress. Instrument Sans and JetBrains Mono
   are served from `assets/fonts`, so pages no longer call Google Fonts and the
-  content security policy no longer allows it.
-- **Home page rewritten** as one scroll story: the network, renting a GPU, chat
-  and API, checked jobs, and the Exact Core chip, then results, a rent/earn
-  calculator, workloads and an FAQ.
-- `js/field.js` draws the 3D scenes (WebGL2, no dependencies). It shows still
-  scenes for reduced motion and plain pages where WebGL2 is missing.
+  content security policy no longer allows it. The logo is unchanged.
+- **Home page rewritten** around working product views: a rental request, a
+  chat billed by the token, a job that is checked before it is paid, an
+  earnings estimate and an FAQ.
+- `js/scene.js` renders lit 3D scenes (WebGL2, no dependencies) as a live dot
+  matrix that reacts to the pointer, clicks and scrolling. It shows a still
+  frame for reduced motion and a plain dark panel where WebGL2 is missing.
 - Payment copy follows the code: the balance is topped up with USDC on Solana,
   not by card.
 - The marketplace no longer promises October 31 when the API is unavailable.

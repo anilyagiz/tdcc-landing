@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#e6e9e8" />
+  <meta name="theme-color" content="#f1f3f3" />
   <meta name="color-scheme" content="light" />
   <title>Litepaper | The Decentralized Compute Company</title>
   <meta name="description" content="TDCC Litepaper: a verified execution layer connecting AI companies, data centers, and independent GPU capacity." />
@@ -17,7 +17,7 @@
     .lp-sec > * + * { margin-top: 1.1em; }
     .lp-sec > .lp-k { display: inline-flex; align-items: center; gap: 10px; margin: 0; color: var(--muted); font-size: 14px; font-weight: 500; line-height: 1.4; }
     .lp-k b { display: inline-grid; place-items: center; min-width: 32px; height: 26px; padding: 0 8px; border-radius: 6px; background: var(--text); color: #fff; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .lp-sec > h2 { margin-top: 14px; max-width: 22ch; font-family: var(--sans); font-weight: 700; color: var(--text); font-size: clamp(28px, 3vw, 38px); line-height: 1.15; }
+    .lp-sec > h2 { margin-top: 14px; max-width: 22ch; font-family: var(--sans); font-weight: 500; color: var(--text); font-size: clamp(28px, 3vw, 38px); line-height: 1.15; }
     .lp-sec > .lp-body { margin-top: 20px; }
     .lp-sec > .grid, .lp-sec > .lp-flow, .lp-sec > .lp-road, .lp-sec > .lp-stats, .lp-sec > .lp-split { margin-top: 32px; }
     .lp-sec > .callout { margin-top: 28px; }
@@ -33,14 +33,14 @@
     .prose .lp-flow { list-style: none; padding: 0; display: grid; gap: 12px; }
     .prose .lp-flow li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; margin: 0; padding: 20px 22px; border-radius: 14px; background: var(--surface); }
     .lp-flow .n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--hot-wash); border: 1px solid var(--ok-wash); color: var(--hot-ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .prose .lp-flow h3 { margin: 0; color: var(--text); font-size: 18px; font-weight: 600; line-height: 1.3; }
+    .prose .lp-flow h3 { margin: 0; color: var(--text); font-size: 18px; font-weight: 500; line-height: 1.3; }
     .lp-flow p { margin-top: 4px; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
 
     /* roadmap */
     .prose .lp-road { list-style: none; padding: 0; display: grid; gap: 12px; }
     .prose .lp-road li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; margin: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--sunk); }
     .lp-road .ph { align-self: start; justify-self: start; display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 14px; font-weight: 500; white-space: nowrap; }
-    .prose .lp-road h3 { margin: 0; color: var(--text); font-size: 18px; font-weight: 600; line-height: 1.3; }
+    .prose .lp-road h3 { margin: 0; color: var(--text); font-size: 18px; font-weight: 500; line-height: 1.3; }
     .lp-road p { margin-top: 6px; color: var(--body); font-size: 15.5px; line-height: 1.65; }
 
     /* capital stats */
@@ -52,7 +52,7 @@
     /* risks and principles */
     .lp-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .lp-split > div { padding: 24px; border-radius: 14px; background: var(--surface); }
-    .lp-split h3 { margin: 0 0 12px !important; color: var(--text) !important; font-size: 15px !important; font-weight: 600 !important; }
+    .lp-split h3 { margin: 0 0 12px !important; color: var(--text) !important; font-size: 15px !important; font-weight: 500 !important; }
     .lp-split ul { margin: 0; padding-left: 1.1em; font-size: 15.5px; line-height: 1.6; }
     .lp-split li + li { margin-top: .4em; }
 
@@ -110,9 +110,9 @@
   <!-- /chrome:nav -->
 
   <main id="content">
-    <header class="page-head" data-field>
+    <header class="page-head night" data-scene3d="hall">
       <div class="stage" aria-hidden="true"></div>
-      <div class="chap" data-scene="rack" data-theme="cold"><div class="wrap">
+      <div><div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>Litepaper</span></nav>
         <h1 class="display">The compute layer for AI.</h1>
         <p class="lede">TDCC connects AI companies with data centers and GPUs so they can train, fine-tune, and run models without managing every machine themselves.</p>
@@ -272,6 +272,6 @@
   <!-- /chrome:footer -->
   <script src="/js/market.js"></script>
   <script src="/js/site.js"></script>
-  <script src="/js/field.js"></script>
+  <script src="/js/scene.js"></script>
 </body>
 </html>

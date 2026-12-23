@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#e6e9e8" />
+  <meta name="theme-color" content="#f1f3f3" />
   <meta name="color-scheme" content="light" />
   <title>Introducing TDCC Exact Core | The Decentralized Compute Company</title>
   <meta name="description" content="TDCC Exact Core is an open-source AI chip, built on openTPU, whose every answer anyone can re-check on a laptop. A Solana market pays honest providers and slashes cheaters." />
@@ -14,7 +14,7 @@
   <meta property="og:title" content="Introducing TDCC Exact Core" />
   <meta property="og:description" content="An AI chip whose every answer anyone can re-check, and a Solana market to rent it." />
   <meta property="og:url" content="https://decentralizedcompute.company/exact-core.html" />
-  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v3.jpg" />
+  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v4.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@computecompany" />
   <link rel="stylesheet" href="/styles/site.css" />
@@ -48,7 +48,7 @@
     /* body text blocks */
     .text { color: var(--body); font-size: 17px; line-height: 1.75; max-width: 66ch; }
     .text > * + * { margin-top: 1.1em; }
-    .text h3 { color: var(--text); font-family: var(--sans); font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; }
+    .text h3 { color: var(--text); font-family: var(--sans); font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; }
     .text code, .card code, figcaption code { padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--sunk); color: var(--text); font-family: var(--mono); font-size: .84em; overflow-wrap: anywhere; }
     .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); align-items: start; }
     sup a { margin-left: 2px; color: var(--hot); font-family: var(--mono); font-size: .7em; }
@@ -111,7 +111,7 @@
 
     /* ---------- footnotes ---------- */
     .notes { margin-top: clamp(48px, 6vw, 72px); padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sunk); }
-    .notes h3 { margin-bottom: 12px; color: var(--text); font-size: 14px; font-weight: 600; }
+    .notes h3 { margin-bottom: 12px; color: var(--text); font-size: 14px; font-weight: 500; }
     .notes ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 80ch; }
     .notes li + li { margin-top: 8px; }
     .notes li::marker { color: var(--text); font-family: var(--mono); font-size: 13px; }
@@ -185,9 +185,9 @@
   <!-- /chrome:nav -->
 
   <main id="content">
-    <header class="page-head on-night" data-field>
+    <header class="page-head night" data-scene3d="die">
       <div class="stage" aria-hidden="true"></div>
-      <div class="chap" data-scene="chip" data-theme="night"><div class="wrap">
+      <div><div class="wrap">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>Exact Core</span></nav>
           <p class="eyebrow">Announcement · Hardware · Open source</p>
@@ -444,6 +444,6 @@
 
   <script src="/js/market.js"></script>
   <script src="/js/site.js"></script>
-  <script src="/js/field.js"></script>
+  <script src="/js/scene.js"></script>
 </body>
 </html>
