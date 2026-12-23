@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#e6e9e8" />
   <meta name="color-scheme" content="light" />
   <meta name="robots" content="index,follow" />
   <title>Two Laptops, One Faster Stream | TDCC Engineering Note</title>
@@ -14,12 +14,12 @@
   <meta property="og:title" content="Two Laptops, One Faster Stream" />
   <meta property="og:description" content="An internal TDCC benchmark: two compact laptops, one Qwen 3.8 27B workload, and 80 tok/s without changing model weights or intended output behavior." />
   <meta property="og:url" content="https://decentralizedcompute.company/two-laptops-80-tps.html" />
-  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v2.jpg" />
+  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v3.jpg" />
   <meta property="article:published_time" content="2026-09-02" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Two Laptops, One Faster Stream" />
   <meta name="twitter:description" content="An internal TDCC benchmark: two compact laptops, one Qwen 3.8 27B workload, and 80 tok/s without changing model weights or intended output behavior." />
-  <meta name="twitter:image" content="https://decentralizedcompute.company/assets/og-image-v2.jpg" />
+  <meta name="twitter:image" content="https://decentralizedcompute.company/assets/og-image-v3.jpg" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles/site.css" />
   <style>
@@ -30,25 +30,25 @@
     .hero-fig .scroll { overflow-x: auto; }
     .topology { width: 100%; height: auto; }
     .topology .guide { fill: none; stroke: var(--line-2); stroke-width: 1.2; }
-    .topology .dashed { fill: none; stroke: var(--blue); stroke-width: 1.4; stroke-dasharray: 4 6; }
+    .topology .dashed { fill: none; stroke: var(--hot); stroke-width: 1.4; stroke-dasharray: 4 6; }
     .topology .device { fill: #fff; stroke: var(--line-2); stroke-width: 1; }
-    .topology .device-screen { fill: var(--bg-2); stroke: var(--line); stroke-width: 1; }
+    .topology .device-screen { fill: var(--sunk); stroke: var(--line); stroke-width: 1; }
     .topology .device-base { stroke: var(--line-2); stroke-width: 3; stroke-linecap: round; }
-    .topology .model { fill: rgba(47, 124, 246, .05); stroke: rgba(47, 124, 246, .35); stroke-width: 1; }
-    .topology .result { fill: var(--heading); }
-    .topology .node-title { fill: var(--heading); font-family: var(--serif); font-weight: 700; font-size: 19px; }
-    .topology .node-copy { fill: var(--muted); font-family: var(--sans); font-size: 12px; }
-    .topology .mono { fill: var(--muted); font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: .08em; }
-    .topology .mono.accent { fill: var(--blue); }
-    .topology .mono.ink { fill: var(--lime); }
-    .topology .screen-copy { fill: var(--body); font-family: var(--sans); font-size: 11px; }
-    .topology .result-label { fill: #fff; font-family: var(--serif); font-weight: 700; font-size: 19px; }
-    .topology .result-copy { fill: rgba(255, 255, 255, .7); font-family: var(--sans); font-size: 11px; }
+    .topology .model { fill: rgba(242, 65, 12, .05); stroke: rgba(242, 65, 12, .35); stroke-width: 1; }
+    .topology .result { fill: var(--text); }
+    .topology .node-title { fill: var(--text); font-family: var(--sans); font-weight: 700; font-size: 19px; }
+    .topology .node-copy { fill: var(--muted); font-family: var(--sans); font-size: 14px; }
+    .topology .mono { fill: var(--muted); font-family: var(--sans); font-size: 13px; font-weight: 600; }
+    .topology .mono.accent { fill: var(--hot); }
+    .topology .mono.ink { fill: var(--hot); }
+    .topology .screen-copy { fill: var(--body); font-family: var(--sans); font-size: 14px; }
+    .topology .result-label { fill: #fff; font-family: var(--sans); font-weight: 700; font-size: 19px; }
+    .topology .result-copy { fill: var(--surface); font-family: var(--sans); font-size: 14px; }
     .topology .spark { fill: var(--ok); }
     .chart-scroll { overflow-x: auto; }
     @media (max-width: 760px) { .topology { min-width: 640px; } }
     @media (max-width: 600px) {
-      svg.perf .axis, svg.perf .bar-sub { font-size: 22px; letter-spacing: .04em; }
+      svg.perf .axis, svg.perf .bar-sub { font-size: 22px; }
       svg.perf .bar-label { font-size: 38px; }
       svg.perf .delta { font-size: 40px; }
       svg.perf .delta-sub { display: none; }
@@ -57,45 +57,45 @@
 
     /* key numbers */
     .stats { margin: 2em 0; }
-    .grid.stats > div { padding: 22px 20px; background: #fff; box-shadow: var(--shadow); }
+    .grid.stats > div { padding: 22px 20px; background: var(--surface); }
     .stats .stat-n { font-size: clamp(36px, 4vw, 48px); font-variant-numeric: tabular-nums; }
     .stats .stat-n.accent { color: var(--ok); }
-    .stats .stat-l { margin-top: 10px; font-size: 13.5px; line-height: 1.5; }
+    .stats .stat-l { margin-top: 10px; font-size: 14px; line-height: 1.5; }
 
     /* bar chart */
     .chart-intro { padding: 18px 20px 0; color: var(--body); font-size: 15px; line-height: 1.6; }
-    .chart-intro h3 { margin: 0 0 6px; color: var(--heading); font-family: var(--serif); font-size: 22px; font-weight: 700; }
+    .chart-intro h3 { margin: 0 0 6px; color: var(--text); font-family: var(--sans); font-size: 22px; font-weight: 700; }
     .perf { width: 100%; height: auto; }
     .perf .gridline { stroke: var(--line); stroke-width: 1; }
     .perf .baseline { stroke: var(--line-2); stroke-width: 1.2; }
-    .perf .bar-old { fill: #c3cfdc; }
-    .perf .bar-new { fill: var(--heading); }
-    .perf .axis { fill: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-    .perf .bar-label { fill: var(--heading); font-family: var(--serif); font-weight: 700; font-size: 22px; }
-    .perf .bar-sub { fill: var(--muted); font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .08em; }
-    .perf .delta { fill: var(--ok); font-family: var(--serif); font-weight: 700; font-size: 26px; }
-    .perf .delta-sub { fill: var(--muted); font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: .08em; }
+    .perf .bar-old { fill: var(--line-2); }
+    .perf .bar-new { fill: var(--text); }
+    .perf .axis { fill: var(--muted); font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .perf .bar-label { fill: var(--text); font-family: var(--sans); font-weight: 700; font-size: 22px; }
+    .perf .bar-sub { fill: var(--muted); font-family: var(--sans); font-size: 14px; font-weight: 600; }
+    .perf .delta { fill: var(--ok); font-family: var(--sans); font-weight: 700; font-size: 26px; }
+    .perf .delta-sub { fill: var(--muted); font-family: var(--sans); font-size: 14px; font-weight: 600; }
     .perf .arrow { fill: none; stroke: var(--ok); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
     .perf .arrow.dash { stroke-dasharray: 4 6; }
 
     /* the three principles */
     .principles { margin: 2em 0; gap: 12px; }
-    .grid.principles > .principle { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: start; padding: 24px; background: #fff; box-shadow: var(--shadow); }
-    .principle .k { display: inline-flex; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--body); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+    .grid.principles > .principle { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: start; padding: 24px; background: var(--surface); }
+    .principle .k { display: inline-flex; padding: 2px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--sunk); color: var(--body); font-size: 14px; font-weight: 500; white-space: nowrap; }
     .principle svg { width: 100%; height: auto; margin-top: 18px; overflow: visible; }
-    .principle h3 { margin: 0; color: var(--heading); font-family: var(--serif); font-size: 23px; font-weight: 700; line-height: 1.2; }
+    .principle h3 { margin: 0; color: var(--text); font-family: var(--sans); font-size: 23px; font-weight: 700; line-height: 1.2; }
     .principle p { margin-top: 8px; color: var(--body); font-size: 15.5px; line-height: 1.65; }
     .diagram-line { fill: none; stroke: var(--line-2); stroke-width: 1.3; }
-    .diagram-active { fill: none; stroke: var(--blue); stroke-width: 1.6; }
-    .diagram-dot { fill: var(--heading); stroke: #fff; stroke-width: 1; }
-    .diagram-pale { fill: rgba(47, 124, 246, .06); stroke: var(--line-2); stroke-width: 1; }
-    .diagram-text { fill: var(--muted); font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: .08em; }
+    .diagram-active { fill: none; stroke: var(--hot); stroke-width: 1.6; }
+    .diagram-dot { fill: var(--text); stroke: #fff; stroke-width: 1; }
+    .diagram-pale { fill: rgba(242, 65, 12, .06); stroke: var(--line-2); stroke-width: 1; }
+    .diagram-text { fill: var(--muted); font-family: var(--sans); font-size: 14px; font-weight: 600; }
     @media (max-width: 600px) {
       .grid.principles > .principle { grid-template-columns: 1fr; gap: 6px; padding: 20px 18px; }
       .principle svg { max-width: 260px; margin: 14px 0 12px; }
     }
 
-    .pull { margin: 2em 0 0; padding: clamp(24px, 4vw, 40px); border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(140deg, #fbf5ea, #fff 65%); box-shadow: var(--shadow); }
+    .pull { margin: 2em 0 0; padding: clamp(24px, 4vw, 40px); border-radius: 14px; background: var(--surface); }
     .pull .eyebrow { margin-bottom: 16px; }
     .prose .pull blockquote { margin: 0; padding: 0 0 0 22px; font-size: clamp(21px, 2.4vw, 28px); line-height: 1.35; letter-spacing: -.01em; }
 
@@ -140,7 +140,7 @@
         <a href="/exact-core.html">Exact Core</a>
         <a href="/cask-q.html" aria-current="page">Research</a>
         <a href="/team.html">Company</a>
-        <a class="btn solid sm nav-cta" href="/#join">Get started</a>
+        <a class="btn solid sm nav-cta" href="/account.html">Get started</a>
       </nav>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </div>
@@ -148,15 +148,21 @@
   <!-- /chrome:nav -->
 
   <main id="content">
-    <header class="page-head">
-      <div class="wrap">
+    <header class="page-head" data-field>
+      <div class="stage" aria-hidden="true"></div>
+      <div class="chap" data-scene="laptops" data-theme="cold"><div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span><a href="/cask-q.html">Research</a></span><span>Engineering note</span></nav>
         <p class="eyebrow">Internal benchmark · release note</p>
-        <h1 class="display">Two compact laptops. One 27B workload. 80 tokens per second.</h1>
+        <h1 class="display long">Two compact laptops. One 27B workload. 80 tokens per second.</h1>
         <p class="lede">We paired two small machines for a Qwen 3.8 27B workload and moved a roughly 50 tok/s run to 80 tok/s, without changing the model weights or the intended output behavior.</p>
         <div class="page-meta" aria-label="Article details"><span>TDCC engineering</span><span>Performance note</span><span><time datetime="2026-09-02">September 2026</time></span></div>
 
-        <figure class="fig-box hero-fig reveal" aria-labelledby="topology-caption">
+        
+      </div>
+    </div>
+    </header>
+
+    <div class="wrap"><figure class="fig-box hero-fig reveal" aria-labelledby="topology-caption">
           <div class="fig"><span>Diagram 01 · shared generation path</span><b>Two devices, one stream</b></div>
           <div class="scroll">
             <svg class="topology" viewBox="0 0 960 398" role="img" aria-label="A prompt flows to two compact laptops coordinated around one Qwen 3.8 27B workload, then returns as a single token stream.">
@@ -206,9 +212,7 @@
             </svg>
           </div>
           <figcaption id="topology-caption">The point is not to make two devices look like one large machine. It is to keep a single generation path moving across the compute that is already available.</figcaption>
-        </figure>
-      </div>
-    </header>
+        </figure></div>
 
     <div class="wrap">
       <div class="doc">
@@ -281,7 +285,7 @@
           <div class="grid principles">
             <article class="principle">
               <div>
-                <span class="k">01 / Coordinate</span>
+                <span class="k">Coordinate</span>
                 <svg viewBox="0 0 220 72" role="img" aria-label="Two lanes being coordinated into a single active generation path.">
                   <path class="diagram-line" d="M5 20 H67 C89 20 96 36 116 36 H215" />
                   <path class="diagram-line" d="M5 54 H67 C89 54 96 36 116 36" />
@@ -297,7 +301,7 @@
             </article>
             <article class="principle">
               <div>
-                <span class="k">02 / Reduce idle time</span>
+                <span class="k">Reduce idle time</span>
                 <svg viewBox="0 0 220 72" role="img" aria-label="A timeline with fewer idle gaps between active segments.">
                   <rect class="diagram-pale" x="5" y="16" width="42" height="16" />
                   <rect class="diagram-pale" x="71" y="16" width="42" height="16" />
@@ -316,7 +320,7 @@
             </article>
             <article class="principle">
               <div>
-                <span class="k">03 / Keep streaming</span>
+                <span class="k">Keep streaming</span>
                 <svg viewBox="0 0 220 72" role="img" aria-label="A continuous token stream travelling from left to right.">
                   <path class="diagram-line" d="M5 37 H215" />
                   <path class="diagram-active" d="M5 37 H215" stroke-dasharray="4 5" />
@@ -362,7 +366,7 @@
       <div class="foot-grid">
         <div>
           <a class="brand" href="/" aria-label="TDCC home"><svg aria-hidden="true"><use href="#mark" /></svg><span class="brand-name">The Decentralized Compute Company</span></a>
-          <p class="about">A GPU marketplace, a job network that checks its own work, and Exact Core, an AI chip whose answers anyone can re-check.</p>
+          <p class="about">One account for AI compute: chat, an API, GPUs by the hour, and jobs that are checked before you pay.</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -377,12 +381,12 @@
           <ul><li><a href="https://x.com/computecompany" target="_blank" rel="noreferrer">X / @computecompany</a></li><li><a href="https://www.linkedin.com/in/anilyagiz/" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:anil@decentralizedcompute.company">Email</a></li><li><a href="https://github.com/anilyagiz/tdcc-exact-core" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="/feed.xml">RSS</a></li></ul>
         </div>
       </div>
-      <div class="wordmark" aria-hidden="true">decentralized compute</div>
       <div class="legal"><span>© 2026 The Decentralized Compute Company</span><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/facts.html">Facts</a></span></div>
     </div>
   </footer>
   <!-- /chrome:footer -->
   <script src="/js/market.js"></script>
   <script src="/js/site.js"></script>
+  <script src="/js/field.js"></script>
 </body>
 </html>

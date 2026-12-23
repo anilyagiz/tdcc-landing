@@ -3,27 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#e6e9e8" />
   <meta name="color-scheme" content="light" />
   <meta name="robots" content="noindex" />
   <title>Page not found | TDCC</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles/site.css" />
   <style>
-    /* Not found: centered card over the home page landscape */
-    .nf { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: 128px 0 clamp(96px, 14vw, 180px); overflow: hidden; background: var(--warm); text-align: center; }
-    .nf::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(180deg, rgba(244, 236, 220, .2) 0%, rgba(255, 255, 255, .1) 60%, #fff 100%), url("/assets/hero-landscape.jpg"); background-image: linear-gradient(180deg, rgba(244, 236, 220, .2) 0%, rgba(255, 255, 255, .1) 60%, #fff 100%), image-set(url("/assets/hero-landscape.webp") type("image/webp"), url("/assets/hero-landscape.jpg") type("image/jpeg")); background-size: cover; background-position: center 75%; }
-    .nf-code { position: absolute; left: 50%; top: 52%; z-index: -1; transform: translate(-50%, -50%); font-family: var(--serif); font-weight: 700; font-size: clamp(180px, 34vw, 480px); line-height: .8; letter-spacing: -.05em; color: rgba(255, 255, 255, .34); user-select: none; pointer-events: none; white-space: nowrap; }
-    .nf-card { max-width: 640px; margin: 0 auto; padding: clamp(28px, 5vw, 48px) clamp(20px, 5vw, 48px); border: 1px solid rgba(255, 255, 255, .9); border-radius: 28px; background: rgba(255, 255, 255, .78); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); box-shadow: var(--shadow-lg); }
-    .nf .eyebrow { justify-content: center; padding: 4px 12px 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--text); }
-    .nf .display { font-size: clamp(36px, 6vw, 64px); }
-    .nf .lede { margin: 20px auto 0; color: #34475c; }
-    .nf .actions { justify-content: center; margin-top: 30px; }
-    .nf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
-    .nf-links .link { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 14px; }
-    .nf-links .link:hover { border-color: var(--line-2); color: var(--text); }
-    .nf + footer { margin-top: 0; }
-    @media (max-width: 480px) { .nf .actions .btn { width: 100%; } }
+    .nf .display { max-width: 12ch; }
+    .nf-links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 40px; }
   </style>
 </head>
 <body>
@@ -62,17 +50,17 @@
         <a href="/exact-core.html">Exact Core</a>
         <a href="/cask-q.html">Research</a>
         <a href="/team.html">Company</a>
-        <a class="btn solid sm nav-cta" href="/#join">Get started</a>
+        <a class="btn solid sm nav-cta" href="/account.html">Get started</a>
       </nav>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </header>
   <!-- /chrome:nav -->
 
-  <main id="content" class="nf">
-    <div class="nf-code" aria-hidden="true">404</div>
-    <div class="wrap">
-      <div class="nf-card">
+  <main id="content">
+    <section class="page-head nf" data-field>
+      <div class="stage" aria-hidden="true"></div>
+      <div class="chap" data-scene="adrift" data-theme="cold"><div class="wrap">
       <p class="eyebrow">Error 404</p>
       <h1 class="display">This page is not<br />on the grid.</h1>
       <p class="lede">The address may be mistyped, or the page has moved. Everything that exists is one click away from here.</p>
@@ -86,8 +74,8 @@
         <a class="link" href="/litepaper.html">Litepaper →</a>
         <a class="link" href="/cask-q.html">Research →</a>
       </div>
-      </div>
-    </div>
+      </div></div>
+    </section>
   </main>
 
   <!-- chrome:footer -->
@@ -96,7 +84,7 @@
       <div class="foot-grid">
         <div>
           <a class="brand" href="/" aria-label="TDCC home"><svg aria-hidden="true"><use href="#mark" /></svg><span class="brand-name">The Decentralized Compute Company</span></a>
-          <p class="about">A GPU marketplace, a job network that checks its own work, and Exact Core, an AI chip whose answers anyone can re-check.</p>
+          <p class="about">One account for AI compute: chat, an API, GPUs by the hour, and jobs that are checked before you pay.</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -111,11 +99,11 @@
           <ul><li><a href="https://x.com/computecompany" target="_blank" rel="noreferrer">X / @computecompany</a></li><li><a href="https://www.linkedin.com/in/anilyagiz/" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:anil@decentralizedcompute.company">Email</a></li><li><a href="https://github.com/anilyagiz/tdcc-exact-core" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="/feed.xml">RSS</a></li></ul>
         </div>
       </div>
-      <div class="wordmark" aria-hidden="true">decentralized compute</div>
       <div class="legal"><span>© 2026 The Decentralized Compute Company</span><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/facts.html">Facts</a></span></div>
     </div>
   </footer>
   <!-- /chrome:footer -->
   <script src="/js/site.js"></script>
+  <script src="/js/field.js"></script>
 </body>
 </html>

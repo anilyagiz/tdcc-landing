@@ -24,7 +24,7 @@ NAV = [
     ("/cask-q.html", "Research"),
     ("/team.html", "Company"),
 ]
-EARLY = ("Get started", "/#join")
+EARLY = ("Get started", "/account.html")
 HOST = ("List your GPU", "/marketplace.html#hosts")
 
 # page -> (nav entry marked current, call to action)
@@ -41,7 +41,7 @@ PAGES = {
     "exact-core.html": ("/exact-core.html", EARLY),
     "app.html": ("/app.html", EARLY),
     "team.html": ("/team.html", EARLY),
-    "litepaper.html": ("/litepaper.html", EARLY),
+    "litepaper.html": ("/team.html", EARLY),
     "cask-q.html": ("/cask-q.html", EARLY),
     "two-laptops-80-tps.html": ("/cask-q.html", EARLY),
     "launch.html": (None, EARLY),
@@ -72,7 +72,7 @@ FOOTER = """<footer>
       <div class="foot-grid">
         <div>
           <a class="brand" href="/" aria-label="TDCC home"><svg aria-hidden="true"><use href="#mark" /></svg><span class="brand-name">The Decentralized Compute Company</span></a>
-          <p class="about">A GPU marketplace, a job network that checks its own work, and Exact Core, an AI chip whose answers anyone can re-check.</p>
+          <p class="about">One account for AI compute: chat, an API, GPUs by the hour, and jobs that are checked before you pay.</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -87,7 +87,6 @@ FOOTER = """<footer>
           <ul><li><a href="https://x.com/computecompany" target="_blank" rel="noreferrer">X / @computecompany</a></li><li><a href="https://www.linkedin.com/in/anilyagiz/" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:anil@decentralizedcompute.company">Email</a></li><li><a href="https://github.com/anilyagiz/tdcc-exact-core" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="/feed.xml">RSS</a></li></ul>
         </div>
       </div>
-      <div class="wordmark" aria-hidden="true">decentralized compute</div>
       <div class="legal"><span>© 2026 The Decentralized Compute Company</span><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/facts.html">Facts</a></span></div>
     </div>
   </footer>"""

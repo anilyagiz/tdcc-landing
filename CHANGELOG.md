@@ -4,6 +4,21 @@ All notable landing-site and public desktop-release changes are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **Site redesign.** One system on every page: cold aluminium ground, near-black
+  ink, and orange only where something is working. Archivo and JetBrains Mono
+  are served from `assets/fonts`, so pages no longer call Google Fonts and the
+  content security policy no longer allows it.
+- **Home page rewritten** as one scroll story: the network, renting a GPU, chat
+  and API, checked jobs, and the Exact Core chip, then results, a rent/earn
+  calculator, workloads and an FAQ.
+- `js/field.js` draws the 3D scenes (WebGL2, no dependencies). It shows still
+  scenes for reduced motion and plain pages where WebGL2 is missing.
+- Payment copy follows the code: the balance is topped up with USDC on Solana,
+  not by card.
+- The marketplace no longer promises October 31 when the API is unavailable.
+
 ## [desktop 0.74.0] — Windows x64 desktop beta
 
 ### Deploy order

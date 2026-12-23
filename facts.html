@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#e6e9e8" />
   <meta name="color-scheme" content="light" />
   <title>TDCC Facts</title>
   <meta name="description" content="Canonical facts about The Decentralized Compute Company." />
@@ -12,13 +12,12 @@
   <link rel="stylesheet" href="/styles/site.css" />
   <style>
     /* Fact sheet: one rounded card, a row per fact */
-    .facts { display: grid; grid-template-columns: 1fr; margin: 0; max-width: 1040px; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: var(--shadow); overflow: hidden; }
+    .facts { display: grid; grid-template-columns: 1fr; margin: 0; max-width: 1040px; border-radius: 14px; background: var(--surface); overflow: hidden; }
     .fact { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 12px 40px; padding: clamp(20px, 2.6vw, 28px) clamp(20px, 3vw, 36px); border-bottom: 1px solid var(--line); }
     .fact:last-child { border-bottom: 0; }
-    .fact:nth-child(even) { background: #fbfcfd; }
+    .fact:nth-child(even) { background: var(--sunk); }
     .fact dt { display: flex; align-items: flex-start; gap: 10px; padding-top: 5px; color: var(--muted); font-size: 14px; font-weight: 500; line-height: 1.4; }
-    .fact dt::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(185, 255, 120, .35); }
-    .fact dd { margin: 0; color: var(--heading); font-family: var(--serif); font-weight: 600; font-size: clamp(19px, 1.9vw, 23px); line-height: 1.4; max-width: 34em; overflow-wrap: anywhere; }
+    .fact dd { margin: 0; color: var(--text); font-family: var(--sans); font-weight: 600; font-size: clamp(19px, 1.9vw, 23px); line-height: 1.4; max-width: 34em; overflow-wrap: anywhere; }
     .fact dd a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
     .fact dd a:hover { text-decoration-color: var(--text); }
     .fact dd small { display: block; margin-top: 10px; color: var(--body); font-family: var(--sans); font-weight: 400; font-size: 15px; line-height: 1.6; }
@@ -61,7 +60,7 @@
         <a href="/exact-core.html">Exact Core</a>
         <a href="/cask-q.html">Research</a>
         <a href="/team.html">Company</a>
-        <a class="btn solid sm nav-cta" href="/#join">Get started</a>
+        <a class="btn solid sm nav-cta" href="/account.html">Get started</a>
       </nav>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </div>
@@ -100,7 +99,7 @@
       <div class="foot-grid">
         <div>
           <a class="brand" href="/" aria-label="TDCC home"><svg aria-hidden="true"><use href="#mark" /></svg><span class="brand-name">The Decentralized Compute Company</span></a>
-          <p class="about">A GPU marketplace, a job network that checks its own work, and Exact Core, an AI chip whose answers anyone can re-check.</p>
+          <p class="about">One account for AI compute: chat, an API, GPUs by the hour, and jobs that are checked before you pay.</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -115,7 +114,6 @@
           <ul><li><a href="https://x.com/computecompany" target="_blank" rel="noreferrer">X / @computecompany</a></li><li><a href="https://www.linkedin.com/in/anilyagiz/" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:anil@decentralizedcompute.company">Email</a></li><li><a href="https://github.com/anilyagiz/tdcc-exact-core" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="/feed.xml">RSS</a></li></ul>
         </div>
       </div>
-      <div class="wordmark" aria-hidden="true">decentralized compute</div>
       <div class="legal"><span>© 2026 The Decentralized Compute Company</span><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/facts.html">Facts</a></span></div>
     </div>
   </footer>

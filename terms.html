@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#e6e9e8" />
   <meta name="color-scheme" content="light" />
   <title>Terms | TDCC</title>
   <meta name="description" content="The terms for using the TDCC website and renting or hosting GPUs on the TDCC marketplace." />
@@ -12,13 +12,13 @@
   <link rel="stylesheet" href="/styles/site.css" />
   <style>
     /* Legal reading: contents in a soft rounded card, comfortable measure */
-    .toc { padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+    .toc { padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--sunk); }
     .toc a { border-radius: 0 8px 8px 0; }
     .prose { max-width: 68ch; }
-    .prose > .callout:first-child { margin-bottom: 2.2em; box-shadow: var(--shadow); }
-    .prose h2 { font-family: var(--serif); font-weight: 700; color: var(--heading); }
+    .prose > .callout:first-child { margin-bottom: 2.2em; }
+    .prose h2 { font-family: var(--sans); font-weight: 700; color: var(--text); }
     .prose a { overflow-wrap: anywhere; }
-    @media (max-width: 960px) { .toc { display: flex; flex-wrap: wrap; gap: 8px; } .toc b { flex-basis: 100%; margin-bottom: 4px; } .toc a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 13.5px; } .toc a:hover { border-color: var(--line-2); } }
+    @media (max-width: 960px) { .toc { display: flex; flex-wrap: wrap; gap: 8px; } .toc b { flex-basis: 100%; margin-bottom: 4px; } .toc a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 14px; } .toc a:hover { border-color: var(--line-2); } }
   </style>
 </head>
 <body>
@@ -57,7 +57,7 @@
         <a href="/exact-core.html">Exact Core</a>
         <a href="/cask-q.html">Research</a>
         <a href="/team.html">Company</a>
-        <a class="btn solid sm nav-cta" href="/#join">Get started</a>
+        <a class="btn solid sm nav-cta" href="/account.html">Get started</a>
       </nav>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </div>
@@ -130,7 +130,7 @@
       <div class="foot-grid">
         <div>
           <a class="brand" href="/" aria-label="TDCC home"><svg aria-hidden="true"><use href="#mark" /></svg><span class="brand-name">The Decentralized Compute Company</span></a>
-          <p class="about">A GPU marketplace, a job network that checks its own work, and Exact Core, an AI chip whose answers anyone can re-check.</p>
+          <p class="about">One account for AI compute: chat, an API, GPUs by the hour, and jobs that are checked before you pay.</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -145,7 +145,6 @@
           <ul><li><a href="https://x.com/computecompany" target="_blank" rel="noreferrer">X / @computecompany</a></li><li><a href="https://www.linkedin.com/in/anilyagiz/" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:anil@decentralizedcompute.company">Email</a></li><li><a href="https://github.com/anilyagiz/tdcc-exact-core" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="/feed.xml">RSS</a></li></ul>
         </div>
       </div>
-      <div class="wordmark" aria-hidden="true">decentralized compute</div>
       <div class="legal"><span>© 2026 The Decentralized Compute Company</span><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/facts.html">Facts</a></span></div>
     </div>
   </footer>

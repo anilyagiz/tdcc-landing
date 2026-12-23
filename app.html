@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#e6e9e8" />
   <meta name="color-scheme" content="light" />
 
   <title>TDCC App | The compute console for AI teams</title>
@@ -23,44 +23,44 @@
   <meta property="og:title" content="TDCC App — the compute console for AI teams" />
   <meta property="og:description" content="One console, one CLI, one API. Submit AI jobs, watch them run on matched GPUs, verify every result, and pay for accepted work." />
   <meta property="og:url" content="https://decentralizedcompute.company/app.html" />
-  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v2.jpg" />
+  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v3.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="TDCC App — the compute console for AI teams" />
   <meta name="twitter:description" content="One console, one CLI, one API for verified AI compute." />
-  <meta name="twitter:image" content="https://decentralizedcompute.company/assets/og-image-v2.jpg" />
+  <meta name="twitter:image" content="https://decentralizedcompute.company/assets/og-image-v3.jpg" />
 
   <style>
     [id] { scroll-margin-top: 150px; }
     .ic, .lede code, .copy code, .note code, .dl-card p code, .cl-list code, .checks code {
-      padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); font-family: var(--mono); font-size: .84em; overflow-wrap: anywhere;
+      padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--sunk); color: var(--text); font-family: var(--mono); font-size: .84em; overflow-wrap: anywhere;
     }
 
     /* ---------- page head / hero ---------- */
     .app-head { padding-bottom: clamp(56px, 7vw, 96px); }
     .hero-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 5vw, 72px); align-items: center; }
     .app-head .display { max-width: 11ch; font-size: clamp(44px, 5.6vw, 80px); }
-    .app-head .display em { display: block; color: var(--heading); }
+    .app-head .display em { display: block; color: var(--text); }
     .app-head .lede { max-width: 46ch; }
     .app-head .actions { margin-top: 32px; }
-    .release-pill { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin-bottom: 26px; padding: 5px 14px 5px 5px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 999px; background: rgba(255, 255, 255, .78); box-shadow: var(--shadow); color: var(--body); font-size: 13px; font-weight: 500; line-height: 1.35; transition: border-color .2s ease, transform .15s ease; }
+    .release-pill { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin-bottom: 26px; padding: 5px 14px 5px 5px; border: 1px solid var(--surface); border-radius: 6px; background: var(--surface); color: var(--body); font-size: 14px; font-weight: 500; line-height: 1.35; transition: border-color .2s ease, transform .15s ease; }
     .release-pill:hover { border-color: var(--line-2); transform: translateY(-1px); }
-    .release-pill b { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--text); color: #fff; font-size: 12px; font-weight: 600; }
+    .release-pill b { flex: none; padding: 4px 10px; border-radius: 6px; background: var(--text); color: #fff; font-size: 14px; font-weight: 600; }
     .release-pill span { min-width: 0; }
     .hero-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 36px; }
-    .hero-meta div { min-width: 0; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 16px; background: rgba(255, 255, 255, .72); color: var(--muted); font-size: 13.5px; line-height: 1.45; }
-    .hero-meta strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; }
+    .hero-meta div { min-width: 0; padding: 12px 14px; border: 1px solid var(--surface); border-radius: 14px; background: var(--surface); color: var(--muted); font-size: 14px; line-height: 1.45; }
+    .hero-meta strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
 
     /* ---------- in-page navigation: a second floating pill under the nav ---------- */
-    .subnav { position: sticky; top: 84px; z-index: 50; width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--wrap) - 2 * var(--gutter)); margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, .9); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); box-shadow: var(--shadow); }
+    .subnav { position: sticky; top: 84px; z-index: 50; width: calc(100% - 2 * var(--gutter)); max-width: calc(var(--wrap) - 2 * var(--gutter)); margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
     .subnav-inner.wrap { max-width: none; padding: 5px; }
     .subnav-inner { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
     .subnav-inner::-webkit-scrollbar { display: none; }
-    .subnav a { flex: none; padding: 8px 13px; border-radius: 11px; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s ease, background .2s ease; }
-    .subnav a:hover { color: var(--text); background: rgba(6, 18, 42, .04); }
-    .subnav a.on { color: var(--text); background: rgba(6, 18, 42, .07); }
+    .subnav a { flex: none; padding: 8px 13px; border-radius: 8px; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s ease, background .2s ease; }
+    .subnav a:hover { color: var(--text); background: rgba(21, 25, 27, .04); }
+    .subnav a.on { color: var(--text); background: rgba(21, 25, 27, .07); }
     .subnav .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--text); opacity: .5; transform-origin: left; transform: scaleX(var(--progress, 0)); pointer-events: none; }
 
     /* ---------- capacity strip ---------- */
@@ -68,75 +68,75 @@
     .strip-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
     .strip .mono { color: var(--muted); font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--text); font-size: 13px; font-weight: 500; white-space: nowrap; }
-    .chip.dim { background: var(--panel); color: var(--muted); }
+    .chip { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .chip.dim { background: var(--sunk); color: var(--muted); }
 
     /* ---------- console mockups ---------- */
-    .mock { min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow-lg); overflow: hidden; }
-    .mock-bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: var(--panel); }
-    .mock-bar i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #dfe6ee; }
-    .mock-url { min-width: 0; margin-left: 10px; padding: 3px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); font-family: var(--mono); font-size: 11.5px; }
+    .mock { min-width: 0; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-lg); overflow: hidden; }
+    .mock-bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: var(--sunk); }
+    .mock-bar i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+    .mock-url { min-width: 0; margin-left: 10px; padding: 3px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-family: var(--mono); font-size: 13px; }
     .mock-body { display: grid; grid-template-columns: 156px minmax(0, 1fr); min-height: 340px; }
     .mock-body.single { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .mock-side { padding: 14px 10px; border-right: 1px solid var(--line); background: var(--panel); color: #4b5c71; font-size: 13px; }
-    .mock-side b { display: block; margin: 2px 0 6px 10px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .mock-side { padding: 14px 10px; border-right: 1px solid var(--line); background: var(--sunk); color: var(--body); font-size: 14px; }
+    .mock-side b { display: block; margin: 2px 0 6px 10px; color: var(--muted); font-size: 14px; font-weight: 600; }
     .mock-side b.gap { margin-top: 16px; }
-    .mock-side span { display: flex; align-items: center; gap: 9px; padding: 6px 10px; border-radius: 9px; }
+    .mock-side span { display: flex; align-items: center; gap: 9px; padding: 6px 10px; border-radius: 8px; }
     .mock-side em { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--line-2); }
-    .mock-side .on { background: #fff; box-shadow: var(--shadow); color: var(--text); font-weight: 500; }
-    .mock-side .on em { background: var(--lime); box-shadow: 0 0 0 3px rgba(185, 255, 120, .35); }
+    .mock-side .on { background: var(--surface); color: var(--text); font-weight: 500; }
+    .mock-side .on em { background: var(--hot); box-shadow: 0 0 0 3px rgba(242, 65, 12, .35); }
     .mock-main { min-width: 0; padding: 18px; }
     .mock-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .mock-head strong { min-width: 0; color: var(--text); font-size: 18px; font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; }
-    .mock-head > span:not(.pill) { flex: none; color: var(--muted); font-size: 12.5px; font-weight: 500; }
+    .mock-head > span:not(.pill) { flex: none; color: var(--muted); font-size: 14px; font-weight: 500; }
     .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
     .tiles.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .tile { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .tile { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunk); }
     .tile b { display: block; color: var(--text); font-size: 22px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .tile span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
-    .bars { display: flex; align-items: flex-end; gap: 5px; height: 74px; margin-bottom: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-    .bars i { flex: 1; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #0e2e47, rgba(14, 46, 71, .18)); transform-origin: bottom; animation: rise .9s cubic-bezier(.2, .7, .2, 1) backwards; }
-    .bars i:nth-child(8) { background: linear-gradient(180deg, #8fe24f, rgba(185, 255, 120, .35)); }
+    .tile span { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
+    .bars { display: flex; align-items: flex-end; gap: 5px; height: 74px; margin-bottom: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+    .bars i { flex: 1; border-radius: 4px 4px 2px 2px; background: var(--text); transform-origin: bottom; animation: rise .9s cubic-bezier(.2, .7, .2, 1) backwards; }
+    .bars i:nth-child(8) { background: var(--hot); }
     .bars i:nth-child(2n) { animation-delay: 90ms; }
     .bars i:nth-child(3n) { animation-delay: 180ms; }
     .bars i:nth-child(4n) { animation-delay: 260ms; }
     @keyframes rise { from { transform: scaleY(0); } }
-    .rows { border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+    .rows { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
     .rows.mb { margin-bottom: 12px; }
-    .row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) auto; gap: 10px; align-items: center; padding: 9px 12px; color: var(--body); font-size: 12.5px; }
+    .row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) auto; gap: 10px; align-items: center; padding: 9px 12px; color: var(--body); font-size: 14px; }
     .row + .row { border-top: 1px solid var(--line); }
-    .row.head { background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 500; }
-    .row code { min-width: 0; color: var(--text); font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; justify-self: end; height: 22px; padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+    .row.head { background: var(--sunk); color: var(--muted); font-size: 14px; font-weight: 500; }
+    .row code { min-width: 0; color: var(--text); font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; justify-self: end; height: 22px; padding: 0 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--sunk); color: var(--muted); font-size: 14px; font-weight: 500; white-space: nowrap; }
     .pill i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .pill.ok { border-color: #c7f0d6; background: #ecfdf3; color: #11733a; }
-    .pill.run { border-color: #d4e4fd; background: #eff6ff; color: #1d4ed8; }
-    .pill.wait { border-color: #fde2c3; background: #fff7ed; color: #b45309; }
+    .pill.ok { border-color: var(--ok-wash); background: var(--ok-wash); color: var(--ok); }
+    .pill.run { border-color: var(--hot-wash); background: var(--hot-wash); color: var(--hot-ink); }
+    .pill.wait { border-color: var(--warn-wash); background: var(--warn-wash); color: var(--warn); }
     .pill.run i { animation: pulse 1.8s ease-in-out infinite; }
     @keyframes pulse { 50% { opacity: .35; } }
-    .log { margin: 0; padding: 12px 14px; border-radius: 12px; background: #0b1628; color: #cbd6e6; font-family: var(--mono); font-size: 11.5px; line-height: 1.75; white-space: pre; overflow-x: auto; }
+    .log { margin: 0; padding: 12px 14px; border-radius: 8px; background: var(--night); color: var(--night-text); font-family: var(--mono); font-size: 13px; line-height: 1.75; white-space: pre; overflow-x: auto; }
 
     /* ---------- overview ---------- */
     .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .flow-step { position: relative; padding: clamp(22px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: var(--shadow); }
+    .flow-step { position: relative; padding: clamp(22px, 2.4vw, 28px); border-radius: 14px; background: var(--surface); }
     .flow-step::after { content: "→"; position: absolute; top: clamp(22px, 2.4vw, 28px); right: clamp(22px, 2.4vw, 28px); color: var(--muted); font-size: 15px; }
     .flow-step:last-child::after { content: none; }
-    .flow-step .n { display: inline-grid; place-items: center; min-width: 34px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 12px; }
-    .flow-step:first-child .n { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+    .flow-step .n { display: inline-grid; place-items: center; min-width: 34px; height: 26px; padding: 0 8px; border-radius: 6px; background: var(--sunk); border: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 13px; }
+    .flow-step:first-child .n { background: var(--hot); border-color: var(--hot); color: var(--hot-ink); }
     .flow-step h3 { margin-top: 22px; color: var(--text); font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
     .flow-step p { margin-top: 8px; color: var(--muted); font-size: 15px; }
     .sub-label.mono { margin: clamp(48px, 6vw, 72px) 0 18px; color: var(--muted); font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0; }
 
     /* ---------- figure: network map ---------- */
-    .map-scroll { overflow-x: auto; background: linear-gradient(180deg, #fbfcfd, #f5f8fb); }
+    .map-scroll { overflow-x: auto; background: var(--surface); }
     .map-scroll svg { width: 100%; min-width: 640px; height: auto; }
     .map svg text { font-family: var(--sans); font-weight: 500; }
     .dash path { animation: flow 2.6s linear infinite; }
     @keyframes flow { to { stroke-dashoffset: -26; } }
     .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
-    .legend span { display: inline-flex; align-items: center; gap: 8px; color: var(--body); font-size: 13px; font-weight: 500; }
+    .legend span { display: inline-flex; align-items: center; gap: 8px; color: var(--body); font-size: 14px; font-weight: 500; }
     .legend i { width: 8px; height: 8px; border-radius: 50%; }
-    .legend .note { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 400; }
+    .legend .note { margin-left: auto; color: var(--muted); font-size: 14px; font-weight: 400; }
 
     /* ---------- feature rows ---------- */
     .feature { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(40px, 5vw, 72px); align-items: center; padding: clamp(56px, 7vw, 96px) 0; }
@@ -149,105 +149,105 @@
     .copy > p:not(.eyebrow) { margin-top: 20px; max-width: 54ch; color: var(--body); font-size: 16.5px; }
     .checks { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
     .checks li { position: relative; padding: 8px 0 8px 30px; color: var(--body); font-size: 15px; }
-    .checks li::before { content: ""; position: absolute; left: 0; top: 11px; width: 18px; height: 18px; border-radius: 50%; background: #ecfdf3 no-repeat center / 10px 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.2 2.2L8.5 2.6' fill='none' stroke='%2311733a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); border: 1px solid #c7f0d6; }
+    .checks li::before { content: ""; position: absolute; left: 0; top: 11px; width: 18px; height: 18px; border-radius: 50%; background: var(--ok-wash) no-repeat center / 10px 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2l2.2 2.2L8.5 2.6' fill='none' stroke='%2311733a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); border: 1px solid var(--ok-wash); }
     .checks strong { color: var(--text); font-weight: 600; }
     .checks .tag { margin-left: 6px; }
 
     /* receipt */
-    .receipt { min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow-lg); overflow: hidden; }
-    .receipt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 14px; font-weight: 600; }
-    .receipt-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 12px 18px; font-size: 13.5px; }
+    .receipt { min-width: 0; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-lg); overflow: hidden; }
+    .receipt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--sunk); color: var(--text); font-size: 14px; font-weight: 600; }
+    .receipt-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 12px 18px; font-size: 14px; }
     .receipt-row + .receipt-row { border-top: 1px solid var(--line); }
     .receipt-row span { color: var(--muted); }
-    .receipt-row code, .receipt-row b { text-align: right; color: var(--text); font-family: var(--mono); font-size: 12.5px; font-weight: 400; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-    .receipt-row b { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--heading); letter-spacing: -.01em; }
-    .receipt-foot { padding: 14px 18px; border-top: 1px solid var(--line); background: #f6fdf0; color: #2c5a1e; font-size: 13.5px; }
+    .receipt-row code, .receipt-row b { text-align: right; color: var(--text); font-family: var(--mono); font-size: 13px; font-weight: 400; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .receipt-row b { font-family: var(--sans); font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+    .receipt-foot { padding: 14px 18px; border-top: 1px solid var(--line); background: var(--hot-wash); color: var(--ok); font-size: 14px; }
 
     /* ---------- economics ---------- */
     .econ { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
     .econ .copy > p { max-width: 52ch; }
     .stat-list { margin-top: 32px; display: grid; gap: 10px; }
-    .stat-list > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: center; padding: 16px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+    .stat-list > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: center; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--sunk); }
     .stat-list .stat-n { font-size: clamp(34px, 3.4vw, 46px); font-variant-numeric: tabular-nums; }
     .stat-list .stat-l { margin: 0; font-size: 15px; }
-    .dial { display: grid; justify-items: center; padding: clamp(24px, 4vw, 44px); border: 1px solid var(--line); border-radius: 24px; background: radial-gradient(circle at 50% 40%, #fff 0%, #f5f8fb 70%); box-shadow: var(--shadow); }
+    .dial { display: grid; justify-items: center; padding: clamp(24px, 4vw, 44px); border-radius: 14px; background: var(--surface); }
     .dial svg { width: min(100%, 320px); height: auto; }
-    .dial svg text { font-family: var(--serif); font-weight: 700; }
-    .dial svg .t2 { font-family: var(--mono); font-weight: 400; letter-spacing: .1em; }
-    .dial-caption { margin-top: 18px; max-width: 34ch; color: var(--muted); font-size: 13.5px; text-align: center; }
+    .dial svg text { font-family: var(--sans); font-weight: 700; }
+    .dial svg .t2 { font-family: var(--mono); font-weight: 400; }
+    .dial-caption { margin-top: 18px; max-width: 34ch; color: var(--muted); font-size: 14px; text-align: center; }
 
     /* ---------- tables ---------- */
     table.wl { min-width: 760px; }
-    table.data code { padding: 2px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); font-family: var(--mono); font-size: 12px; }
+    table.data code { padding: 2px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--sunk); color: var(--text); font-family: var(--mono); font-size: 13px; }
     table.data td:first-child { color: var(--text); font-weight: 500; }
-    table.spec th[scope="row"] { width: 26%; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--panel); color: var(--text); font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; vertical-align: top; white-space: normal; }
+    table.spec th[scope="row"] { width: 26%; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--sunk); color: var(--text); font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; vertical-align: top; white-space: normal; }
     table.spec td { padding: 14px 18px; }
     table.spec tr:last-child th { border-bottom: 0; }
     table.data tbody tr { transition: background .15s ease; }
-    table.data tbody tr:hover td { background: #fafbfd; }
+    table.data tbody tr:hover td { background: var(--sunk); }
 
     /* ---------- environments ---------- */
-    .grid > .env { background: #fff; box-shadow: var(--shadow); }
-    .env svg { width: 44px; height: 44px; margin-bottom: 20px; padding: 7px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .grid > .env { background: var(--surface); }
+    .env svg { width: 44px; height: 44px; margin-bottom: 20px; padding: 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunk); }
     .env h3 { font-size: 19px; }
     .env p { margin-top: 6px; }
 
     /* ---------- code panels: dark window with tabs, like the home page ---------- */
     .codebox { min-width: 0; }
-    .codebox .panel { border-color: #1b2a44; border-radius: 20px; background: #0b1628; box-shadow: var(--shadow-lg); }
-    .ctabs { display: flex; align-items: center; gap: 4px; padding: 10px; border-bottom: 1px solid #1b2a44; overflow-x: auto; scrollbar-width: none; }
+    .codebox .panel { border-color: var(--night-2); border-radius: 14px; background: var(--night); box-shadow: var(--shadow-lg); }
+    .ctabs { display: flex; align-items: center; gap: 4px; padding: 10px; border-bottom: 1px solid var(--night-2); overflow-x: auto; scrollbar-width: none; }
     .ctabs::-webkit-scrollbar { display: none; }
-    .ctabs button { flex: none; padding: 7px 12px; border: 0; border-radius: 9px; background: transparent; color: #8fa3bd; font-family: var(--sans); font-size: 13px; font-weight: 500; cursor: pointer; transition: color .2s ease, background .2s ease; }
+    .ctabs button { flex: none; padding: 7px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--night-muted); font-family: var(--sans); font-size: 14px; font-weight: 500; cursor: pointer; transition: color .2s ease, background .2s ease; }
     .ctabs button:hover { color: #fff; }
-    .ctabs button[aria-selected="true"] { background: #1d2f4d; color: #fff; }
-    .ctabs .code-copy { margin-left: auto; border: 1px solid #24385a; border-radius: 999px; color: #cbd6e6; }
-    .ctabs .code-copy:hover { background: #1d2f4d; color: #fff; }
+    .ctabs button[aria-selected="true"] { background: var(--night-line); color: #fff; }
+    .ctabs .code-copy { margin-left: auto; border: 1px solid var(--text); border-radius: 6px; color: var(--night-text); }
+    .ctabs .code-copy:hover { background: var(--night-line); color: #fff; }
     .codebox .code { min-height: 250px; background: transparent; padding: 18px 20px 22px; }
     #tools .codebox .code { min-height: 0; }
-    .note { margin-top: 14px; max-width: 64ch; color: var(--muted); font-size: 13.5px; }
+    .note { margin-top: 14px; max-width: 64ch; color: var(--muted); font-size: 14px; }
 
     /* ---------- release timeline ---------- */
     .timeline { display: grid; gap: 12px; }
-    .phase { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px 40px; padding: clamp(22px, 2.6vw, 30px); border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+    .phase { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px 40px; padding: clamp(22px, 2.6vw, 30px); border: 1px solid var(--line); border-radius: 14px; background: var(--sunk); }
     .phase-when b { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-size: 15px; font-weight: 600; }
     .phase-when span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
     .phase h3 { color: var(--text); font-size: clamp(19px, 1.8vw, 22px); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
     .phase p { margin-top: 8px; max-width: 68ch; color: var(--body); font-size: 15.5px; }
-    .phase.now { border-color: #c7f0d6; background: #fff; box-shadow: var(--shadow); }
-    .phase.now .phase-when b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(22, 163, 74, .18); }
+    .phase.now { border-color: var(--ok-wash); background: var(--surface); }
+    .phase.now .phase-when b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(27, 107, 68, .18); }
 
     /* ---------- downloads ---------- */
     .dl-callout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 20px; }
     .dl-callout b:first-child { margin: 0; }
     .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid > .dl-card { background: #fff; box-shadow: var(--shadow); }
+    .grid > .dl-card { background: var(--surface); }
     .dl-card { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     .dl-card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 16px 48px; align-items: start; }
     .dl-card.wide .dl-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     .dl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; }
     .dl-head h3 { margin: 0; }
     .dl-card p { margin: 0; color: var(--body); font-size: 15px; }
-    .dl-card .code { min-width: 0; padding: 16px 18px; border-radius: 14px; font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+    .dl-card .code { min-width: 0; padding: 16px 18px; border-radius: 14px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
     .dl-card .actions { gap: 8px; margin-top: auto; }
-    .dl-meta { color: var(--muted); font-size: 13.5px; line-height: 1.7; }
-    .dl-card .dl-meta { color: var(--muted); font-size: 13.5px; }
+    .dl-meta { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .dl-card .dl-meta { color: var(--muted); font-size: 14px; }
     .dl-meta a { color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
     .dl-meta a:hover { text-decoration-color: var(--text); }
-    .grid > .dl-card.pending { background: var(--panel); box-shadow: none; }
+    .grid > .dl-card.pending { background: var(--sunk); box-shadow: none; }
     .dl-card.pending h3 { color: var(--body); }
 
     /* ---------- changelog ---------- */
     .cl { display: grid; gap: 14px; }
-    .cl-entry { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 40px; padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: var(--shadow); }
+    .cl-entry { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 40px; padding: clamp(24px, 3vw, 36px); border-radius: 14px; background: var(--surface); }
     .cl-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
     .cl-meta time { color: var(--muted); font-size: 14px; font-weight: 500; }
     .cl-entry h3 { color: var(--text); font-size: clamp(21px, 2vw, 26px); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
     .cl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 18px; }
-    .cl-grid > div { min-width: 0; padding: 16px 18px; border-radius: 14px; background: var(--panel); }
+    .cl-grid > div { min-width: 0; padding: 16px 18px; border-radius: 14px; background: var(--sunk); }
     .cl-grid h4 { margin: 0 0 6px; color: var(--text); font-size: 14px; font-weight: 600; }
     .cl-list { margin: 0; padding: 0; list-style: none; color: var(--body); font-size: 14.5px; }
     .cl-list li { position: relative; padding: 5px 0 5px 16px; }
-    .cl-list li::before { content: ""; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+    .cl-list li::before { content: ""; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: var(--hot); }
     .cl-list.known li::before { background: var(--warn); }
 
     /* ---------- faq ---------- */
@@ -395,7 +395,7 @@
         <a href="/exact-core.html">Exact Core</a>
         <a href="/cask-q.html">Research</a>
         <a href="/team.html">Company</a>
-        <a class="btn solid sm nav-cta" href="/#join">Get started</a>
+        <a class="btn solid sm nav-cta" href="/account.html">Get started</a>
       </nav>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </div>
@@ -550,18 +550,18 @@
             <svg viewBox="0 0 900 380" role="img" aria-label="Network map showing the TDCC router connecting a job queue to regional GPU hosts">
               <defs>
                 <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#2f7cf6" stop-opacity=".22" />
-                  <stop offset="100%" stop-color="#2f7cf6" stop-opacity="0" />
+                  <stop offset="0%" stop-color="#f2410c" stop-opacity=".22" />
+                  <stop offset="100%" stop-color="#f2410c" stop-opacity="0" />
                 </radialGradient>
               </defs>
-              <g stroke="rgba(6,18,42,.05)" stroke-width="1">
+              <g stroke="rgba(21, 25, 27,.05)" stroke-width="1">
                 <path d="M0 60H900M0 130H900M0 200H900M0 270H900M0 340H900" />
                 <path d="M120 0V380M300 0V380M480 0V380M660 0V380M840 0V380" />
               </g>
               <circle cx="450" cy="190" r="150" fill="url(#glow)" />
 
               <!-- links -->
-              <g fill="none" stroke="#2f7cf6" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="6 7" class="dash">
+              <g fill="none" stroke="#f2410c" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="6 7" class="dash">
                 <path d="M180 96 C300 96 340 175 430 188" />
                 <path d="M180 190 C280 190 340 190 430 190" />
                 <path d="M180 288 C300 288 340 205 430 194" />
@@ -572,45 +572,45 @@
 
               <g font-size="11">
                 <!-- job queue -->
-                <rect x="40" y="74" width="140" height="44" rx="10" fill="#ffffff" stroke="#d3dce6" />
-                <text x="56" y="94" fill="#0e2e47">inference.batch</text>
-                <text x="56" y="109" fill="#66768a">1,240 items</text>
+                <rect x="40" y="74" width="140" height="44" rx="10" fill="#ffffff" stroke="#b3bbb9" />
+                <text x="56" y="94" fill="#15191b">inference.batch</text>
+                <text x="56" y="109" fill="#586164">1,240 items</text>
 
-                <rect x="40" y="168" width="140" height="44" rx="10" fill="#ffffff" stroke="#d3dce6" />
-                <text x="56" y="188" fill="#0e2e47">finetune.lora</text>
-                <text x="56" y="203" fill="#66768a">qwen2.5-7b</text>
+                <rect x="40" y="168" width="140" height="44" rx="10" fill="#ffffff" stroke="#b3bbb9" />
+                <text x="56" y="188" fill="#15191b">finetune.lora</text>
+                <text x="56" y="203" fill="#586164">qwen2.5-7b</text>
 
-                <rect x="40" y="266" width="140" height="44" rx="10" fill="#ffffff" stroke="#d3dce6" />
-                <text x="56" y="286" fill="#0e2e47">eval.suite</text>
-                <text x="56" y="301" fill="#66768a">18 checks</text>
+                <rect x="40" y="266" width="140" height="44" rx="10" fill="#ffffff" stroke="#b3bbb9" />
+                <text x="56" y="286" fill="#15191b">eval.suite</text>
+                <text x="56" y="301" fill="#586164">18 checks</text>
 
                 <!-- router -->
-                <rect x="368" y="150" width="164" height="80" rx="14" fill="#06122a" stroke="#1d2f4d" />
+                <rect x="368" y="150" width="164" height="80" rx="14" fill="#15191b" stroke="#343c3f" />
                 <text x="450" y="182" fill="#ffffff" text-anchor="middle" font-size="13">TDCC router</text>
-                <text x="450" y="201" fill="#9fb0c6" text-anchor="middle" font-size="10">match · isolate · verify</text>
-                <rect x="446" y="214" width="8" height="8" fill="#b9ff78" transform="rotate(45 450 218)" />
+                <text x="450" y="201" fill="#9aa6a8" text-anchor="middle" font-size="10">match · isolate · verify</text>
+                <rect x="446" y="214" width="8" height="8" fill="#f2410c" transform="rotate(45 450 218)" />
 
                 <!-- hosts -->
-                <rect x="726" y="76" width="150" height="48" rx="10" fill="#ffffff" stroke="#d3dce6" />
-                <circle cx="742" cy="94" r="3.5" fill="#16a34a" />
-                <text x="752" y="98" fill="#0e2e47">eu-central · DC</text>
-                <text x="738" y="114" fill="#66768a">8× 80GB · verified</text>
+                <rect x="726" y="76" width="150" height="48" rx="10" fill="#ffffff" stroke="#b3bbb9" />
+                <circle cx="742" cy="94" r="3.5" fill="#1b6b44" />
+                <text x="752" y="98" fill="#15191b">eu-central · DC</text>
+                <text x="738" y="114" fill="#586164">8× 80GB · verified</text>
 
-                <rect x="726" y="166" width="150" height="48" rx="10" fill="#ffffff" stroke="#d3dce6" />
-                <circle cx="742" cy="184" r="3.5" fill="#2f7cf6" />
-                <text x="752" y="188" fill="#0e2e47">us-east · cluster</text>
-                <text x="738" y="204" fill="#66768a">4× 48GB · running</text>
+                <rect x="726" y="166" width="150" height="48" rx="10" fill="#ffffff" stroke="#b3bbb9" />
+                <circle cx="742" cy="184" r="3.5" fill="#f2410c" />
+                <text x="752" y="188" fill="#15191b">us-east · cluster</text>
+                <text x="738" y="204" fill="#586164">4× 48GB · running</text>
 
-                <rect x="726" y="260" width="150" height="48" rx="10" fill="#ffffff" stroke="#d3dce6" />
-                <circle cx="742" cy="278" r="3.5" fill="#66768a" />
-                <text x="752" y="282" fill="#0e2e47">ap-south · hosts</text>
-                <text x="738" y="298" fill="#66768a">22× 24GB · queued</text>
+                <rect x="726" y="260" width="150" height="48" rx="10" fill="#ffffff" stroke="#b3bbb9" />
+                <circle cx="742" cy="278" r="3.5" fill="#586164" />
+                <text x="752" y="282" fill="#15191b">ap-south · hosts</text>
+                <text x="738" y="298" fill="#586164">22× 24GB · queued</text>
               </g>
             </svg>
           </div>
           <figcaption class="legend">
             <span><i style="background:var(--ok)"></i>Verified &amp; settled</span>
-            <span><i style="background:var(--blue)"></i>Running</span>
+            <span><i style="background:var(--hot)"></i>Running</span>
             <span><i style="background:var(--muted)"></i>Queued / matching</span>
             <span class="note">Illustrative view of the console network map.</span>
           </figcaption>
@@ -623,7 +623,7 @@
       <div class="wrap">
         <article class="feature reveal">
           <div class="copy">
-            <p class="eyebrow">01 · Submit</p>
+            <p class="eyebrow">Submit</p>
             <h2 class="h2">Describe the job. Not the machine.</h2>
             <p>You never browse a list of instances. You state what the workload needs and what you are willing to pay, and the router does the rest — including failover when a host drops mid-run.</p>
             <ul class="checks">
@@ -658,7 +658,7 @@
 
         <article class="feature flip reveal">
           <div class="copy">
-            <p class="eyebrow">02 · Observe</p>
+            <p class="eyebrow">Observe</p>
             <h2 class="h2">Watch work as it happens.</h2>
             <p>Every job streams state. You see the stage it is in, the host class running it, throughput, retries, and logs — without SSH, without a bastion, without a separate monitoring stack.</p>
             <ul class="checks">
@@ -690,7 +690,7 @@
 
         <article class="feature reveal">
           <div class="copy">
-            <p class="eyebrow">03 · Verify &amp; settle</p>
+            <p class="eyebrow">Verify &amp; settle</p>
             <h2 class="h2">A receipt for every accepted job.</h2>
             <p>Verification is the product. Each completed job carries an acceptance record: what ran, where, against which criteria, and what was paid out. Work that fails the check is not billed to you and is not paid to the host.</p>
             <ul class="checks">
@@ -730,12 +730,12 @@
         </div>
         <div class="dial">
           <svg viewBox="0 0 220 220" role="img" aria-label="Diagram contrasting billable accepted work with unbilled failed work">
-            <circle cx="110" cy="110" r="86" fill="none" stroke="#e3e9f0" stroke-width="14" />
-            <circle cx="110" cy="110" r="86" fill="none" stroke="#0e2e47" stroke-width="14" stroke-linecap="round"
+            <circle cx="110" cy="110" r="86" fill="none" stroke="#cdd3d1" stroke-width="14" />
+            <circle cx="110" cy="110" r="86" fill="none" stroke="#15191b" stroke-width="14" stroke-linecap="round"
                     stroke-dasharray="486 540" stroke-dashoffset="0" transform="rotate(-90 110 110)" />
-            <circle cx="110" cy="110" r="62" fill="none" stroke="#e3e9f0" stroke-width="1" />
-            <text x="110" y="110" text-anchor="middle" fill="#0e2e47" font-size="28">Accepted</text>
-            <text class="t2" x="110" y="132" text-anchor="middle" fill="#66768a" font-size="9.5">= BILLABLE UNIT</text>
+            <circle cx="110" cy="110" r="62" fill="none" stroke="#cdd3d1" stroke-width="1" />
+            <text x="110" y="110" text-anchor="middle" fill="#15191b" font-size="28">Accepted</text>
+            <text class="t2" x="110" y="132" text-anchor="middle" fill="#586164" font-size="9.5">= BILLABLE UNIT</text>
           </svg>
           <p class="dial-caption">Rejected and requeued work sits outside the billing ring by design.</p>
         </div>
@@ -786,19 +786,19 @@
         </div>
         <div class="grid c4 reveal">
           <div class="card env">
-            <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="11" width="28" height="18" rx="1" fill="none" stroke="#0e2e47" stroke-width="1.3"/><path d="M9 11V7h16v4" fill="none" stroke="#0e2e47" stroke-width="1.3"/><path d="M11 20h12" stroke="#2f7cf6" stroke-width="2.4"/></svg>
+            <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="11" width="28" height="18" rx="1" fill="none" stroke="#15191b" stroke-width="1.3"/><path d="M9 11V7h16v4" fill="none" stroke="#15191b" stroke-width="1.3"/><path d="M11 20h12" stroke="#f2410c" stroke-width="2.4"/></svg>
             <h3>Containers</h3><p>OCI images with pinned digests</p>
           </div>
           <div class="card env">
-            <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4l11 6v14l-11 6-11-6V10z" fill="none" stroke="#0e2e47" stroke-width="1.3"/><rect x="14" y="14" width="6" height="6" fill="#2f7cf6" transform="rotate(45 17 17)"/></svg>
+            <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4l11 6v14l-11 6-11-6V10z" fill="none" stroke="#15191b" stroke-width="1.3"/><rect x="14" y="14" width="6" height="6" fill="#f2410c" transform="rotate(45 17 17)"/></svg>
             <h3>Orchestrated clusters</h3><p>Data-center capacity pools</p>
           </div>
           <div class="card env">
-            <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="6" width="24" height="9" rx="1" fill="none" stroke="#0e2e47" stroke-width="1.3"/><rect x="5" y="19" width="24" height="9" rx="1" fill="none" stroke="#0e2e47" stroke-width="1.3"/><rect x="9.5" y="9" width="3" height="3" fill="#2f7cf6"/><rect x="9.5" y="22" width="3" height="3" fill="#2f7cf6"/></svg>
+            <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="6" width="24" height="9" rx="1" fill="none" stroke="#15191b" stroke-width="1.3"/><rect x="5" y="19" width="24" height="9" rx="1" fill="none" stroke="#15191b" stroke-width="1.3"/><rect x="9.5" y="9" width="3" height="3" fill="#f2410c"/><rect x="9.5" y="22" width="3" height="3" fill="#f2410c"/></svg>
             <h3>Bare metal</h3><p>Certified micro-clusters</p>
           </div>
           <div class="card env">
-            <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 24a6 6 0 010-12 8 8 0 0115.4 2.4A5.5 5.5 0 0124 24z" fill="none" stroke="#0e2e47" stroke-width="1.3"/><path d="M17 17v6" stroke="#2f7cf6" stroke-width="2.4"/></svg>
+            <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 24a6 6 0 010-12 8 8 0 0115.4 2.4A5.5 5.5 0 0124 24z" fill="none" stroke="#15191b" stroke-width="1.3"/><path d="M17 17v6" stroke="#f2410c" stroke-width="2.4"/></svg>
             <h3>Independent hosts</h3><p>Screened consumer GPUs</p>
           </div>
         </div>
@@ -1213,7 +1213,7 @@ Get-FileHash .\TDCC_0.74.0_x64-setup.exe -Algorithm SHA256
       <div class="foot-grid">
         <div>
           <a class="brand" href="/" aria-label="TDCC home"><svg aria-hidden="true"><use href="#mark" /></svg><span class="brand-name">The Decentralized Compute Company</span></a>
-          <p class="about">A GPU marketplace, a job network that checks its own work, and Exact Core, an AI chip whose answers anyone can re-check.</p>
+          <p class="about">One account for AI compute: chat, an API, GPUs by the hour, and jobs that are checked before you pay.</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -1228,7 +1228,6 @@ Get-FileHash .\TDCC_0.74.0_x64-setup.exe -Algorithm SHA256
           <ul><li><a href="https://x.com/computecompany" target="_blank" rel="noreferrer">X / @computecompany</a></li><li><a href="https://www.linkedin.com/in/anilyagiz/" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:anil@decentralizedcompute.company">Email</a></li><li><a href="https://github.com/anilyagiz/tdcc-exact-core" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="/feed.xml">RSS</a></li></ul>
         </div>
       </div>
-      <div class="wordmark" aria-hidden="true">decentralized compute</div>
       <div class="legal"><span>© 2026 The Decentralized Compute Company</span><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/facts.html">Facts</a></span></div>
     </div>
   </footer>

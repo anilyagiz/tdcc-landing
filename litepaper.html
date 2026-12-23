@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#e6e9e8" />
   <meta name="color-scheme" content="light" />
   <title>Litepaper | The Decentralized Compute Company</title>
   <meta name="description" content="TDCC Litepaper: a verified execution layer connecting AI companies, data centers, and independent GPU capacity." />
@@ -16,42 +16,42 @@
     .prose > .lp-sec + .lp-sec { margin-top: clamp(56px, 7vw, 88px); padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--line); }
     .lp-sec > * + * { margin-top: 1.1em; }
     .lp-sec > .lp-k { display: inline-flex; align-items: center; gap: 10px; margin: 0; color: var(--muted); font-size: 14px; font-weight: 500; line-height: 1.4; }
-    .lp-k b { display: inline-grid; place-items: center; min-width: 32px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--text); color: #fff; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .lp-sec > h2 { margin-top: 14px; max-width: 22ch; font-family: var(--serif); font-weight: 700; color: var(--heading); font-size: clamp(28px, 3vw, 38px); line-height: 1.15; }
+    .lp-k b { display: inline-grid; place-items: center; min-width: 32px; height: 26px; padding: 0 8px; border-radius: 6px; background: var(--text); color: #fff; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .lp-sec > h2 { margin-top: 14px; max-width: 22ch; font-family: var(--sans); font-weight: 700; color: var(--text); font-size: clamp(28px, 3vw, 38px); line-height: 1.15; }
     .lp-sec > .lp-body { margin-top: 20px; }
     .lp-sec > .grid, .lp-sec > .lp-flow, .lp-sec > .lp-road, .lp-sec > .lp-stats, .lp-sec > .lp-split { margin-top: 32px; }
     .lp-sec > .callout { margin-top: 28px; }
     .toc a { font-variant-numeric: tabular-nums; }
 
     /* cards inside prose */
-    .prose .grid > .card { background: #fff; box-shadow: var(--shadow); }
+    .prose .grid > .card { background: var(--surface); }
     .prose .card h3 { margin-top: 0; font-size: 20px; }
     .prose .card p { margin-top: 8px; font-size: 15px; line-height: 1.6; }
-    .prose .card .k { margin-bottom: 14px; background: var(--panel); }
+    .prose .card .k { margin-bottom: 14px; background: var(--sunk); }
 
     /* how it works: numbered steps as rounded cards */
     .prose .lp-flow { list-style: none; padding: 0; display: grid; gap: 12px; }
-    .prose .lp-flow li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; margin: 0; padding: 20px 22px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow); }
-    .lp-flow .n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #f1ffe3; border: 1px solid #d9f5bd; color: var(--lime-ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .prose .lp-flow li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; margin: 0; padding: 20px 22px; border-radius: 14px; background: var(--surface); }
+    .lp-flow .n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--hot-wash); border: 1px solid var(--ok-wash); color: var(--hot-ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .prose .lp-flow h3 { margin: 0; color: var(--text); font-size: 18px; font-weight: 600; line-height: 1.3; }
     .lp-flow p { margin-top: 4px; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
 
     /* roadmap */
     .prose .lp-road { list-style: none; padding: 0; display: grid; gap: 12px; }
-    .prose .lp-road li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; margin: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
-    .lp-road .ph { align-self: start; justify-self: start; display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--text); font-size: 13px; font-weight: 500; white-space: nowrap; }
+    .prose .lp-road li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; margin: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--sunk); }
+    .lp-road .ph { align-self: start; justify-self: start; display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 14px; font-weight: 500; white-space: nowrap; }
     .prose .lp-road h3 { margin: 0; color: var(--text); font-size: 18px; font-weight: 600; line-height: 1.3; }
     .lp-road p { margin-top: 6px; color: var(--body); font-size: 15.5px; line-height: 1.65; }
 
     /* capital stats */
     .lp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .lp-stats > div { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+    .lp-stats > div { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--sunk); }
     .lp-stats .stat-n { font-size: clamp(32px, 3.4vw, 44px); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .lp-stats .stat-l { margin-top: 10px; font-size: 14px; line-height: 1.5; }
 
     /* risks and principles */
     .lp-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .lp-split > div { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow); }
+    .lp-split > div { padding: 24px; border-radius: 14px; background: var(--surface); }
     .lp-split h3 { margin: 0 0 12px !important; color: var(--text) !important; font-size: 15px !important; font-weight: 600 !important; }
     .lp-split ul { margin: 0; padding-left: 1.1em; font-size: 15.5px; line-height: 1.6; }
     .lp-split li + li { margin-top: .4em; }
@@ -101,8 +101,8 @@
         <a href="/app.html">App</a>
         <a href="/exact-core.html">Exact Core</a>
         <a href="/cask-q.html">Research</a>
-        <a href="/team.html">Company</a>
-        <a class="btn solid sm nav-cta" href="/#join">Get started</a>
+        <a href="/team.html" aria-current="page">Company</a>
+        <a class="btn solid sm nav-cta" href="/account.html">Get started</a>
       </nav>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </div>
@@ -110,13 +110,15 @@
   <!-- /chrome:nav -->
 
   <main id="content">
-    <header class="page-head">
-      <div class="wrap">
+    <header class="page-head" data-field>
+      <div class="stage" aria-hidden="true"></div>
+      <div class="chap" data-scene="rack" data-theme="cold"><div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>Litepaper</span></nav>
         <h1 class="display">The compute layer for AI.</h1>
         <p class="lede">TDCC connects AI companies with data centers and GPUs so they can train, fine-tune, and run models without managing every machine themselves.</p>
         <div class="page-meta"><span>Version 1.0</span><span>July 2026</span><span>Seven sections</span></div>
       </div>
+    </div>
     </header>
 
     <div class="wrap">
@@ -144,10 +146,10 @@
             <p class="lp-k"><b>02</b> Mission</p>
             <h2 id="mission-h">Make the full AI model lifecycle easier.</h2>
             <div class="grid c2">
-              <article class="card"><span class="k">For</span><h3>AI companies</h3><p>Get compute for training, fine-tuning, inference, and evaluation.</p></article>
-              <article class="card"><span class="k">For</span><h3>Data centers</h3><p>Turn available GPU capacity into useful, recurring work.</p></article>
-              <article class="card"><span class="k">For</span><h3>GPU operators</h3><p>Earn by running approved AI jobs on compatible hardware.</p></article>
-              <article class="card"><span class="k">For</span><h3>Developers</h3><p>Use one API instead of building your own compute network.</p></article>
+              <article class="card"><h3>AI companies</h3><p>Get compute for training, fine-tuning, inference, and evaluation.</p></article>
+              <article class="card"><h3>Data centers</h3><p>Turn available GPU capacity into useful, recurring work.</p></article>
+              <article class="card"><h3>GPU operators</h3><p>Earn by running approved AI jobs on compatible hardware.</p></article>
+              <article class="card"><h3>Developers</h3><p>Use one API instead of building your own compute network.</p></article>
             </div>
           </section>
 
@@ -167,10 +169,10 @@
             <p class="lp-k"><b>04</b> Product</p>
             <h2 id="product-h">Everything AI teams need to run models.</h2>
             <div class="grid c2">
-              <article class="card"><span class="k">Workload</span><h3>Training</h3><p>Train models on suitable distributed capacity.</p></article>
-              <article class="card"><span class="k">Workload</span><h3>Fine-tuning</h3><p>Customize open models with LoRA and QLoRA.</p></article>
-              <article class="card"><span class="k">Workload</span><h3>Inference</h3><p>Run batch jobs, APIs, image generation, and embeddings.</p></article>
-              <article class="card"><span class="k">Workload</span><h3>Evaluation</h3><p>Test models, generate data, and compare results.</p></article>
+              <article class="card"><h3>Training</h3><p>Train models on suitable distributed capacity.</p></article>
+              <article class="card"><h3>Fine-tuning</h3><p>Customize open models with LoRA and QLoRA.</p></article>
+              <article class="card"><h3>Inference</h3><p>Run batch jobs, APIs, image generation, and embeddings.</p></article>
+              <article class="card"><h3>Evaluation</h3><p>Test models, generate data, and compare results.</p></article>
             </div>
           </section>
 
@@ -249,7 +251,7 @@
       <div class="foot-grid">
         <div>
           <a class="brand" href="/" aria-label="TDCC home"><svg aria-hidden="true"><use href="#mark" /></svg><span class="brand-name">The Decentralized Compute Company</span></a>
-          <p class="about">A GPU marketplace, a job network that checks its own work, and Exact Core, an AI chip whose answers anyone can re-check.</p>
+          <p class="about">One account for AI compute: chat, an API, GPUs by the hour, and jobs that are checked before you pay.</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -264,12 +266,12 @@
           <ul><li><a href="https://x.com/computecompany" target="_blank" rel="noreferrer">X / @computecompany</a></li><li><a href="https://www.linkedin.com/in/anilyagiz/" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:anil@decentralizedcompute.company">Email</a></li><li><a href="https://github.com/anilyagiz/tdcc-exact-core" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="/feed.xml">RSS</a></li></ul>
         </div>
       </div>
-      <div class="wordmark" aria-hidden="true">decentralized compute</div>
       <div class="legal"><span>© 2026 The Decentralized Compute Company</span><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/facts.html">Facts</a></span></div>
     </div>
   </footer>
   <!-- /chrome:footer -->
   <script src="/js/market.js"></script>
   <script src="/js/site.js"></script>
+  <script src="/js/field.js"></script>
 </body>
 </html>
