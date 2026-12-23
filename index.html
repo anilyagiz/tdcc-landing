@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f4ecdc" />
+  <meta name="theme-color" content="#f1f3f3" />
   <meta name="color-scheme" content="light" />
 
-  <title>The Decentralized Compute Company | The Grid for AI Compute</title>
-  <meta name="description" content="TDCC is an AI inference and compute network. One API routes training, fine-tuning, and inference across data centers and independent GPUs, and verifies every result before anyone is paid." />
+  <title>TDCC | The world's idle GPUs, ready for your work</title>
+  <meta name="description" content="TDCC is one account for AI compute: chat with a model, call an OpenAI-compatible API, rent GPUs by the hour, and send jobs that are checked before you pay." />
   <meta name="keywords" content="AI inference, AI compute, decentralized compute, distributed GPU, open weight models, fine tuning, GPU network, DePIN, verified compute, serverless inference, inference gateway" />
   <meta name="author" content="The Decentralized Compute Company" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
@@ -21,566 +21,139 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Decentralized Compute Company" />
-  <meta property="og:title" content="The Decentralized Compute Company — the grid for AI compute" />
-  <meta property="og:description" content="One API for inference, fine-tuning, and training across every available GPU. Verified before it is paid." />
+  <meta property="og:title" content="TDCC: the world's idle GPUs, ready for your work" />
+  <meta property="og:description" content="TDCC is one account for AI compute: chat with a model, call an OpenAI-compatible API, rent GPUs by the hour, and send jobs that are checked before you pay." />
   <meta property="og:url" content="https://decentralizedcompute.company/" />
-  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v2.jpg" />
+  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v4.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="TDCC: Every GPU on Earth, working as one. Uncensored AI chat, a pay-per-token API and a GPU marketplace on one network." />
+  <meta property="og:image:alt" content="TDCC: the world's idle GPUs, ready for your work. A globe of points with working GPUs lit in orange." />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@computecompany" />
-  <meta name="twitter:title" content="The Decentralized Compute Company — the grid for AI compute" />
-  <meta name="twitter:description" content="One API for inference, fine-tuning, and training across every available GPU. Verified before it is paid." />
-  <meta name="twitter:image" content="https://decentralizedcompute.company/assets/og-image-v2.jpg" />
+  <meta name="twitter:title" content="TDCC: the world's idle GPUs, ready for your work" />
+  <meta name="twitter:description" content="TDCC is one account for AI compute: chat with a model, call an OpenAI-compatible API, rent GPUs by the hour, and send jobs that are checked before you pay." />
+  <meta name="twitter:image" content="https://decentralizedcompute.company/assets/og-image-v4.jpg" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg: #ffffff;
-      --soft: #f5f8fb;
-      --card: #ffffff;
-      --ink: #06122a;
-      --heading: #0e2e47;
-      --body: #334457;
-      --muted: #66768a;
-      --line: #e3e9f0;
-      --line-2: #d3dce6;
-      --lime: #b9ff78;
-      --lime-ink: #143a19;
-      --blue: #2f7cf6;
-      --ok: #16a34a;
-      --warn: #d97706;
-      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-      --wrap: 1200px;
-      --gutter: clamp(16px, 4vw, 40px);
-      --shadow: 0 1px 2px rgba(6, 18, 42, .04), 0 8px 24px -12px rgba(6, 18, 42, .12);
-      --shadow-lg: 0 2px 6px rgba(6, 18, 42, .04), 0 30px 60px -24px rgba(6, 18, 42, .22);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: var(--bg); color: var(--body);
-      font-family: var(--sans); font-size: 16px; line-height: 1.6;
-      -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    img, svg { display: block; max-width: 100%; }
-    ::selection { background: var(--lime); color: var(--lime-ink); }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
-    .skip-link { position: absolute; left: -9999px; top: 12px; z-index: 200; padding: 10px 14px; background: var(--ink); color: #fff; border-radius: 8px; }
-    .skip-link:focus { left: 12px; }
-    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-    .mono { font-family: var(--mono); }
-
-    /* ---------- type ---------- */
-    .display { font-family: var(--serif); font-weight: 700; color: var(--heading); letter-spacing: -.015em; line-height: 1.04; margin: 0; }
-    h2.title { font-size: clamp(30px, 4vw, 44px); font-weight: 600; color: var(--ink); letter-spacing: -.025em; line-height: 1.12; margin: 0; }
-    h3 { color: var(--ink); font-weight: 600; letter-spacing: -.01em; margin: 0; }
-    .lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--body); max-width: 640px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted); margin: 0 0 14px; }
-    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(185, 255, 120, .35); }
-    .section { padding: clamp(72px, 10vw, 128px) 0; }
-    .section-head { text-align: center; display: grid; justify-items: center; gap: 14px; margin-bottom: clamp(36px, 5vw, 56px); }
-    .section-head .lede { margin: 0; }
-
-    /* ---------- buttons ---------- */
-    .btn { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 500; font-size: 16px; white-space: nowrap; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
-    .btn:hover { transform: translateY(-1px); }
-    .btn.dark, .btn.solid { background: var(--ink); color: #fff; box-shadow: 0 6px 18px -8px rgba(6, 18, 42, .6); }
-    .btn.dark:hover, .btn.solid:hover { background: #12244a; }
-    .btn.light { background: #fff; color: var(--ink); border: 1px solid var(--line-2); }
-    .btn.light:hover { border-color: #b9c6d4; }
-    .btn.sm { height: 36px; padding: 0 16px; font-size: 14px; }
-    .btn .arr { transition: transform .15s ease; }
-    .btn:hover .arr { transform: translateX(2px); }
-    .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 500; background: var(--soft); border: 1px solid var(--line); color: var(--body); white-space: nowrap; }
-    .chip.live { background: #ecfdf3; border-color: #c7f0d6; color: #11733a; }
-    .chip.live::before, .dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .chip.pilot { background: #eff6ff; border-color: #d4e4fd; color: #1d4ed8; }
-    .chip.plan { background: #fff7ed; border-color: #fde2c3; color: #b45309; }
-
-    /* ---------- nav (shared chrome markup, see scripts/chrome.py) ---------- */
-    .nav { position: fixed; top: 14px; left: 0; right: 0; z-index: 100; padding: 0 var(--gutter); }
-    .nav-inner { position: relative; max-width: calc(var(--wrap) - 2 * var(--gutter)); margin: 0 auto; display: flex; align-items: center; gap: 18px; height: 60px; padding: 0 10px 0 20px; border-radius: 18px; background: rgba(255, 255, 255, .72); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border: 1px solid rgba(255, 255, 255, .8); box-shadow: 0 4px 24px -10px rgba(6, 18, 42, .18); transition: background .2s ease; }
-    .nav.scrolled .nav-inner { background: rgba(255, 255, 255, .92); border-color: var(--line); }
-    .brand { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 700; font-size: 19px; letter-spacing: -.02em; }
-    .brand svg { width: 34px; height: 23px; }
-    .nav-links { flex: 1; display: flex; align-items: center; gap: 4px; margin-left: 8px; }
-    .nav-links a { padding: 8px 12px; border-radius: 10px; font-size: 15px; white-space: nowrap; color: #42536a; transition: background .15s, color .15s; }
-    .nav-links a:hover { background: rgba(6, 18, 42, .05); color: var(--ink); }
-    .nav-links a[aria-current="page"], .nav-links a.acct { color: var(--ink); }
-    .nav-links a.acct { margin-left: auto; font-weight: 500; }
-    .nav-links .nav-cta { margin-left: auto; padding: 0 16px; color: #fff; }
-    .nav-links .nav-cta:hover { background: #12244a; color: #fff; }
-    .nav-links a.acct + .nav-cta { margin-left: 4px; }
-    .menu-btn { display: none; margin-left: auto; width: 42px; height: 42px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; }
-    .menu-btn span { display: block; width: 18px; height: 2px; margin: 4px auto; background: var(--ink); border-radius: 2px; transition: transform .2s; }
-    .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
-    .menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
-
-    /* ---------- hero ---------- */
-    .hero { position: relative; isolation: isolate; padding: 150px 0 0; overflow: hidden; background-color: #f4ecdc; }
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: url("/assets/hero-landscape.jpg"); background-image: image-set(url("/assets/hero-landscape.webp") type("image/webp"), url("/assets/hero-landscape.jpg") type("image/jpeg")); background-size: cover; background-position: center bottom; background-repeat: no-repeat; animation: plate-in 1.4s cubic-bezier(.2, .7, .2, 1) both; }
-    .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff); pointer-events: none; }
-    .hero-inner { position: relative; z-index: 1; text-align: center; display: grid; justify-items: center; }
-    .hero .pill { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border-radius: 999px; background: rgba(255, 255, 255, .7); border: 1px solid rgba(255, 255, 255, .9); font-size: 14px; color: var(--body); margin-bottom: 26px; box-shadow: var(--shadow); }
-    .hero .pill b { background: var(--ink); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; }
-    .hero h1 { font-size: clamp(42px, 7.2vw, 80px); max-width: 900px; }
-    .hero .lede { margin: 22px auto 30px; text-align: center; color: #34475c; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-    .hero-note { margin: 16px 0 0; font-size: 14px; color: #52657a; }
-
-    /* app window mock */
-    .window { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; text-align: left; }
-    .hero-window { position: relative; margin: 64px auto 0; max-width: 1080px; display: grid; grid-template-columns: 210px 1fr; min-height: 470px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; }
-    .win-side { background: var(--soft); border-right: 1px solid var(--line); padding: 16px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
-    .win-side .brand { font-size: 16px; padding: 4px 8px 14px; }
-    .win-side .brand svg { width: 28px; height: 19px; }
-    .side-item { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 9px; color: #4b5c71; }
-    .side-item svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .side-item.on { background: #fff; color: var(--ink); font-weight: 500; box-shadow: var(--shadow); }
-    .side-foot { margin-top: auto; padding: 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
-    .side-foot small { display: block; color: var(--muted); font-size: 12px; }
-    .side-foot strong { font-size: 20px; color: var(--ink); letter-spacing: -.02em; }
-    .bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 8px; }
-    .bar i { display: block; height: 100%; background: var(--ink); border-radius: inherit; }
-    .win-main { padding: 22px 26px; min-width: 0; }
-    .win-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .win-top h3 { font-size: 22px; letter-spacing: -.02em; }
-    .win-top .btn { margin-left: auto; }
-    .win-tools { display: flex; gap: 10px; margin-bottom: 16px; }
-    .fake-input { flex: 1; height: 36px; border: 1px solid var(--line); border-radius: 10px; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--muted); font-size: 14px; }
-    .fake-input svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
-    .fake-select { height: 36px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; display: flex; align-items: center; font-size: 14px; color: var(--body); white-space: nowrap; }
-    .job-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .job { border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 8px; align-content: start; background: #fff; }
-    .job-head { display: flex; align-items: center; gap: 8px; }
-    .job-ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--ink); }
-    .job h4 { margin: 0; font-size: 15px; color: var(--ink); font-weight: 600; }
-    .job p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
-    .job .meta { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
-    .dot { display: inline-flex; align-items: center; gap: 6px; }
-    .dot.ok { color: var(--ok); }
-    .dot.run { color: var(--blue); }
-    .dot.wait { color: var(--warn); }
-
-    /* ---------- trust strip ---------- */
-    .trust { padding: 30px 0 8px; border-top: 1px solid var(--line); display: grid; gap: 18px; }
-    .trust-head { display: flex; justify-content: center; }
-    .raise { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow); font-size: 14.5px; color: var(--body); }
-    .raise b { color: var(--ink); font-weight: 600; }
-    .raise .tag { background: var(--lime); color: var(--lime-ink); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
-    .marquee { position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-    .marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
-    .marquee:hover .marquee-track { animation-play-state: paused; }
-    .marquee-set { display: flex; align-items: center; gap: 56px; padding-right: 56px; }
-    .eco { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; font-size: 19px; letter-spacing: -.02em; white-space: nowrap; }
-    .eco small { font-weight: 400; font-size: 13.5px; color: var(--muted); letter-spacing: 0; }
-    .eco img { height: 24px; width: auto; flex: none; }
-    .eco .eco-mark { width: 36px; height: 24px; color: var(--ink); flex: none; }
-    /* GenLayer's rule: clear space around the logo equal to the height of its mark. */
-    .eco-full { gap: 0; }
-    .eco-full img { height: 25px; margin: 0 25px; }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-
-    /* ---------- statement + stats ---------- */
-    .statement { text-align: center; padding-bottom: 40px; }
-    .statement .display { font-size: clamp(32px, 5vw, 54px); max-width: 860px; margin: 0 auto; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 52px; }
-    .stat { background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 24px; text-align: left; }
-    .stat strong { display: block; font-family: var(--serif); font-size: clamp(34px, 4vw, 46px); color: var(--heading); line-height: 1; letter-spacing: -.02em; }
-    .stat span { display: block; margin-top: 12px; font-size: 14.5px; color: var(--body); }
-
-    /* ---------- feature split ---------- */
-    .split { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
-    .split.rev { grid-template-columns: .95fr 1.05fr; }
-    .split.rev .split-copy { order: 2; }
-    .split-copy .lede { margin: 16px 0 28px; }
-    .points { display: grid; gap: 18px; margin: 0 0 30px; padding: 0; list-style: none; }
-    .points li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
-    .points .ic { width: 36px; height: 36px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); display: grid; place-items: center; }
-    .points .ic svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .points h3 { font-size: 16px; }
-    .points p { margin: 3px 0 0; font-size: 15px; color: var(--muted); }
-    .stage { position: relative; border-radius: 24px; padding: clamp(18px, 3vw, 34px); background: linear-gradient(160deg, #f6ecd9 0%, #fbf6ec 45%, #eef4e2 100%); border: 1px solid var(--line); overflow: hidden; }
-
-    /* chat mock */
-    .chat { display: grid; gap: 12px; padding: 18px; }
-    .chat-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 14px; }
-    .chat-top .model { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); }
-    .chat-top .model i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
-    .bal { font-family: var(--mono); font-size: 13px; color: var(--ink); background: var(--soft); border: 1px solid var(--line); padding: 3px 10px; border-radius: 999px; }
-    .msg { max-width: 86%; padding: 11px 14px; border-radius: 16px; font-size: 14.5px; line-height: 1.55; }
-    .msg.user { justify-self: end; background: var(--ink); color: #fff; border-bottom-right-radius: 6px; }
-    .msg.bot { background: var(--soft); border: 1px solid var(--line); color: var(--body); border-bottom-left-radius: 6px; }
-    .msg.bot code { font-family: var(--mono); font-size: 12.5px; background: #fff; border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
-    .cost { justify-self: start; display: flex; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); padding-left: 4px; }
-    .cost b { color: var(--ink); font-weight: 500; }
-    .composer { margin: 4px 18px 18px; height: 46px; border: 1px solid var(--line-2); border-radius: 14px; display: flex; align-items: center; padding: 0 6px 0 14px; color: var(--muted); font-size: 14px; }
-    .composer .typed { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-    .composer.has-text .typed { color: var(--ink); }
-    .composer .send { position: relative; flex: none; margin-left: auto; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); display: grid; place-items: center; }
-    .composer svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    #chat-demo { padding-bottom: clamp(18px, 3vw, 34px); }
-    #chat-demo .chat { min-height: 262px; align-content: start; }
-    @media (min-width: 641px) { #chat-demo { padding-bottom: 128px; } }
-    .float-card { position: absolute; right: 18px; bottom: 18px; width: 230px; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-lg); font-size: 13px; }
-    .float-card .row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--muted); }
-    .float-card .row b { color: var(--ink); font-weight: 500; font-family: var(--mono); font-size: 12.5px; }
-    .float-card h4 { margin: 0 0 6px; font-size: 13px; color: var(--ink); }
-
-    /* flow builder mock */
-    .flow { position: relative; padding: 26px 18px 30px; background-image: radial-gradient(circle, #d4dde7 1px, transparent 1.2px); background-size: 18px 18px; display: grid; justify-items: center; gap: 0; }
-    .flow-top { display: flex; gap: 8px; justify-self: stretch; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 13px; }
-    .node { width: min(320px, 100%); background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; box-shadow: var(--shadow); }
-    .node .ni { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--ink); }
-    .node small { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .node strong { font-size: 14.5px; color: var(--ink); font-weight: 600; }
-    .wire { width: 2px; height: 26px; background: var(--line-2); position: relative; }
-    .wire::after { content: ""; position: absolute; left: -3px; bottom: -2px; width: 8px; height: 8px; border-right: 2px solid var(--line-2); border-bottom: 2px solid var(--line-2); transform: rotate(45deg); }
-    .branch { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(480px, 100%); position: relative; padding-top: 26px; }
-    .branch::before { content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 14px; border: 2px solid var(--line-2); border-bottom: 0; border-radius: 12px 12px 0 0; }
-    .branch .label { position: absolute; top: 2px; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--muted); }
-    .branch .label.l { left: calc(25% - 40px); }
-    .branch .label.r { right: calc(25% - 40px); }
-    .branch .node { width: 100%; grid-template-columns: 30px 1fr; }
-    .branch .node .ni { width: 30px; height: 30px; }
-    .mini-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
-    .mini { border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: #fff; }
-    .mini h3 { font-size: 16.5px; margin-bottom: 6px; }
-    .mini p { margin: 0; font-size: 15px; color: var(--muted); }
-
-    /* ---------- bento ---------- */
-    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-    .tile { grid-column: span 2; border: 1px solid var(--line); border-radius: 22px; background: var(--soft); padding: 22px; display: flex; flex-direction: column; gap: 6px; min-height: 330px; overflow: hidden; }
-    .tile.wide { grid-column: span 3; }
-    .tile h3 { font-size: 17px; }
-    .tile > p { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
-    .panel { margin-top: auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 13.5px; box-shadow: var(--shadow); }
-    .panel-h { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--ink); margin-bottom: 10px; font-size: 13.5px; }
-    .panel-h small { font-weight: 400; color: var(--muted); font-size: 12px; }
-    .lrow { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
-    .lrow:first-of-type { border-top: 0; }
-    .lrow b { color: var(--ink); font-weight: 500; }
-    .lrow small { display: block; color: var(--muted); font-size: 12px; }
-    .lrow .v { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
-    .tl { display: grid; gap: 7px; }
-    .tl div { display: grid; grid-template-columns: 16px 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
-    .tl i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ok); background: #ecfdf3; }
-    .tl .re i { border-color: var(--warn); background: #fff7ed; }
-    .tl .re span { color: var(--warn); font-weight: 500; }
-    .tl em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-    .code-panel { background: #0b1628; border-color: #1b2a44; color: #cbd6e6; font-family: var(--mono); font-size: 12.5px; line-height: 1.75; white-space: pre; overflow: hidden; }
-    .code-panel .k { color: #9ad1ff; } .code-panel .s { color: #c6f59b; } .code-panel .c { color: #6c7f99; }
-    .spark { display: flex; align-items: flex-end; gap: 5px; height: 76px; margin: 8px 0 10px; }
-    .spark i { flex: 1; background: linear-gradient(180deg, #2f7cf6, #8fbaff); border-radius: 4px 4px 1px 1px; opacity: .85; }
-    .topup { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 12px; }
-    .topup span { text-align: center; padding: 9px 0; border: 1px solid var(--line); border-radius: 10px; font-weight: 600; color: var(--ink); font-size: 14px; }
-    .topup span.on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; }
-
-    /* ---------- CTA band ---------- */
-    .cta-band { position: relative; margin: 0 var(--gutter); border-radius: 28px; overflow: hidden; background-color: #f4ecdc; background-image: url("/assets/hero-landscape.jpg"); background-image: image-set(url("/assets/hero-landscape.webp") type("image/webp"), url("/assets/hero-landscape.jpg") type("image/jpeg")); background-size: cover; background-position: center 78%; text-align: center; padding: clamp(64px, 9vw, 110px) 24px clamp(150px, 16vw, 210px); }
-    .cta-band .display { font-size: clamp(32px, 5vw, 56px); position: relative; }
-    .cta-band .lede { margin: 18px auto 28px; position: relative; }
-    .cta-band .hero-actions { position: relative; }
-
-    /* ---------- exact core ---------- */
-    .dark-card { background: #07111f; color: #c7d3e3; border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: center; position: relative; overflow: hidden; }
-    .dark-card::before { content: ""; position: absolute; inset: auto -20% -60% 30%; height: 120%; background: radial-gradient(closest-side, rgba(185, 255, 120, .14), transparent); pointer-events: none; }
-    .dark-card .eyebrow { color: #8fa3bd; }
-    .dark-card h2.title { color: #fff; }
-    .dark-card .lede { color: #a9b8cc; margin: 16px 0 26px; }
-    .dark-card .btn.light { background: transparent; color: #fff; border-color: #2a3b56; }
-    .dark-card .btn.lime { background: var(--lime); color: var(--lime-ink); }
-    .ec-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 0 28px; }
-    .ec-steps div { border: 1px solid #1c2c45; border-radius: 14px; padding: 14px; background: rgba(255, 255, 255, .02); }
-    .ec-steps b { display: block; color: #fff; font-size: 14.5px; margin-bottom: 3px; }
-    .ec-steps span { font-size: 13.5px; color: #93a4ba; }
-    .term { position: relative; background: #0b1a2e; border: 1px solid #1c2c45; border-radius: 16px; overflow: hidden; font-family: var(--mono); font-size: 12.5px; line-height: 1.8; }
-    .term-top { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid #1c2c45; color: #7f93ad; font-size: 12px; }
-    .term-top i { width: 10px; height: 10px; border-radius: 50%; background: #263852; }
-    .term-top .tag { margin-left: auto; color: #fca5a5; background: rgba(248, 113, 113, .12); padding: 1px 8px; border-radius: 999px; font-size: 11px; }
-    .term pre { margin: 0; padding: 16px 18px; white-space: pre-wrap; color: #c7d3e3; }
-    .term .g { color: #b9ff78; } .term .r { color: #fca5a5; } .term .d { color: #6b809c; }
-    .ec-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-    .ec-metrics div { border: 1px solid #1c2c45; border-radius: 12px; padding: 12px; }
-    .ec-metrics strong { display: block; color: #fff; font-size: 20px; letter-spacing: -.02em; }
-    .ec-metrics span { font-size: 12px; color: #8396ae; }
-    .honest { position: relative; margin: 14px 0 0; font-size: 12.5px; color: #7f93ad; }
-
-    /* ---------- developers ---------- */
-    .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #0f1d33; border: 1px solid #1c2c45; margin: 10px 10px 0; width: max-content; max-width: calc(100% - 20px); overflow-x: auto; }
-    .tabs button { border: 0; background: transparent; color: #8fa3bd; font: 500 13px var(--sans); padding: 7px 12px; border-radius: 9px; cursor: pointer; }
-    .tabs button[aria-selected="true"] { background: #1d2f4d; color: #fff; }
-    .dev-win { background: #0b1628; border: 1px solid #1b2a44; border-radius: 20px; box-shadow: var(--shadow-lg); overflow: hidden; }
-    .dev-win pre { margin: 0; padding: 18px 20px 22px; font: 13px/1.75 var(--mono); color: #cbd6e6; overflow-x: auto; min-height: 290px; }
-    .dev-win pre[hidden] { display: none; }
-    .dev-win .k { color: #9ad1ff; } .dev-win .s { color: #c6f59b; } .dev-win .c { color: #6c7f99; }
-    .dev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
-    .dev-grid div { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
-    .dev-grid b { color: var(--ink); font-size: 15px; }
-    .dev-grid p { margin: 3px 0 0; font-size: 14px; color: var(--muted); }
-
-    /* ---------- table ---------- */
-    .table-wrap { border: 1px solid var(--line); border-radius: 20px; overflow-x: auto; background: #fff; box-shadow: var(--shadow); }
-    table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 720px; }
-    th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); padding: 14px 18px; background: var(--soft); border-bottom: 1px solid var(--line); }
-    td { padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--body); }
-    tr:last-child td { border-bottom: 0; }
-    td:first-child { color: var(--ink); font-weight: 500; }
-    td code { font-family: var(--mono); font-size: 12.5px; background: var(--soft); border: 1px solid var(--line); padding: 2px 7px; border-radius: 6px; color: var(--ink); }
-
-    /* ---------- pricing steps ---------- */
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
-    .step { border: 1px solid var(--line); border-radius: 22px; padding: 26px; background: #fff; position: relative; }
-    .step::before { counter-increment: s; content: "0" counter(s); font-family: var(--mono); font-size: 13px; color: var(--muted); }
-    .step h3 { font-size: 19px; margin: 18px 0 8px; }
-    .step p { margin: 0; font-size: 15px; color: var(--muted); }
-    .step .big { font-family: var(--serif); font-weight: 700; color: var(--heading); font-size: 44px; letter-spacing: -.02em; line-height: 1; margin-top: 18px; }
-    .price-note { text-align: center; margin: 22px 0 0; font-size: 14px; color: var(--muted); }
-
-    /* ---------- notes ---------- */
-    .notes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .note { border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px; background: #fff; transition: transform .15s, box-shadow .15s; }
-    .note:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-    .note h3 { font-size: 16.5px; line-height: 1.35; }
-    .note p { margin: 0; font-size: 14.5px; color: var(--muted); }
-    .note .more { margin-top: auto; font-size: 14px; color: var(--ink); font-weight: 500; }
-
-    /* ---------- FAQ ---------- */
-    .faq { max-width: 820px; margin: 0 auto; border-top: 1px solid var(--line); }
-    .faq details { border-bottom: 1px solid var(--line); }
-    .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 22px 4px; font-size: 18px; font-weight: 500; color: var(--ink); }
-    .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: "+"; font-size: 24px; font-weight: 300; color: var(--muted); transition: transform .2s; flex: none; }
-    .faq details[open] summary::after { transform: rotate(45deg); }
-    .faq details p { margin: -6px 4px 22px; color: var(--body); max-width: 700px; }
-
-    /* ---------- join ---------- */
-    .join { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: center; border: 1px solid var(--line); border-radius: 28px; padding: clamp(26px, 5vw, 52px); background: linear-gradient(140deg, #fbf5ea, #fff 55%, #f2f6e8); }
-    .join form { display: grid; gap: 12px; }
-    .join label { font-size: 14px; font-weight: 500; color: var(--ink); }
-    .join-row { display: flex; gap: 10px; }
-    .join input { flex: 1; min-width: 0; height: 46px; border: 1px solid var(--line-2); border-radius: 999px; padding: 0 18px; font: 15px var(--sans); color: var(--ink); background: #fff; }
-    .join input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
-    .join .msg-box { font-size: 14.5px; padding: 12px 14px; border-radius: 14px; background: #ecfdf3; color: #11733a; border: 1px solid #c7f0d6; }
-    .join .msg-box.error { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
-    .link-btn { border: 0; background: none; padding: 0; font: 500 14px var(--sans); color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
-    .join-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-
-    /* ---------- footer (shared chrome markup) ---------- */
-    footer { margin-top: clamp(72px, 10vw, 120px); border-top: 1px solid var(--line); background: var(--soft); overflow: hidden; }
-    .foot-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; padding: 56px 0 32px; }
-    footer .brand .brand-name { font-size: 16px; }
-    footer .about { font-size: 14.5px; color: var(--muted); max-width: 320px; margin: 14px 0 0; }
-    footer h4 { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--ink); }
-    footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14.5px; }
-    footer ul a { color: var(--muted); }
-    footer ul a:hover { color: var(--ink); }
-    .wordmark { font-family: var(--serif); font-weight: 700; font-size: clamp(44px, 10.5vw, 140px); line-height: .9; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px var(--line-2); white-space: nowrap; margin: 8px 0 -8px; user-select: none; }
-    .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 20px 0 30px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
-    .legal a:hover { color: var(--ink); }
-
-    /* ---------- reveal ---------- */
-    .reveal { opacity: 0; transform: translateY(16px); filter: blur(6px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1), filter .7s ease; }
-    .reveal.in { opacity: 1; transform: none; filter: none; }
-
-    /* ---------- motion ---------- */
-    @keyframes plate-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
-    @keyframes blur-in { from { opacity: 0; filter: blur(10px); transform: translateY(16px); } to { opacity: 1; filter: none; transform: none; } }
-    @keyframes nav-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
-    @keyframes blink { 50% { opacity: 0; } }
-    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
-    @keyframes ring { from { opacity: .9; transform: scale(.8); } to { opacity: 0; transform: scale(1.25); } }
-    @keyframes travel { from { top: -6px; opacity: 1; } to { top: 24px; opacity: 0; } }
-    @keyframes beat { 0%, 100% { box-shadow: 0 0 0 0 currentColor; } 50% { box-shadow: 0 0 0 4px transparent; } }
-    @keyframes cell-pop { from { transform: scale(.4); } 60% { transform: scale(1.12); } to { transform: none; } }
-    .intro { animation: blur-in .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
-    .nav-inner { animation: nav-in .6s cubic-bezier(.2, .7, .2, 1) both; }
-    .pop { animation: pop .38s cubic-bezier(.2, .9, .3, 1.2) both; }
-    .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -2px; background: var(--ink); animation: blink 1s steps(1) infinite; }
-    .click { position: relative; }
-    .click::after { content: ""; position: absolute; inset: -5px; border-radius: inherit; border: 2px solid var(--blue); pointer-events: none; animation: ring .6s ease-out forwards; }
-    .chip.live::before, .dot.run::before, .dot.ok::before { animation: beat 2.2s ease-in-out infinite; }
-    .msg.bot.streaming::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 4px; border-radius: 50%; background: var(--muted); animation: blink .8s steps(1) infinite; }
-    .flow .node { transition: box-shadow .3s ease, opacity .3s ease, transform .3s ease; }
-    .flow.playing .node { opacity: .5; }
-    .flow.playing .node.lit, .flow.playing .node.done { opacity: 1; }
-    .flow .node.lit { box-shadow: 0 0 0 2px var(--ink), var(--shadow-lg); transform: translateY(-1px); }
-    .flow.playing .node.lose { opacity: .35; }
-    .wire::before { content: ""; position: absolute; left: -3px; top: -6px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); opacity: 0; }
-    .wire.go::before { animation: travel .55s ease-in forwards; }
-    .tl div { transition: opacity .35s ease; }
-    .tl.playing div { opacity: .3; }
-    .tl.playing div.on { opacity: 1; }
-    .tl div i { transition: border-color .3s ease, background .3s ease; }
-    .spark i { transform-origin: bottom; transition: transform .7s cubic-bezier(.2, .8, .2, 1), height .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 45ms); }
-    .spark.pre i { transform: scaleY(0); }
-    #receipt .lrow { transition: opacity .3s ease; }
-    #receipt.playing .lrow { opacity: .25; }
-    #receipt.playing .lrow.on { opacity: 1; }
-    #receipt.playing .panel-h .chip { opacity: 0; }
-    #receipt .panel-h .chip { transition: opacity .3s ease; }
-    .topup span { position: relative; transition: border-color .2s ease, box-shadow .2s ease; }
-    #topup-go { position: relative; transition: background .2s ease; }
-    #topup-go.ok { background: var(--ok); }
-    .mosaic { display: grid; grid-template-columns: repeat(var(--cols, 32), 1fr); gap: 6px; max-width: 900px; margin: 40px auto 0; }
-    .mosaic span { aspect-ratio: 1; border-radius: 5px; background: var(--line); transition: background .5s ease; }
-    .mosaic span.on { background: var(--ink); }
-    .mosaic span.hot { background: var(--lime); animation: cell-pop .5s cubic-bezier(.2, .9, .3, 1.3); }
-    .mosaic span.dc { background: #cfd8e3; }
-    .swap { display: inline-block; transition: opacity .3s ease, filter .3s ease, transform .3s ease; }
-    .swap.out { opacity: 0; filter: blur(6px); transform: translateY(10px); }
-    #term .line { display: block; }
-    #term.typing .line { visibility: hidden; }
-    #term.typing .line.on { visibility: visible; animation: pop .25s ease both; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; filter: none; transition: none; }
-      .intro, .nav-inner, .hero::before, .pop, .marquee-track, .caret, .click::after, .mosaic span.hot,
-      .chip.live::before, .dot.run::before, .dot.ok::before { animation: none !important; }
-      .marquee { -webkit-mask-image: none; mask-image: none; }
-      .marquee-track { width: auto; justify-content: center; flex-wrap: wrap; }
-      .marquee-set[aria-hidden] { display: none; }
-      .marquee-set { flex-wrap: wrap; justify-content: center; padding: 0 var(--gutter); row-gap: 14px; }
-      html { scroll-behavior: auto; }
-    }
-
-    /* ---------- responsive ---------- */
-    @media (max-width: 1080px) {
-      .notes { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 960px) {
-      .menu-btn { display: block; }
-      .nav-links { display: none; }
-      .nav-links.open { display: grid; position: absolute; top: calc(100% + 8px); left: 0; right: 0; margin: 0; gap: 2px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-lg); }
-      .nav-links.open a { padding: 12px 14px; font-size: 16px; }
-      .nav-links.open a.acct { margin-left: 0; }
-      .nav-links.open .nav-cta, .nav-links.open a.acct + .nav-cta { margin: 6px 0 0; height: 46px; justify-content: center; }
-      .hero-window { grid-template-columns: 1fr; }
-      .win-side { display: none; }
-      .job-grid { grid-template-columns: repeat(2, 1fr); }
-      .job-grid .job:nth-child(n+5) { display: none; }
-      .split, .split.rev, .dark-card, .join { grid-template-columns: 1fr; }
-      .split.rev .split-copy { order: 0; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .bento { grid-template-columns: repeat(2, 1fr); }
-      .tile, .tile.wide { grid-column: span 1; }
-      .steps, .mini-cards { grid-template-columns: 1fr; }
-      .foot-grid { grid-template-columns: 1fr 1fr; }
-      .foot-grid > div:first-child { grid-column: 1 / -1; }
-    }
-    @media (max-width: 640px) {
-      .hero { padding-top: 120px; }
-      .hero::before { background-image: image-set(url("/assets/hero-landscape-900.webp") type("image/webp"), url("/assets/hero-landscape.jpg") type("image/jpeg")); }
-      .hero .pill { font-size: 12.5px; text-align: left; }
-      .hero-window { margin-top: 44px; min-height: 0; }
-      .win-main { padding: 16px; }
-      .win-tools .fake-select { display: none; }
-      .job-grid { grid-template-columns: 1fr; }
-      .job-grid .job:nth-child(n+3) { display: none; }
-      .bento, .notes, .dev-grid, .ec-steps { grid-template-columns: 1fr; }
-      .tile { min-height: 0; }
-      .float-card { position: static; width: auto; margin: 0 18px 18px; }
-      .ec-metrics { grid-template-columns: 1fr 1fr 1fr; }
-      .join-row { flex-direction: column; }
-      .cta-band { margin: 0 12px; }
-      .branch .label { display: none; }
-      .mosaic { --cols: 16; gap: 5px; }
-      .faq summary { font-size: 16.5px; }
-    }
-  </style>
-
+  <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles/site.css" />
+  <link rel="stylesheet" href="/styles/home.css" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://decentralizedcompute.company/#organization",
-        "name": "The Decentralized Compute Company",
-        "alternateName": "TDCC",
-        "url": "https://decentralizedcompute.company/",
-        "logo": "https://decentralizedcompute.company/assets/tdcc-logo.png",
-        "description": "TDCC is an AI inference and compute network connecting AI companies with data centers and GPUs for training, fine-tuning, and inference, with verification before payment and settlement rails designed for Avalanche and Solana.",
-        "email": "anil@decentralizedcompute.company",
-        "founder": {
-          "@type": "Person",
-          "name": "Anil Yagiz",
-          "jobTitle": "Founder & Developer",
-          "sameAs": "https://www.linkedin.com/in/anilyagiz/"
-        },
-        "sameAs": [
-          "https://x.com/computecompany",
-          "https://www.linkedin.com/in/anilyagiz/"
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://decentralizedcompute.company/#organization",
+      "name": "The Decentralized Compute Company",
+      "alternateName": "TDCC",
+      "url": "https://decentralizedcompute.company/",
+      "logo": "https://decentralizedcompute.company/assets/tdcc-logo.png",
+      "description": "TDCC is an AI inference and compute network connecting AI companies with data centers and GPUs for training, fine-tuning, and inference, with verification before payment and settlement rails designed for Avalanche and Solana.",
+      "email": "anil@decentralizedcompute.company",
+      "founder": {
+        "@type": "Person",
+        "name": "Anil Yagiz",
+        "jobTitle": "Founder & Developer",
+        "sameAs": "https://www.linkedin.com/in/anilyagiz/"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://decentralizedcompute.company/#website",
-        "url": "https://decentralizedcompute.company/",
-        "name": "The Decentralized Compute Company",
-        "publisher": { "@id": "https://decentralizedcompute.company/#organization" },
-        "inLanguage": "en"
+      "sameAs": [
+        "https://x.com/computecompany",
+        "https://www.linkedin.com/in/anilyagiz/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://decentralizedcompute.company/#website",
+      "url": "https://decentralizedcompute.company/",
+      "name": "The Decentralized Compute Company",
+      "publisher": {
+        "@id": "https://decentralizedcompute.company/#organization"
       },
-      {
-        "@type": "Service",
-        "@id": "https://decentralizedcompute.company/#service",
-        "name": "Verified decentralized AI compute",
-        "provider": { "@id": "https://decentralizedcompute.company/#organization" },
-        "serviceType": "AI inference, evaluation, fine-tuning, and model hosting",
-        "description": "TDCC routes approved AI workloads to compatible data-center capacity, certified micro-clusters, or user-owned GPUs, verifies completed work, and settles host payouts through an ecosystem-neutral API.",
-        "areaServed": "Worldwide",
-        "audience": {
-          "@type": "Audience",
-          "audienceType": "AI developers, open-model teams, researchers, GPU hosts, and AI agents"
-        }
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://decentralizedcompute.company/#service",
+      "name": "Verified decentralized AI compute",
+      "provider": {
+        "@id": "https://decentralizedcompute.company/#organization"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is The Decentralized Compute Company?",
-            "acceptedAnswer": { "@type": "Answer", "text": "TDCC is an AI inference and compute network that connects AI companies with data centers and GPUs for training, fine-tuning, and inference." }
-          },
-          {
-            "@type": "Question",
-            "name": "How is TDCC different from a GPU marketplace?",
-            "acceptedAnswer": { "@type": "Answer", "text": "TDCC abstracts machine selection, routing, execution, verification, reputation, and settlement behind a simple API. Developers pay for accepted AI work rather than unmanaged GPU hours." }
-          },
-          {
-            "@type": "Question",
-            "name": "Which workloads will TDCC support?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Initial workloads include batch inference, image generation, audio transcription, embeddings, evaluations, synthetic data, agent workloads, LoRA or QLoRA fine-tuning, and open-model hosting." }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need a wallet or crypto to use TDCC?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. TDCC is used through an API key, like any AI infrastructure provider. Payouts are off-chain at launch; optional on-chain settlement records via Avalanche and Solana integrations are planned for teams that want public, auditable records." }
-          },
-          {
-            "@type": "Question",
-            "name": "How does TDCC fit Avalanche and Solana?",
-            "acceptedAnswer": { "@type": "Answer", "text": "TDCC remains chain-agnostic at the compute layer. Avalanche is a natural fit for verifiable coordination and customizable infrastructure, while Solana is a natural fit for high-throughput developer, agent, and micro-workflow experiences. The two ecosystems support different product surfaces rather than competing for the same role." }
-          }
-        ]
+      "serviceType": "AI inference, evaluation, fine-tuning, and model hosting",
+      "description": "TDCC routes approved AI workloads to compatible data-center capacity, certified micro-clusters, or user-owned GPUs, verifies completed work, and settles host payouts through an ecosystem-neutral API.",
+      "areaServed": "Worldwide",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "AI developers, open-model teams, researchers, GPU hosts, and AI agents"
       }
-    ]
-  }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is TDCC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TDCC, The Decentralized Compute Company, is a network that connects people who need AI compute with data centers and GPU owners who have it. One account covers chat, an API, GPU rentals and checked jobs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chat and API usage come out of a prepaid balance, which you top up with USDC on Solana from $5. Rentals from hosts are paid by card, or directly to the host where card payments are not on yet. Jobs are charged only once their result is accepted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a crypto wallet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only for the balance, because top-ups are in USDC. You can browse the marketplace and rent from a host without one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep using my own tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The chat endpoint is OpenAI-compatible, so an OpenAI client works once you change its base URL and key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a rental goes wrong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If the host cancels, or you cancel before the start, you are refunded in full. If you stop part-way, the hours that have not begun are refunded. You can report a problem for 14 days after a rental, and TDCC settles it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I list my own GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, from a data center to a single card at home. You set the hourly price and accept each request. Linking the machine to tdcc shows renters it is online and that the hardware matches the listing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from a GPU marketplace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The marketplace is one part of TDCC. When you would rather have the result than the machine, you send a job and pay for accepted work. Failed work is never billed and never paid out."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
-
   <!-- chrome:mark -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="mark" viewBox="0 0 120 80">
@@ -601,7 +174,6 @@
     </symbol>
   </svg>
   <!-- /chrome:mark -->
-
   <!-- chrome:nav -->
   <header class="nav" id="nav">
     <div class="wrap nav-inner">
@@ -616,503 +188,150 @@
         <a href="/exact-core.html">Exact Core</a>
         <a href="/cask-q.html">Research</a>
         <a href="/team.html">Company</a>
-        <a class="btn solid sm nav-cta" href="/#join">Get early access</a>
+        <a class="btn solid sm nav-cta" href="/account.html">Get started</a>
       </nav>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </header>
   <!-- /chrome:nav -->
 
-  <main id="content">
-    <!-- ================= HERO ================= -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-inner">
-        <a class="pill intro" style="--d:.05s" href="/launch.html"><b>NEW</b>Rebrand live · Desktop GA Oct 20 · Marketplace Oct 31</a>
-        <h1 id="hero-title" class="display intro" style="--d:.15s">Every GPU on Earth, working as one.</h1>
-        <p class="lede intro" style="--d:.28s">Chat, an OpenAI-compatible API, a GPU marketplace and verified jobs in one account. Top up once and pay only for the tokens and work you use.</p>
-        <div class="hero-actions intro" style="--d:.4s">
-          <a class="btn dark" href="https://chat.decentralizedcompute.company/">Start with $5 <span class="arr">›</span></a>
-          <a class="btn light" href="#developers">Read the API docs</a>
-        </div>
-        <p class="hero-note intro" style="--d:.5s">Pay as you go. No subscription, no card on file to start chatting.</p>
-
-        <div class="window hero-window intro" style="--d:.6s" id="hero-demo" aria-hidden="true">
-          <aside class="win-side">
-            <div class="brand"><svg><use href="#mark" /></svg><span>tdcc</span></div>
-            <span class="side-item"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Chat</span>
-            <span class="side-item on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>Jobs</span>
-            <span class="side-item"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>API keys</span>
-            <span class="side-item"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h10v2"/></svg>Marketplace</span>
-            <span class="side-item"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Usage</span>
-            <span class="side-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>Receipts</span>
-            <span class="side-item"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Billing</span>
-            <div class="side-foot">
-              <small>Balance</small>
-              <strong data-bal>$18.42</strong>
-              <div class="bar"><i style="width:62%"></i></div>
-            </div>
-          </aside>
-          <div class="win-main">
-            <div class="win-top">
-              <h3>Jobs</h3>
-              <span class="chip" data-running>7 running</span>
-              <span class="btn dark sm">New job</span>
-            </div>
-            <div class="win-tools">
-              <span class="fake-input"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search jobs</span>
-              <span class="fake-select">All workloads ▾</span>
-              <span class="fake-select">Last 24h ▾</span>
-            </div>
-            <div class="job-grid">
-              <div class="job">
-                <div class="job-head"><span class="job-ico" style="background:#e6f1ff">IB</span><h4>Batch inference</h4></div>
-                <p>1,240 prompts on llama-3.1-8b, checked by two verification passes.</p>
-                <div class="meta"><span class="dot ok">Accepted</span><span class="mono">$27.94</span></div>
-              </div>
-              <div class="job">
-                <div class="job-head"><span class="job-ico" style="background:#effbe3">FT</span><h4>LoRA fine-tune</h4></div>
-                <p>qwen2.5-7b on 1× 80GB in eu-central, step <span data-step>1,840</span> of 3,000.</p>
-                <div class="meta" data-job="ft"><span class="dot run">Running</span><span class="mono">$38.40 / $120</span></div>
-              </div>
-              <div class="job">
-                <div class="job-head"><span class="job-ico" style="background:#fff3e2">EM</span><h4>Embeddings</h4></div>
-                <p>bge-large over 82k documents. Host dropped, moved to another GPU.</p>
-                <div class="meta" data-job="em"><span class="dot wait">Requeued</span><span class="mono">$3.10</span></div>
-              </div>
-              <div class="job">
-                <div class="job-head"><span class="job-ico" style="background:#f2ecff">TR</span><h4>Transcription</h4></div>
-                <p>340 hours of audio, sampled re-runs above the agreement threshold.</p>
-                <div class="meta"><span class="dot ok">Accepted</span><span class="mono">$12.66</span></div>
-              </div>
-              <div class="job">
-                <div class="job-head"><span class="job-ico" style="background:#e6f1ff">EV</span><h4>Eval suite</h4></div>
-                <p>Reproducible scoring run against the held-out set before release.</p>
-                <div class="meta" data-job="ev"><span class="dot run">Running</span><span class="mono">$4.02</span></div>
-              </div>
-              <div class="job">
-                <div class="job-head"><span class="job-ico" style="background:#effbe3">CH</span><h4>Chat API</h4></div>
-                <p>tdcc-chat via the OpenAI-compatible gateway, streamed to your app.</p>
-                <div class="meta" data-job="ch"><span class="dot ok">Live</span><span class="mono">1.2M tok</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
+  <main id="content" class="home">
+    <section class="night hero" data-scene3d="hall" data-cell="4">
+      <div class="stage" aria-hidden="true"></div>
+      <div class="hero-in">
+        <h1 class="display">The world&rsquo;s idle GPUs,<br />ready for your work.</h1>
+        <p class="lede">Rent a machine by the hour. Chat or call an API by the token. Send a job and pay when it passes.</p>
+        <div class="actions"><a class="btn solid" href="/marketplace.html">Browse GPUs</a><a class="btn" href="/marketplace.html#hosts">List your GPU</a></div>
       </div>
     </section>
 
-    <!-- ================= TRUST ================= -->
-    <div class="trust" aria-label="Backers and ecosystems">
-      <div class="trust-head wrap">
-        <a class="raise" href="https://x.com/stardotfun/status/2080051528732193280"><span class="tag">star.fun</span><span>Raised <b>$50K in 4 minutes</b></span></a>
+    <section class="wrap split rise" id="rent">
+      <div class="say">
+        <h2 class="h2">A GPU for as long as you need it.</h2>
+        <p class="sub">Choose a card, your hours, and how to connect. It closes by itself when the time is up.</p>
+        <a class="btn" href="/marketplace.html">Browse GPUs</a>
       </div>
-      <div class="marquee">
-        <div class="marquee-track">
-          <div class="marquee-set">
-            <span class="eco"><img src="/assets/partners/solana.svg" alt="" width="24" height="24" />Solana <small>settlement &amp; escrow</small></span>
-            <span class="eco"><img src="/assets/partners/avalanche.svg" alt="" width="27" height="24" />Avalanche <small>coordination L1s</small></span>
-            <span class="eco"><img src="/assets/partners/stellar.svg" alt="" width="24" height="24" />Stellar <small>payments</small></span>
-            <span class="eco eco-full"><img src="/assets/partners/genlayer.svg" alt="GenLayer" width="105" height="25" /><small>intelligent contracts</small></span>
-            <span class="eco"><svg class="eco-mark" aria-hidden="true"><use href="#mark" /></svg>Exact Core <small>open-source silicon</small></span>
+      <div class="deck">
+        <form class="ui ticket" id="ticket" data-step="0">
+          <div class="ui-bar"><span>Rent <i>/</i> <b>New request</b></span><span class="tag" id="t-state" role="status">Draft</span></div>
+          <div class="ui-in">
+            <div class="cell big"><small>Total, up front</small><p class="fig-n"><span id="t-sum">$16.80</span><i>for <span id="t-hours">8</span> hours</i></p>
+              <label class="slide" for="t-h"><span class="sr-only">Hours</span><input id="t-h" type="range" min="1" max="48" value="8" /></label></div>
+            <div class="trio"><div class="cell"><small>GPU</small><b>H100</b></div><div class="cell"><small>Memory</small><b>80 GB</b></div><div class="cell"><small>Per hour</small><b>$2.10</b></div></div>
+            <div class="cell"><small>Connect with</small><div class="seg" role="radiogroup" aria-label="Connect with"><button type="button" role="radio" aria-checked="true" data-line="ssh root@gpu.example.com -p 2207">SSH</button><button type="button" role="radio" aria-checked="false" data-line="https://gpu.example.com:8888/lab">Jupyter</button><button type="button" role="radio" aria-checked="false" data-line="tdcc market connect req_7Qm2">Private API</button></div>
+              <p class="wire" id="t-line">ssh root@gpu.example.com -p 2207</p></div>
+            <button class="btn solid" type="submit" id="t-go"><span>Try a request</span></button>
           </div>
-          <div class="marquee-set" aria-hidden="true">
-            <span class="eco"><img src="/assets/partners/solana.svg" alt="" width="24" height="24" />Solana <small>settlement &amp; escrow</small></span>
-            <span class="eco"><img src="/assets/partners/avalanche.svg" alt="" width="27" height="24" />Avalanche <small>coordination L1s</small></span>
-            <span class="eco"><img src="/assets/partners/stellar.svg" alt="" width="24" height="24" />Stellar <small>payments</small></span>
-            <span class="eco eco-full"><img src="/assets/partners/genlayer.svg" alt="GenLayer" width="105" height="25" /><small>intelligent contracts</small></span>
-            <span class="eco"><svg class="eco-mark" aria-hidden="true"><use href="#mark" /></svg>Exact Core <small>open-source silicon</small></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ================= STATEMENT ================= -->
-    <section class="section statement">
-      <div class="wrap">
-        <h2 class="display reveal">AI runs on compute scattered across thousands of operators.</h2>
-        <p class="lede reveal" style="margin:20px auto 0">Data centers have capacity they cannot fill. AI teams have workloads they cannot place. TDCC is the grid between them.</p>
-        <div class="mosaic reveal" id="mosaic" aria-hidden="true"></div>
-        <div class="stats">
-          <div class="stat reveal"><strong data-count="80" data-fmt="{n} tok/s">80 tok/s</strong><span>Qwen 3.8 27B on two compact laptops, up from about 50.</span></div>
-          <div class="stat reveal"><strong data-count="85.8" data-fmt="{n} tok/s">85.8 tok/s</strong><span>LFM2.5-230M on the Exact Core FPGA card, bit for bit.</span></div>
-          <div class="stat reveal"><strong data-count="10" data-fmt="{n}">10</strong><span>Modern open models running with real weights on the card.</span></div>
-          <div class="stat reveal"><strong data-count="50" data-fmt="${n}K">$50K</strong><span>Raised on star.fun in 4 minutes, July 2026.</span></div>
-        </div>
+        </form>
+        <p class="note">Example price. Hosts set their own.</p>
       </div>
     </section>
 
-    <!-- ================= CHAT + API ================= -->
-    <section class="section" id="platform" style="padding-top:0">
-      <div class="wrap split">
-        <div class="split-copy reveal">
-          <p class="eyebrow">TDCC Chat &amp; API</p>
-          <h2 class="title">One balance for chat and every API call.</h2>
-          <p class="lede">Talk to TDCC Chat in the browser, or point the tools you already use at our OpenAI-compatible endpoint. Both draw from the same prepaid balance, token by token.</p>
-          <ul class="points">
-            <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><div><h3>Top up from $5</h3><p>Add funds once. Every message and request is deducted from what you loaded.</p></div></li>
-            <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><div><h3>Your own API keys</h3><p>Create a key per project, set a rate limit, revoke it any time.</p></div></li>
-            <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><div><h3>Usage you can read</h3><p>Tokens and cost per key, per request, with nothing billed after your balance runs out.</p></div></li>
-          </ul>
-          <a class="btn dark" href="https://chat.decentralizedcompute.company/">Open TDCC Chat <span class="arr">›</span></a>
-        </div>
-        <div class="stage reveal" id="chat-demo" aria-hidden="true">
-          <div class="window">
-            <div class="chat-top"><span class="model"><i></i>TDCC Chat</span><span class="bal" data-bal>$4.9981</span></div>
-            <div class="chat">
-              <div class="msg user">Write a Python function that retries a request with exponential backoff.</div>
-              <div class="msg bot">Here is a small helper using <code>time.sleep</code> that doubles the wait after each failure and gives up after five tries…</div>
-              <div class="cost"><span>612 tokens</span><span>·</span><b>−$0.0019</b></div>
-            </div>
-            <div class="composer"><span class="typed">Message TDCC Chat…</span><span class="send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-          </div>
-          <div class="float-card">
-            <h4>sk-tdcc-…9f2a · today</h4>
-            <div class="row"><span>Requests</span><b data-req>1,284</b></div>
-            <div class="row"><span>Tokens</span><b data-tok>2.41M</b></div>
-            <div class="row"><span>Spent</span><b data-spent>$3.62</b></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= HOW IT WORKS ================= -->
-    <section class="section" style="padding-top:0" id="how">
-      <div class="wrap">
-        <div class="split rev">
-          <div class="split-copy reveal">
-            <p class="eyebrow">How a job runs</p>
-            <h2 class="title">Describe the workload, not the machine.</h2>
-            <p class="lede">Send a job through the API, CLI, SDK or console. TDCC matches it to hardware that fits, runs it in an isolated runtime, and checks the result before anyone is paid.</p>
-            <a class="btn light" href="/litepaper.html">Read the litepaper <span class="arr">›</span></a>
-          </div>
-          <div class="stage reveal" aria-hidden="true">
-            <div class="window flow" id="flow-demo">
-              <div class="flow-top"><span class="chip live">Live</span><span class="mono" style="color:var(--muted)">job_8fq2c1</span></div>
-              <div class="node"><span class="ni" style="background:#e6f1ff">01</span><div><small>Submit</small><strong>finetune.lora · qwen2.5-7b</strong></div><span class="chip">API</span></div>
-              <div class="wire"></div>
-              <div class="node"><span class="ni" style="background:#effbe3">02</span><div><small>Match</small><strong>1× 80GB · eu-central</strong></div><span class="chip">0.96</span></div>
-              <div class="wire"></div>
-              <div class="node"><span class="ni" style="background:#fff3e2">03</span><div><small>Run</small><strong>Isolated runtime · sha 4c9a…</strong></div><span class="chip pilot">step 1840</span></div>
-              <div class="branch">
-                <span class="label l">passes</span><span class="label r">fails</span>
-                <div class="node"><span class="ni" style="background:#ecfdf3">✓</span><div><small>Verify</small><strong>Accept &amp; bill</strong></div></div>
-                <div class="node"><span class="ni" style="background:#fef2f2">↻</span><div><small>Requeue</small><strong>Never billed</strong></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="mini-cards">
-          <div class="mini reveal"><h3>Failures move, not bill.</h3><p>A stalled or dropped host sends the job to another GPU automatically. You never pay for broken runs.</p></div>
-          <div class="mini reveal"><h3>Acceptance up front.</h3><p>Criteria are attached to the job before it starts: schema checks, redundant passes, eval deltas.</p></div>
-          <div class="mini reveal"><h3>A receipt for every job.</h3><p>What ran, where, against which criteria, and what was paid, kept with the job.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= BENTO ================= -->
-    <section class="section" style="padding-top:0">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">The platform</p>
-          <h2 class="title">Everything you need to run AI work at scale.</h2>
-          <p class="lede">Schedulers, isolated runtimes, verification, reputation and payouts sit underneath. What you see is a job, its state and a receipt.</p>
-        </div>
-        <div class="bento">
-          <div class="tile wide reveal">
-            <h3>GPU marketplace</h3>
-            <p>Rent the box when you want control, or submit a job when you want the answer. <a href="/marketplace.html" style="color:var(--ink);font-weight:500">Open the marketplace ›</a></p>
-            <div class="panel" id="listings">
-              <div class="panel-h"><span id="market-src">Example listings</span> <small><a href="/marketplace.html#hosts">List your GPU ›</a></small></div>
-              <div class="lrow"><div><b>Data-center node</b><small>80 GB · eu-central · ×8</small></div><span class="chip live">0.96</span></div>
-              <div class="lrow"><div><b>Regional cluster</b><small>48 GB · ap-south · ×4</small></div><span class="chip live">0.89</span></div>
-              <div class="lrow"><div><b>Independent host</b><small>24 GB consumer GPU · eu-west</small></div><span class="chip live">0.84</span></div>
-            </div>
-          </div>
-          <div class="tile wide reveal">
-            <h3>Verification &amp; receipts</h3>
-            <p>Work that fails is never billed and never paid out.</p>
-            <div class="panel" id="receipt">
-              <div class="panel-h">Receipt · job_8fq1za <span class="chip live">Accepted</span></div>
-              <div class="lrow"><span>Workload</span><span class="v">inference.batch</span></div>
-              <div class="lrow"><span>Items</span><span class="v">1,240 / 1,240 ✓</span></div>
-              <div class="lrow"><span>Criteria</span><span class="v">schema ∧ 2/2 passes ✓</span></div>
-              <div class="lrow"><span>Charged</span><span class="v">$27.94</span></div>
-            </div>
-          </div>
-          <div class="tile reveal">
-            <h3>Prepaid balance</h3>
-            <p>Top up from $5. Usage is deducted as you go.</p>
-            <div class="panel">
-              <div class="panel-h">Add funds <small>USD</small></div>
-              <div class="topup" id="topup"><span>$5</span><span class="on">$20</span><span>$100</span></div>
-              <span class="btn dark sm" id="topup-go" style="width:100%;justify-content:center">Continue</span>
-            </div>
-          </div>
-          <div class="tile reveal">
-            <h3>Drop-in gateway</h3>
-            <p>OpenAI- and Anthropic-compatible. Change one URL.</p>
-            <div class="panel code-panel"><span class="c"># any OpenAI client</span>
-<span class="k">base_url</span>=<span class="s">"…/v1"</span>
-<span class="k">api_key</span>=<span class="s">"sk-tdcc-…"</span>
-<span class="k">model</span>=<span class="s">"tdcc-chat"</span></div>
-          </div>
-          <div class="tile reveal">
-            <h3>Reliability</h3>
-            <p>Dropped hosts requeue to another GPU on their own.</p>
-            <div class="panel tl" id="tl">
-              <div><i></i><span>Matched host</span><em>0.8s</em></div>
-              <div><i></i><span>Runtime ready</span><em>12s</em></div>
-              <div class="re"><i></i><span>Host lost · requeued</span><em>2.1s</em></div>
-              <div><i></i><span>Resumed checkpoint</span><em>4.0s</em></div>
-              <div><i></i><span>Verified</span><em>0.3s</em></div>
-            </div>
-          </div>
-          <div class="tile wide reveal">
-            <h3>Usage analytics</h3>
-            <p>Tokens, requests and spend per key and per project.</p>
-            <div class="panel">
-              <div class="panel-h">Tokens · last 14 days <small class="chip live">+18%</small></div>
-              <div class="spark" id="spark"><i style="height:30%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:58%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:74%"></i><i style="height:69%"></i><i style="height:82%"></i><i style="height:88%"></i><i style="height:96%"></i></div>
-            </div>
-          </div>
-          <div class="tile wide reveal">
-            <h3>Settlement on Solana &amp; Avalanche</h3>
-            <p>No wallet needed to use TDCC. Chains handle neutral coordination and paying a global supply side.</p>
-            <div class="panel">
-              <div class="lrow"><div><b>Compute</b><small>Data centers, micro-clusters, independent hosts</small></div><span class="chip">Off-chain</span></div>
-              <div class="lrow"><div><b>Settlement</b><small>Optional public records for teams that want them</small></div><span class="chip pilot">Avalanche · Solana</span></div>
-              <div class="lrow"><div><b>Interface</b><small>REST, CLI, SDKs, desktop app, gateway</small></div><span class="chip">Web2-native</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CTA ================= -->
-    <section class="cta-band reveal" aria-labelledby="cta-1">
-      <h2 class="display" id="cta-1">Your first <span class="swap" data-words="job,fine-tune,batch,endpoint,eval">job</span> can ship this afternoon.</h2>
-      <p class="lede">Load $5, create a key, and send one request. Scale to data centers when you need them.</p>
-      <div class="hero-actions">
-        <a class="btn dark" href="https://chat.decentralizedcompute.company/">Start with $5 <span class="arr">›</span></a>
-        <a class="btn light" href="/marketplace.html">Browse GPUs</a>
-      </div>
-    </section>
-
-    <!-- ================= EXACT CORE ================= -->
-    <section class="section" id="exact-core">
-      <div class="wrap">
-        <div class="dark-card">
-          <div class="reveal" style="position:relative">
-            <p class="eyebrow">Silicon · open source</p>
-            <h2 class="title">An AI chip whose every answer anyone can re-check.</h2>
-            <p class="lede">Exact Core is TDCC's own accelerator, built on the open-source openTPU design. The card produces the same bits as its simulator, so any laptop can replay a job and find the first instruction a dishonest run got wrong.</p>
-            <div class="ec-steps">
-              <div><b>Rent</b><span>A renter opens a job on Solana; USDC waits in escrow.</span></div>
-              <div><b>Run</b><span>A provider runs it on Exact Core and posts the fingerprint.</span></div>
-              <div><b>Check</b><span>Any verifier re-runs it on a laptop. A mismatch opens a challenge.</span></div>
-              <div><b>Settle</b><span>80% to the host, 20% to TDCC. A cheater loses its stake.</span></div>
-            </div>
-            <div class="hero-actions" style="justify-content:flex-start">
-              <a class="btn lime" href="/exact-core.html">Read the announcement <span class="arr">›</span></a>
-              <a class="btn light" href="https://github.com/anilyagiz/tdcc-exact-core">View on GitHub</a>
-            </div>
-          </div>
-          <div class="reveal" style="position:relative">
-            <div class="term">
-              <div class="term-top"><i></i><i></i><i></i><span>tdcc-exact demo</span><span class="tag">CHEATER CAUGHT</span></div>
-<pre id="term"><span class="d">1.</span> renter opens a yes/no oracle job, locks 2.00 USDC
-<span class="d">2.</span> provider A runs honestly; B skips layer 1
-   A: NO 3c85c23e…
-   B: NO 5013c640…  <span class="d">same answer, other fingerprint</span>
-<span class="d">3.</span> a verifier re-runs the job on this laptop
-   A: <span class="g">match → accept</span>
-   B: <span class="r">MISMATCH → challenge</span>
-<span class="d">4.</span> bisecting B's trace
-   first fault: step <span class="r">659</span>, slice 0, pc 11
-<span class="d">5.</span> settlement
-   final: {'A': <span class="g">'Settled'</span>, 'B': <span class="r">'Slashed'</span>}</pre>
-            </div>
-            <div class="ec-metrics">
-              <div><strong>85.8</strong><span>tok/s LFM2.5-230M</span></div>
-              <div><strong>31.3</strong><span>tok/s Qwen3-0.6B</span></div>
-              <div><strong>24.5</strong><span>tok/s Qwen3.5-0.8B</span></div>
-            </div>
-            <p class="honest">Honest status: the Exact layer (trace log, fingerprint, dispute) runs on the bit-exact simulator today. The trace log in hardware is not built or measured yet.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= DEVELOPERS ================= -->
-    <section class="section" id="developers" style="padding-top:0">
-      <div class="wrap split">
-        <div class="split-copy reveal">
-          <p class="eyebrow">Developers</p>
-          <h2 class="title">API, CLI, SDKs and a desktop app.</h2>
-          <p class="lede">Create, inspect, cancel and stream jobs from the tools you already use. Chat completions work with any OpenAI client today.</p>
-          <div class="dev-grid">
-            <div><b>REST API</b><p>Idempotency keys on creation, SSE per job.</p></div>
-            <div><b>CLI</b><p>Submit from YAML, tail logs, verify receipts.</p></div>
-            <div><b>SDKs</b><p>Python 3.10+ and TypeScript / Node 18+.</p></div>
-            <div><b>Release</b><p>CLI 0.74.0 for Linux x64 and ARM64 with marketplace rentals. Windows desktop beta.</p></div>
-          </div>
-          <div class="hero-actions" style="justify-content:flex-start">
-            <a class="btn dark" href="/app.html">Read the docs <span class="arr">›</span></a>
-            <a class="btn light" href="/app.html#downloads">Download desktop beta</a>
-          </div>
-        </div>
-        <div class="dev-win reveal">
-          <div class="tabs" role="tablist" aria-label="Code examples">
-            <button role="tab" aria-selected="true" aria-controls="code-chat" id="tab-chat">Chat API</button>
-            <button role="tab" aria-selected="false" aria-controls="code-py" id="tab-py">Python</button>
-            <button role="tab" aria-selected="false" aria-controls="code-ts" id="tab-ts">TypeScript</button>
-            <button role="tab" aria-selected="false" aria-controls="code-cli" id="tab-cli">CLI</button>
-          </div>
-<pre id="code-chat" role="tabpanel" aria-labelledby="tab-chat"><span class="c"># OpenAI-compatible, billed from your balance</span>
-curl https://chat.decentralizedcompute.company/v1/chat/completions \
+    <section class="wrap pair" id="developers">
+      <article class="rise">
+        <h3 class="h3">Ask first. No machine to manage.</h3>
+        <p class="sub">TDCC Chat runs in your browser and bills by the token.</p>
+        <a class="btn solid" href="/chat.html">Open TDCC Chat</a>
+        <div class="frame"><div class="ui" id="talk">
+          <div class="ui-bar"><span>Chat</span><span class="tag hot" id="talk-n">0 tokens</span></div>
+          <div class="ui-in talk"><p class="me">Which GPU do I need to fine-tune a 7B model with LoRA?</p><p class="bot" id="talk-a" aria-live="off">A single 24 GB card is usually enough with 4-bit weights. For longer sequences or bigger batches, pick 48 GB or more so you are not trading speed for memory.</p></div>
+        </div></div>
+      </article>
+      <article class="rise low">
+        <div class="frame"><div class="ui">
+          <div class="ui-bar"><span>API <i>/</i> <b>chat.completions</b></span><span class="tag">OpenAI-compatible</span></div>
+<pre class="code" tabindex="0" aria-label="Example API request"><span class="k">curl</span> https://decentralizedcompute.company/v1/chat/completions \
   -H <span class="s">"Authorization: Bearer $TDCC_API_KEY"</span> \
   -H <span class="s">"Content-Type: application/json"</span> \
   -d <span class="s">'{
     "model": "tdcc-chat",
-    "stream": true,
-    "messages": [
-      { "role": "user", "content": "Hello, TDCC" }
-    ]
+    "messages": [{"role": "user", "content": "Hello"}]
   }'</span></pre>
-<pre id="code-py" role="tabpanel" aria-labelledby="tab-py" hidden><span class="k">from</span> tdcc <span class="k">import</span> Client
-client = Client(api_key=os.environ[<span class="s">"TDCC_API_KEY"</span>])
-job = client.jobs.create(
-    type=<span class="s">"finetune.lora"</span>,
-    base_model=<span class="s">"qwen2.5-7b"</span>,
-    hardware={<span class="s">"min_vram_gb"</span>: 48},
-    budget={<span class="s">"max_usd"</span>: 120},
-)
-client.jobs.wait(job.id)
-print(job.receipt.status)</pre>
-<pre id="code-ts" role="tabpanel" aria-labelledby="tab-ts" hidden><span class="k">import</span> { TDCC } <span class="k">from</span> <span class="s">"@tdcc/sdk"</span>;
+        </div></div>
+        <h3 class="h3">Keep the tools you already use.</h3>
+        <p class="sub">Change the base URL and the key. The rest of your code stays.</p>
+        <a class="btn" href="/account.html#billing">Get an API key</a>
+      </article>
+    </section>
 
-<span class="k">const</span> tdcc = <span class="k">new</span> TDCC({ apiKey: process.env.TDCC_API_KEY });
-<span class="k">const</span> job = <span class="k">await</span> tdcc.jobs.create({
-  type: <span class="s">"embeddings"</span>,
-  model: <span class="s">"bge-large-en-v1.5"</span>,
-  accept: { minVerifications: 2 },
-});
-<span class="k">for await</span> (<span class="k">const</span> ev <span class="k">of</span> tdcc.jobs.stream(job.id)) console.log(ev.stage);</pre>
-<pre id="code-cli" role="tabpanel" aria-labelledby="tab-cli" hidden><span class="c"># authenticate once per machine</span>
-tdcc login
-
-<span class="c"># submit and follow</span>
-tdcc jobs submit ./job.yaml --watch
-tdcc jobs logs job_8fq2c1 --follow
-
-<span class="c"># inspect capacity and proof of work</span>
-tdcc hosts list --region eu-central --min-vram 48
-tdcc receipts show job_8fq1za --verify</pre>
+    <section class="night how" id="jobs">
+      <div class="wrap how-in">
+        <div class="how-l">
+          <span class="tag hot">In pilot</span>
+          <h2 class="h2">From a task to a result you can trust.</h2>
+          <p class="sub">When you want the answer and not the machine, send a job. You pay once it passes your own test.</p>
+          <a class="btn solid" href="/app.html">See the TDCC App</a>
+          <ol class="steps">
+            <li class="on"><h3><b>Say what good looks like.</b> A valid schema, a repeat run, a score. You set the test and the budget before anything starts.</h3></li>
+            <li><h3><b>We find the machine.</b> TDCC matches the job to a host with enough memory, at a price inside your budget.</h3></li>
+            <li><h3><b>It runs, and it moves if it must.</b> When a host drops out, the job continues on another one. You don&rsquo;t restart anything.</h3></li>
+            <li><h3><b>It passes, then you pay.</b> The result is checked against your test. Accepted work is billed. Failed work is not.</h3></li>
+          </ol>
         </div>
+        <div class="how-r"><p class="note">An example job</p><div class="job" data-step="0" aria-hidden="true">
+          <div class="card-n a"><div class="ui-bar"><span>Job <i>/</i> <b>Summarise 2,000 reviews</b></span><span class="tag st"></span></div>
+            <div class="kv"><span>Test</span><b>JSON schema, 5% repeat run</b></div><div class="kv"><span>Budget</span><b>$6.00 at most</b></div></div>
+          <div class="card-n b"><div class="kv"><span>Host</span><b>2 &times; RTX 4090, Frankfurt</b></div><div class="slots"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18" class="w"></i><i style="--i:19" class="w"></i><i style="--i:20" class="w"></i><i style="--i:21" class="w"></i><i style="--i:22" class="w"></i><i style="--i:23" class="w"></i><i style="--i:24" class="w"></i><i style="--i:25" class="w"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44"></i><i style="--i:45"></i><i style="--i:46"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50" class="w"></i><i style="--i:51" class="w"></i><i style="--i:52" class="w"></i><i style="--i:53" class="w"></i><i style="--i:54" class="w"></i><i style="--i:55" class="w"></i><i style="--i:56" class="w"></i><i style="--i:57" class="w"></i><i style="--i:58"></i><i style="--i:59"></i><i style="--i:60"></i><i style="--i:61"></i><i style="--i:62"></i><i style="--i:63"></i><i style="--i:64"></i><i style="--i:65"></i><i style="--i:66"></i><i style="--i:67"></i><i style="--i:68"></i><i style="--i:69"></i><i style="--i:70"></i><i style="--i:71"></i><i style="--i:72"></i><i style="--i:73"></i><i style="--i:74"></i><i style="--i:75"></i><i style="--i:76"></i><i style="--i:77"></i><i style="--i:78"></i><i style="--i:79"></i><i style="--i:80"></i><i style="--i:81"></i><i style="--i:82" class="w"></i><i style="--i:83" class="w"></i><i style="--i:84" class="w"></i><i style="--i:85" class="w"></i><i style="--i:86" class="w"></i><i style="--i:87" class="w"></i><i style="--i:88" class="w"></i><i style="--i:89" class="w"></i><i style="--i:90"></i><i style="--i:91"></i><i style="--i:92"></i><i style="--i:93"></i><i style="--i:94"></i><i style="--i:95"></i></div></div>
+          <div class="card-n c"><div class="kv"><span>Rows done</span><b class="rows">0 / 2,000</b></div><div class="bar"><i></i></div><p class="moved">Host left at row 1,140. Moved to Warsaw.</p></div>
+          <div class="card-n d"><div class="kv ok"><span>Schema valid</span><b>2,000 of 2,000</b></div><div class="kv ok"><span>Repeat run agrees</span><b>100 of 100</b></div><div class="kv sum"><span>Accepted and billed</span><b>$4.12</b></div></div>
+        </div></div>
       </div>
     </section>
 
-    <!-- ================= WORKLOADS ================= -->
-    <section class="section" id="workloads" style="padding-top:0">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">Workload catalogue</p>
-          <h2 class="title">What runs today, and what comes next.</h2>
-          <p class="lede">Each workload has its own acceptance rules, because verification means something different for a transcription batch than for a fine-tune.</p>
-        </div>
-        <div class="table-wrap reveal">
-          <table>
-            <thead><tr><th>Workload</th><th>API type</th><th>Typical hardware</th><th>Acceptance basis</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td>Chat completions</td><td><code>tdcc-chat</code></td><td>Managed</td><td>Per-token metering</td><td><span class="chip live">Live</span></td></tr>
-              <tr><td>Batch inference</td><td><code>inference.batch</code></td><td>24–80GB</td><td>Schema validity + redundant sampling</td><td><span class="chip pilot">Pilot</span></td></tr>
-              <tr><td>Open-model hosting</td><td><code>inference.endpoint</code></td><td>48–80GB</td><td>Health checks + latency SLO</td><td><span class="chip pilot">Pilot</span></td></tr>
-              <tr><td>Embeddings</td><td><code>embeddings</code></td><td>24GB+</td><td>Deterministic re-computation on a sample</td><td><span class="chip pilot">Pilot</span></td></tr>
-              <tr><td>Audio transcription</td><td><code>transcribe</code></td><td>24GB+</td><td>Sampled re-run + agreement threshold</td><td><span class="chip pilot">Pilot</span></td></tr>
-              <tr><td>Image generation</td><td><code>image.generate</code></td><td>24–48GB</td><td>Output integrity + policy checks</td><td><span class="chip pilot">Pilot</span></td></tr>
-              <tr><td>LoRA / QLoRA fine-tuning</td><td><code>finetune.lora</code></td><td>48–80GB</td><td>Eval delta on a held-out set</td><td><span class="chip pilot">Pilot</span></td></tr>
-              <tr><td>Evaluations</td><td><code>eval.suite</code></td><td>24GB+</td><td>Reproducible scoring run</td><td><span class="chip pilot">Pilot</span></td></tr>
-              <tr><td>Synthetic data</td><td><code>synth.generate</code></td><td>24GB+</td><td>Schema + duplication checks</td><td><span class="chip pilot">Pilot</span></td></tr>
-              <tr><td>Agent workloads</td><td><code>agent.run</code></td><td>Mixed</td><td>Step traces + budget ceilings</td><td><span class="chip plan">Planned</span></td></tr>
-              <tr><td>Full pre-training</td><td><code>train.full</code></td><td>Multi-node clusters</td><td>Checkpoint continuity + eval gates</td><td><span class="chip plan">Planned</span></td></tr>
-            </tbody>
-          </table>
-        </div>
+    <section class="wrap creed"><h2 data-words>Somewhere, a GPU is switched on with nothing to do. Somewhere else, a team is waiting for one. TDCC is the line between them.</h2></section>
+
+    <section class="wrap why" aria-labelledby="why-title">
+      <h2 class="h2" id="why-title">Built so you can check, not trust.</h2>
+      <div class="fan">
+        <article class="night on" data-scene3d="die" id="chip"><div class="stage" aria-hidden="true"></div><button type="button" aria-expanded="true">Chip</button>
+          <div class="fan-in"><h3 class="h3"><b>Exact Core gives the same bits every time.</b> Our open-source accelerator matches its simulator, so a laptop can replay a job and find the first wrong step.</h3>
+            <div class="ui"><div class="ui-bar"><span>Dispute <i>/</i> <b>66,862 steps</b></span><span class="tag hot">5 rounds</span></div><div class="ui-in hunt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><p>First wrong step found</p></div></div>
+            <a class="btn solid" href="/exact-core.html">Meet Exact Core</a><p class="note">The card runs models today. Replay and disputes run on the simulator.</p></div></article>
+        <article class="night" data-scene3d="laptops"><div class="stage" aria-hidden="true"></div><button type="button" aria-expanded="false">Speed</button>
+          <div class="fan-in"><h3 class="h3"><b>80 tokens a second on two laptops.</b> A 27B Qwen model shared across two compact machines, up from about 50.</h3>
+            <div class="ui"><div class="ui-bar"><span>Benchmark <i>/</i> <b>27B, two laptops</b></span><span class="tag">Our own test</span></div><div class="ui-in race"><div><span>Before</span><b>~50 tok/s</b><i style="--w:62.5%"></i></div><div class="hot"><span>With TDCC</span><b>80 tok/s</b><i style="--w:100%"></i></div></div></div>
+            <a class="btn solid" href="/two-laptops-80-tps.html">Read the note</a></div></article>
+        <article class="night" data-scene3d="bits"><div class="stage" aria-hidden="true"></div><button type="button" aria-expanded="false">Research</button>
+          <div class="fan-in"><h3 class="h3"><b>25% less attention error at 2 bits.</b> CASK-Q is our quantization method. Same model size, closer to the original, in controlled tests.</h3>
+            <div class="ui"><div class="ui-bar"><span>CASK-Q <i>/</i> <b>Output error</b></span><span class="tag">Lower is better</span></div><div class="ui-in race"><div><span>Independent, 2-bit</span><b>0.0860</b><i style="--w:100%"></i></div><div class="hot"><span>CASK-Q, 2-bit</span><b>0.0643</b><i style="--w:74.8%"></i></div></div></div>
+            <a class="btn solid" href="/cask-q.html">Read the paper</a></div></article>
+        <article class="night" data-scene3d="skyline"><div class="stage" aria-hidden="true"></div><button type="button" aria-expanded="false">Refunds</button>
+          <div class="fan-in"><h3 class="h3"><b>Hours you didn&rsquo;t use come back.</b> Stop early and the hours that haven&rsquo;t begun are refunded. If the host cancels, you get everything back.</h3>
+            <div class="ui"><div class="ui-bar"><span>Rental <i>/</i> <b>Stopped early</b></span><span class="tag ok">Refunded</span></div><div class="ui-in hours" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="back"></i><i class="back"></i><i class="back"></i><p><span>5 hours used</span><b>3 hours refunded</b></p></div></div>
+            <a class="btn solid" href="/marketplace.html">Browse GPUs</a></div></article>
       </div>
     </section>
 
-    <!-- ================= PRICING ================= -->
-    <section class="section" id="pricing" style="padding-top:0">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">Pricing</p>
-          <h2 class="title">Pay as you go. Nothing more.</h2>
-          <p class="lede">No plans and no seats. Load a balance and spend it on chat, API tokens and jobs.</p>
-        </div>
-        <div class="steps">
-          <div class="step reveal"><div class="big">$5+</div><h3>Top up your balance</h3><p>Add $5 or more by card. Funds sit in your TDCC account until you use them.</p></div>
-          <div class="step reveal"><div class="big">1 key</div><h3>Use chat and the API</h3><p>Create keys for your apps or chat in the browser. Same balance, same models.</p></div>
-          <div class="step reveal"><div class="big">Per token</div><h3>Pay only for usage</h3><p>Input and output tokens are deducted per request. Requests stop when the balance is empty.</p></div>
-        </div>
-        <p class="price-note">Per-model token rates are listed in the console. Jobs are charged only after the result is accepted.</p>
+    <section class="wrap" id="pricing" aria-labelledby="money-title">
+      <div class="money">
+        <div class="say"><h2 class="h2" id="money-title">Your GPU could be earning tonight.</h2><p class="sub">List it in two minutes, set your own price, and accept the requests you want. TDCC keeps 10%.</p><a class="btn solid" href="/marketplace.html#hosts">List your GPU</a></div>
+        <form class="ui earn" id="earn">
+          <div class="ui-bar"><span>Earn <i>/</i> <b>Your estimate</b></span><span class="tag">After the 10% fee</span></div>
+          <div class="ui-in"><div class="cell big"><small>To you, per month</small><p class="fig-n"><span id="earn-sum">$486</span></p><div class="plot" id="plot" aria-hidden="true"></div></div>
+            <div class="cell dials">
+              <label for="e-n"><span>GPUs</span><output for="e-n">1</output><input id="e-n" type="range" min="1" max="8" step="1" value="1" /></label>
+              <label for="e-p"><span>Price per GPU-hour</span><output for="e-p">$1.50</output><input id="e-p" type="range" min="0.1" max="10" step="0.1" value="1.5" /></label>
+              <label for="e-h"><span>Hours rented per day</span><output for="e-h">12</output><input id="e-h" type="range" min="1" max="24" step="1" value="12" /></label>
+            </div><p class="note">A calculator, not a forecast. Demand decides how many hours you rent out. Electricity and tax are not included.</p></div>
+        </form>
       </div>
     </section>
 
-    <!-- ================= NOTES ================= -->
-    <section class="section" style="padding-top:0">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">From the lab</p>
-          <h2 class="title">Getting more out of hardware that already exists.</h2>
-        </div>
-        <div class="notes">
-          <a class="note reveal" href="/two-laptops-80-tps.html"><span class="chip">Engineering note</span><h3>Two compact laptops. One 27B model. 80 tokens per second.</h3><p>A ~50 tok/s run moved to 80 without touching the weights.</p><span class="more">Read the note ›</span></a>
-          <a class="note reveal" href="/cask-q.html"><span class="chip">Paper</span><h3>CASK-Q: 25% lower attention error at 2-bit, same size.</h3><p>Our research on KV-cache quantization.</p><span class="more">Read the paper ›</span></a>
-          <a class="note reveal" href="/exact-core.html"><span class="chip">Chip</span><h3>Exact Core: an AI chip whose answers anyone can re-check.</h3><p>Bit-exact silicon and an on-chain dispute game.</p><span class="more">Read more ›</span></a>
-          <a class="note reveal" href="/launch.html"><span class="chip">Launch</span><h3>A new TDCC. Three launches in twelve days.</h3><p>The rebrand, Desktop GA on Oct 20 and the marketplace on Oct 31.</p><span class="more">Read the launch post ›</span></a>
-        </div>
-      </div>
+    <section class="wrap ask" aria-labelledby="faq-title">
+      <h2 class="h2" id="faq-title">Questions.</h2>
+      <div class="faq"><details open><summary>What is TDCC?</summary><div><h3 aria-hidden="true">What is TDCC?</h3><p>TDCC, The Decentralized Compute Company, is a network that connects people who need AI compute with data centers and GPU owners who have it. One account covers chat, an API, GPU rentals and checked jobs.</p></div></details>
+<details><summary>How do I pay?</summary><div><h3 aria-hidden="true">How do I pay?</h3><p>Chat and API usage come out of a prepaid balance, which you top up with USDC on Solana from $5. Rentals from hosts are paid by card, or directly to the host where card payments are not on yet. Jobs are charged only once their result is accepted.</p></div></details>
+<details><summary>Do I need a crypto wallet?</summary><div><h3 aria-hidden="true">Do I need a crypto wallet?</h3><p>Only for the balance, because top-ups are in USDC. You can browse the marketplace and rent from a host without one.</p></div></details>
+<details><summary>Can I keep using my own tools?</summary><div><h3 aria-hidden="true">Can I keep using my own tools?</h3><p>Yes. The chat endpoint is OpenAI-compatible, so an OpenAI client works once you change its base URL and key.</p></div></details>
+<details><summary>What happens if a rental goes wrong?</summary><div><h3 aria-hidden="true">What happens if a rental goes wrong?</h3><p>If the host cancels, or you cancel before the start, you are refunded in full. If you stop part-way, the hours that have not begun are refunded. You can report a problem for 14 days after a rental, and TDCC settles it.</p></div></details>
+<details><summary>Can I list my own GPU?</summary><div><h3 aria-hidden="true">Can I list my own GPU?</h3><p>Yes, from a data center to a single card at home. You set the hourly price and accept each request. Linking the machine to tdcc shows renters it is online and that the hardware matches the listing.</p></div></details>
+<details><summary>How is this different from a GPU marketplace?</summary><div><h3 aria-hidden="true">How is this different from a GPU marketplace?</h3><p>The marketplace is one part of TDCC. When you would rather have the result than the machine, you send a job and pay for accepted work. Failed work is never billed and never paid out.</p></div></details></div>
     </section>
 
-    <!-- ================= FAQ ================= -->
-    <section class="section" id="faq" style="padding-top:0">
-      <div class="wrap">
-        <div class="section-head reveal"><h2 class="title">Questions, answered</h2></div>
-        <div class="faq reveal">
-          <details open><summary>What is TDCC?</summary><p>An AI inference and compute network that connects AI teams with data centers and GPUs for training, fine-tuning and inference through one API, with every result checked.</p></details>
-          <details><summary>How does billing work?</summary><p>You top up your account with $5 or more. Chat messages and API requests are then deducted from that balance per token, and jobs are charged once their result is accepted. When the balance runs out, requests stop until you add funds.</p></details>
-          <details><summary>Can I use my own tools with the API?</summary><p>Yes. The chat endpoint is OpenAI-compatible, so any OpenAI client, Claude Code, Codex or OpenCode can point at TDCC by changing the base URL and key.</p></details>
-          <details><summary>Do I need to manage a GPU?</summary><p>No. Send your job through the API. TDCC handles matching, execution, failover and verification.</p></details>
-          <details><summary>Do I need a wallet or crypto?</summary><p>No. You use TDCC with an API key like any AI provider. Payouts are off-chain at launch; optional on-chain settlement records via Avalanche and Solana are planned for teams that want public, auditable records.</p></details>
-          <details><summary>Can data centers and GPU owners join?</summary><p>Yes. Data centers and GPU operators can list capacity and earn from rentals and accepted AI jobs.</p></details>
-          <details><summary>What makes TDCC different?</summary><p>We sell verified AI work, not raw GPU hours. Failed work is never billed and never paid out.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= JOIN ================= -->
-    <section class="section" id="join" style="padding-top:0">
-      <div class="wrap">
-        <div class="join reveal">
-          <div>
-            <p class="eyebrow">Early network</p>
-            <h2 class="title">Get early access.</h2>
-            <p class="lede" style="margin:14px 0 0">Enter your early believer code to check access to the first TDCC cohort. We are also looking for AI companies, data centers, GPU operators and <a href="/team.html" style="text-decoration:underline;text-underline-offset:3px">new teammates</a>.</p>
-            <div class="join-links">
-              <a class="btn light sm" href="mailto:anil@decentralizedcompute.company?subject=TDCC%20Early%20Network">Contact the founder</a>
-              <a class="btn light sm" href="/litepaper.html">Read the litepaper</a>
-            </div>
-          </div>
-          <form id="early-access-form" novalidate>
-            <label for="early-access-code">Early access code</label>
-            <div class="join-row">
-              <input id="early-access-code" name="code" autocomplete="off" placeholder="e.g. TDCC…" />
-              <button class="btn dark" type="submit" style="border:0;cursor:pointer">Check access <span class="arr">›</span></button>
-            </div>
-            <button class="link-btn" type="button" id="copy-invite-link">Copy invite link</button>
-            <p class="msg-box" id="early-access-message" role="status" hidden></p>
-          </form>
-        </div>
-      </div>
+    <section class="night join" id="join" data-scene3d="gpu" data-cell="4" aria-labelledby="join-title">
+      <div class="stage" aria-hidden="true"></div>
+      <div class="hero-in"><h2 class="display" id="join-title">Put it to work.</h2><p class="lede">One free account to chat, call the API, rent a GPU, or list your own.</p>
+        <div class="actions"><a class="btn solid" href="/account.html">Create a free account</a><a class="btn" href="mailto:anil@decentralizedcompute.company">Email the founder</a></div></div>
     </section>
   </main>
 
@@ -1122,7 +341,7 @@ tdcc receipts show job_8fq1za --verify</pre>
       <div class="foot-grid">
         <div>
           <a class="brand" href="/" aria-label="TDCC home"><svg aria-hidden="true"><use href="#mark" /></svg><span class="brand-name">The Decentralized Compute Company</span></a>
-          <p class="about">A GPU marketplace, a job network that checks its own work, and Exact Core, an AI chip whose answers anyone can re-check.</p>
+          <p class="about">One account for AI compute: chat, an API, GPUs by the hour, and jobs that are checked before you pay.</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -1137,79 +356,14 @@ tdcc receipts show job_8fq1za --verify</pre>
           <ul><li><a href="https://x.com/computecompany" target="_blank" rel="noreferrer">X / @computecompany</a></li><li><a href="https://www.linkedin.com/in/anilyagiz/" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:anil@decentralizedcompute.company">Email</a></li><li><a href="https://github.com/anilyagiz/tdcc-exact-core" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="/feed.xml">RSS</a></li></ul>
         </div>
       </div>
-      <div class="wordmark" aria-hidden="true">decentralized compute</div>
       <div class="legal"><span>© 2026 The Decentralized Compute Company</span><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/facts.html">Facts</a></span></div>
     </div>
   </footer>
   <!-- /chrome:footer -->
 
-  <script>
-    /* marketplace tile: real listings when the marketplace has any; the rows in the
-       markup stay as labelled examples otherwise. */
-    fetch('/api/listings?limit=12&sort=rep').then((r) => (r.ok ? r.json() : null)).then((d) => {
-      const live = (d && d.listings || []).sort((a, b) => b.online - a.online).slice(0, 3);
-      if (!live.length) return;
-      const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-      const panel = document.getElementById('listings');
-      panel.querySelectorAll('.lrow').forEach((el) => el.remove());
-      panel.insertAdjacentHTML('beforeend', live.map((l) =>
-        `<a class="lrow" href="/marketplace.html"><div><b>${esc(l.gpu_model)}${l.gpu_count > 1 ? ` ×${esc(l.gpu_count)}` : ''}</b>`
-        + `<small>${esc(l.vram_gb)} GB · ${esc(l.region_label)} · $${(l.price_cents / 100).toFixed(2)} / GPU-hour</small></div>`
-        + `<span class="chip${l.online ? ' live' : ''}">${l.online ? 'Online' : 'Listed'}</span></a>`).join(''));
-      document.getElementById('market-src').textContent = `${d.total} live listing${d.total === 1 ? '' : 's'}`;
-    }).catch(() => {});
-
-    /* code tabs */
-    const tabs = document.querySelectorAll('.tabs [role="tab"]');
-    tabs.forEach(tab => tab.addEventListener('click', () => {
-      tabs.forEach(t => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-    }));
-
-    /* early access */
-    const earlyAccessForm = document.querySelector('#early-access-form');
-    const earlyAccessCode = document.querySelector('#early-access-code');
-    const earlyAccessMessage = document.querySelector('#early-access-message');
-    const copyInviteLink = document.querySelector('#copy-invite-link');
-    const inviteLink = 'https://decentralizedcompute.company/?code=TDCCBETA20';
-
-    const showEarlyAccessMessage = (message, isError = false) => {
-      earlyAccessMessage.hidden = false;
-      earlyAccessMessage.classList.toggle('error', isError);
-      earlyAccessMessage.textContent = message;
-    };
-
-    earlyAccessForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const isValidCode = earlyAccessCode.value.trim().toUpperCase() === 'TDCCBETA20';
-      showEarlyAccessMessage(isValidCode
-        ? 'Thank you for moving quickly and for being an early believer in TDCC. Unfortunately, the first access allocation is already full, so there is no capacity left in this cohort. We appreciate your support and will share the next opening as soon as possible.'
-        : 'That code does not match. Please check your code and try again.', !isValidCode);
-    });
-
-    copyInviteLink.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(inviteLink);
-        showEarlyAccessMessage('Invite link copied. Thank you for helping TDCC reach its early believers.');
-      } catch (error) {
-        earlyAccessCode.value = 'TDCCBETA20';
-        earlyAccessCode.focus();
-        showEarlyAccessMessage(`Copy failed. Share this link instead: ${inviteLink}`, true);
-      }
-    });
-
-    const codeFromLink = new URLSearchParams(window.location.search).get('code');
-    if (codeFromLink) {
-      earlyAccessCode.value = codeFromLink;
-      earlyAccessForm.requestSubmit();
-      document.getElementById('join').scrollIntoView();
-    }
-  </script>
   <script src="/js/site.js"></script>
   <script src="/js/market.js"></script>
+  <script src="/js/scene.js"></script>
   <script src="/js/home.js"></script>
 </body>
 </html>

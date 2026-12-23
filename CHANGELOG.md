@@ -4,6 +4,49 @@ All notable landing-site and public desktop-release changes are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **Site redesign.** Light pages with dark inset panels, medium-weight type and
+  one accent: orange, for work in progress. Instrument Sans and JetBrains Mono
+  are served from `assets/fonts`, so pages no longer call Google Fonts and the
+  content security policy no longer allows it. The logo is unchanged.
+- **Home page rewritten** around working product views: a rental request, a
+  chat billed by the token, a job that is checked before it is paid, an
+  earnings estimate and an FAQ.
+- `js/scene.js` renders lit 3D scenes (WebGL2, no dependencies) as a live dot
+  matrix that reacts to the pointer, clicks and scrolling. It shows a still
+  frame for reduced motion and a plain dark panel where WebGL2 is missing.
+- Payment copy follows the code: the balance is topped up with USDC on Solana,
+  not by card.
+- The marketplace no longer promises October 31 when the API is unavailable.
+
+## [desktop 0.74.0] — Windows x64 desktop beta
+
+### Deploy order
+
+Publish the `desktop-v0.74.0` release on the public `anilyagiz/tdcc-landing`
+repository, with `TDCC_0.74.0_x64-setup.exe` and its `.sha256`, before
+deploying: the App page links to both. `tdcc-mesh` is private, so the site no
+longer links to its releases or install script.
+
+### Added
+
+- **Marketplace screen** in the desktop app: link this machine to a GPU
+  listing.
+- **Midnight theme.**
+- `app.html` downloads: the Windows x64 installer (per-user, no admin), which
+  bundles the tdcc 0.74.0 runtime and CLI (`tdcc.exe`), with its SHA-256 and
+  the SmartScreen note (not code-signed yet: More info, then Run anyway).
+  Linux and macOS are shown as coming soon, without links.
+
+### Fixed
+
+- Opening an external link no longer freezes the desktop app.
+- Idle plugin fix.
+- Release statements on `app.html`, `index.html`, `facts.html`, and the llms
+  files no longer point to private `tdcc-mesh` releases or claim public Linux
+  x64 / ARM64 CLI builds.
+
 ## [0.74.0] — 2026-10-18
 
 ### Deploy order

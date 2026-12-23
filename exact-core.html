@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#f1f3f3" />
   <meta name="color-scheme" content="light" />
   <title>Introducing TDCC Exact Core | The Decentralized Compute Company</title>
   <meta name="description" content="TDCC Exact Core is an open-source AI chip, built on openTPU, whose every answer anyone can re-check on a laptop. A Solana market pays honest providers and slashes cheaters." />
@@ -14,7 +14,7 @@
   <meta property="og:title" content="Introducing TDCC Exact Core" />
   <meta property="og:description" content="An AI chip whose every answer anyone can re-check, and a Solana market to rent it." />
   <meta property="og:url" content="https://decentralizedcompute.company/exact-core.html" />
-  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v2.jpg" />
+  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v4.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@computecompany" />
   <link rel="stylesheet" href="/styles/site.css" />
@@ -31,73 +31,53 @@
   }
   </script>
   <style>
-    /* ---------- hero: the home page's warm landscape behind the title ---------- */
-    .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--warm); }
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(180deg, rgba(244, 236, 220, .2) 0%, rgba(255, 255, 255, .25) 50%, #fff 82%), url("/assets/hero-landscape.jpg"); background-image: linear-gradient(180deg, rgba(244, 236, 220, .2) 0%, rgba(255, 255, 255, .25) 50%, #fff 82%), image-set(url("/assets/hero-landscape.webp") type("image/webp"), url("/assets/hero-landscape.jpg") type("image/jpeg")); background-size: cover; background-position: center 60%; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-top: clamp(128px, 14vw, 168px); padding-bottom: clamp(40px, 5vw, 64px); }
-    .hero .display { max-width: 11ch; font-size: clamp(46px, 6vw, 84px); }
-    .hero .lede { margin-top: 24px; max-width: 42ch; color: #34475c; }
-    .hero .actions { margin-top: 32px; }
-    .hero .page-meta { margin-top: 30px; }
-    .hero .page-meta span { font-family: var(--mono); font-size: 12.5px; }
-
-    /* dark showcase card holding the chip illustration (index.html .dark-card) */
-    .stage { position: relative; isolation: isolate; border: 1px solid #1c2c45; border-radius: 24px; background: #07111f; box-shadow: var(--shadow-lg); overflow: hidden; }
-    .stage::before { content: ""; position: absolute; inset: 20% -30% -40% 10%; z-index: -1; background: radial-gradient(closest-side, rgba(185, 255, 120, .13), transparent); pointer-events: none; }
-    .stage .fig { position: relative; z-index: 2; align-items: center; border-bottom-color: #1c2c45; color: #8fa3bd; }
-    .stage .fig b { color: #fff; }
-    .stage .fig > span:first-child::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(185, 255, 120, .2); vertical-align: 1px; }
-    .stage .fig > span:last-child { padding: 1px 10px; border: 1px solid #1c2c45; border-radius: 999px; font-size: 12px; }
-    .stage .chip-stage { max-width: 600px; margin: 0 auto; }
-    .stage .chip-caption { display: none; }
-
+    .specs-band { padding-top: 14px; }
     /* spec band under the hero */
     .specs { margin-bottom: clamp(56px, 7vw, 96px); }
-    .specs.grid > .card { display: flex; flex-direction: column; background: #fff; box-shadow: var(--shadow); }
-    .specs .card .k { align-self: flex-start; background: var(--panel); }
+    .specs.grid > .card { display: flex; flex-direction: column; background: var(--surface); }
     .specs .stat-n { font-size: clamp(32px, 3.4vw, 48px); font-variant-numeric: tabular-nums; }
     .specs .stat-l { max-width: 26ch; }
 
     /* ---------- intro ---------- */
     .intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
-    .intro .lead { color: var(--heading); font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.4; letter-spacing: -.01em; }
-    .intro .lead a, .text a { color: var(--heading); text-decoration: underline; text-decoration-color: rgba(14, 46, 71, .3); text-underline-offset: 3px; }
-    .intro .lead a:hover, .text a:hover { color: var(--blue); text-decoration-color: var(--blue); }
+    .intro .lead { color: var(--text); font-family: var(--sans); font-weight: 600; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.4; letter-spacing: -.01em; }
+    .intro .lead a, .text a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(21, 25, 27, .3); text-underline-offset: 3px; }
+    .intro .lead a:hover, .text a:hover { color: var(--hot); text-decoration-color: var(--hot); }
     .intro .side { padding-top: 10px; color: var(--body); font-size: 17px; line-height: 1.75; }
 
     /* body text blocks */
     .text { color: var(--body); font-size: 17px; line-height: 1.75; max-width: 66ch; }
     .text > * + * { margin-top: 1.1em; }
-    .text h3 { color: var(--heading); font-family: var(--serif); font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; }
-    .text code, .card code, figcaption code { padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--text); font-family: var(--mono); font-size: .84em; overflow-wrap: anywhere; }
+    .text h3 { color: var(--text); font-family: var(--sans); font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -.01em; }
+    .text code, .card code, figcaption code { padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--sunk); color: var(--text); font-family: var(--mono); font-size: .84em; overflow-wrap: anywhere; }
     .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); align-items: start; }
-    sup a { margin-left: 2px; color: var(--blue); font-family: var(--mono); font-size: .7em; }
+    sup a { margin-left: 2px; color: var(--hot); font-family: var(--mono); font-size: .7em; }
     sup a:hover { color: var(--text); }
 
     /* numbered cards (blocks + steps) */
-    .grid > .card { background: #fff; box-shadow: var(--shadow); }
-    .card .idx { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; color: var(--muted); font-size: 13px; font-weight: 500; }
-    .card .idx b { display: inline-grid; place-items: center; min-width: 34px; height: 26px; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--heading); font-family: var(--mono); font-size: 12px; font-weight: 500; }
-    .card h3 { color: var(--heading); }
-    .cap { margin-top: 14px; color: var(--muted); font-size: 13.5px; }
+    .grid > .card { background: var(--surface); }
+    .card .idx { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; color: var(--muted); font-size: 14px; font-weight: 500; }
+    .card .idx b { display: inline-grid; place-items: center; min-width: 34px; height: 26px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--sunk); color: var(--text); font-family: var(--mono); font-size: 13px; font-weight: 500; }
+    .card h3 { color: var(--text); }
+    .cap { margin-top: 14px; color: var(--muted); font-size: 14px; }
     .detail { margin-top: clamp(40px, 5vw, 64px); }
 
     /* ---------- charts ---------- */
     .charts { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
     .charts .panel { display: flex; flex-direction: column; }
     .chart { padding: 24px 24px 26px; flex: 1; }
-    .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 22px; color: var(--muted); font-size: 13.5px; font-weight: 500; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 22px; color: var(--muted); font-size: 14px; font-weight: 500; }
     .legend span { display: inline-flex; align-items: center; }
     .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; }
-    .k1 { background: rgba(47, 124, 246, .3); }
-    .k2 { background: var(--heading); }
+    .k1 { background: rgba(242, 65, 12, .3); }
+    .k2 { background: var(--text); }
     .bars { display: grid; gap: 20px; }
     .bar-group { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px; align-items: center; }
-    .bar-group > span { color: var(--text); font-family: var(--mono); font-size: 12.5px; }
+    .bar-group > span { color: var(--text); font-family: var(--mono); font-size: 13px; }
     .bar-stack { display: grid; gap: 5px; }
-    .bar { position: relative; height: 24px; border-radius: 7px; background: #eef2f7; overflow: hidden; }
+    .bar { position: relative; height: 24px; border-radius: 7px; background: var(--sunk); overflow: hidden; }
     .bar i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 7px; transition: width 1.2s cubic-bezier(.2, .7, .1, 1); }
-    .bar b { position: absolute; top: 50%; left: 8px; transform: translateY(-50%); color: var(--text); font-family: var(--mono); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; transition: left 1.2s cubic-bezier(.2, .7, .1, 1); }
+    .bar b { position: absolute; top: 50%; left: 8px; transform: translateY(-50%); color: var(--text); font-family: var(--mono); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; transition: left 1.2s cubic-bezier(.2, .7, .1, 1); }
     .bar b.end { left: auto !important; right: 8px; color: #fff; }
     .bar b.inside { left: auto !important; right: calc(100% - var(--w) + 8px); }
     .in .bar i { width: var(--w); }
@@ -119,72 +99,44 @@
     .econ p.stat-l { max-width: 44ch; font-size: 15px; }
 
     /* ---------- terminal (index.html .term) ---------- */
-    .panel.term { align-self: start; border-color: #1c2c45; background: #0b1628; box-shadow: var(--shadow-lg); }
-    .term .fig { align-items: center; border-bottom-color: #1c2c45; color: #7f93ad; font-family: var(--mono); font-size: 12px; font-weight: 400; }
-    .term .fig span:first-child::before { content: ""; display: inline-block; width: 10px; height: 10px; margin: 0 42px 0 0; border-radius: 50%; background: #263852; box-shadow: 16px 0 0 #263852, 32px 0 0 #263852; vertical-align: -1px; }
-    .term .fig span:last-child { padding: 1px 9px; border-radius: 999px; background: rgba(185, 255, 120, .1); color: var(--lime); font-size: 11px; }
-    .term .code { background: transparent; color: #c7d3e3; font-size: 12.5px; }
-    .term .code .k { color: #9ad1ff; }
-    .term .code .s { color: var(--lime); }
-    .term figcaption { padding: 12px 16px; border-top: 1px solid #1c2c45; color: #8fa3bd; font-size: 13px; }
-    .term figcaption code { border-color: #1c2c45; background: #13233b; color: #dbe5f1; }
+    .panel.term { align-self: start; border-color: var(--night-line); background: var(--night); box-shadow: var(--shadow-lg); }
+    .term .fig { align-items: center; border-bottom-color: var(--night-line); color: var(--muted); font-family: var(--mono); font-size: 13px; font-weight: 400; }
+    .term .fig span:first-child::before { content: ""; display: inline-block; width: 10px; height: 10px; margin: 0 42px 0 0; border-radius: 50%; background: var(--night-line); box-shadow: 16px 0 0 var(--night-line), 32px 0 0 var(--night-line); vertical-align: -1px; }
+    .term .fig span:last-child { padding: 1px 9px; border-radius: 6px; background: rgba(242, 65, 12, .1); color: var(--hot); font-size: 14px; }
+    .term .code { background: transparent; color: var(--night-text); font-size: 14px; }
+    .term .code .k { color: #ff9a6e; }
+    .term .code .s { color: var(--hot); }
+    .term figcaption { padding: 12px 16px; border-top: 1px solid var(--night-line); color: var(--night-muted); font-size: 14px; }
+    .term figcaption code { border-color: var(--night-line); background: var(--night-2); color: var(--night-text); }
 
     /* ---------- footnotes ---------- */
-    .notes { margin-top: clamp(48px, 6vw, 72px); padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
-    .notes h3 { margin-bottom: 12px; color: var(--text); font-size: 14px; font-weight: 600; }
-    .notes ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 13.5px; line-height: 1.6; max-width: 80ch; }
+    .notes { margin-top: clamp(48px, 6vw, 72px); padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sunk); }
+    .notes h3 { margin-bottom: 12px; color: var(--text); font-size: 14px; font-weight: 500; }
+    .notes ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 80ch; }
     .notes li + li { margin-top: 8px; }
-    .notes li::marker { color: var(--heading); font-family: var(--mono); font-size: 12px; }
-    .notes a { color: var(--blue); }
+    .notes li::marker { color: var(--text); font-family: var(--mono); font-size: 13px; }
+    .notes a { color: var(--hot); }
     .cta-wrap { padding-bottom: clamp(72px, 9vw, 128px); }
 
     /* ---------- chip illustration (navy package, lime signal) ---------- */
-    .chip-stage { position: relative; aspect-ratio: 1; perspective: 1400px; display: grid; place-items: center; }
-    .chip-tilt { position: relative; width: 82%; aspect-ratio: 1; transform-style: preserve-3d; transform: rotateX(var(--rx, 52deg)) rotateZ(var(--rz, -38deg)); transition: transform .5s cubic-bezier(.2, .7, .1, 1); }
-    .chip-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-    .chip-shadow { position: absolute; inset: 6%; transform: translateZ(-60px); background: rgba(0, 0, 0, .75); filter: blur(30px); }
-    .chip-lid { position: absolute; left: 27.5%; top: 27.5%; width: 45%; aspect-ratio: 1; transform: translateZ(var(--lift, 90px)); transition: transform .8s cubic-bezier(.2, .7, .1, 1); filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .55)); }
-    .chip-lid svg { width: 100%; height: 100%; }
-    .chip-stage:hover .chip-lid { --lift: 140px; }
-    .lid-t { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; fill: #06122a; font-weight: 600; }
-    .lid-s { font-family: var(--mono); font-size: 7px; letter-spacing: .16em; fill: #334457; }
-    .chip-lbl { font-family: var(--mono); font-size: 7px; letter-spacing: .14em; fill: rgba(199, 211, 227, .75); }
-    .traces-live path { stroke-dasharray: 14 400; stroke-dashoffset: 14; animation: flow 3.6s linear infinite; animation-delay: var(--dl); filter: drop-shadow(0 0 3px #b9ff78); }
-    @keyframes flow { to { stroke-dashoffset: -400; } }
-    .mm-glow { animation: mm 2.4s ease-in-out infinite; }
-    @keyframes mm { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
-    .log-rows rect { animation: log 2s steps(1) infinite; }
-    .log-rows rect:nth-child(2n) { animation-delay: .5s; }
-    .log-rows rect:nth-child(3n) { animation-delay: 1s; }
-    @keyframes log { 50% { opacity: .25; } }
-    .seq-run { animation: seq 1.8s steps(6) infinite; }
-    @keyframes seq { to { transform: translateX(96px); } }
-    .chip-caption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; color: #8fa3bd; font-size: 13px; }
 
     @media (prefers-reduced-motion: reduce) {
-      .traces-live path, .mm-glow, .log-rows rect, .seq-run { animation: none; }
       .bar i, .bar b, .chip-tilt, .chip-lid { transition: none; }
     }
     @media (max-width: 1080px) {
       .charts { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 960px) {
-      .hero-grid, .intro, .split { grid-template-columns: minmax(0, 1fr); }
-      .stage .chip-stage { max-width: 520px; }
+      .intro, .split { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 600px) {
-      .hero-grid { padding-top: 116px; }
       .bar-group { grid-template-columns: minmax(0, 1fr); gap: 8px; }
       .chart { padding: 20px 16px 22px; }
       .card .idx { margin-bottom: 20px; }
-      .stage { border-radius: 20px; }
-      .stage .fig { font-size: 12px; }
-      .hero .page-meta { gap: 6px; }
       .specs.grid.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .specs .card { padding: 16px 14px; }
-      .specs .card .k { margin-bottom: 10px; }
       .specs .stat-n { font-size: 26px; }
-      .specs .stat-l { font-size: 13px; }
+      .specs .stat-l { font-size: 14px; }
       .notes { padding: 18px; }
     }
   </style>
@@ -225,7 +177,7 @@
         <a href="/exact-core.html" aria-current="page">Exact Core</a>
         <a href="/cask-q.html">Research</a>
         <a href="/team.html">Company</a>
-        <a class="btn solid sm nav-cta" href="/#join">Get early access</a>
+        <a class="btn solid sm nav-cta" href="/account.html">Get started</a>
       </nav>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </div>
@@ -233,12 +185,13 @@
   <!-- /chrome:nav -->
 
   <main id="content">
-    <header class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
+    <header class="page-head night" data-scene3d="die">
+      <div class="stage" aria-hidden="true"></div>
+      <div><div class="wrap">
+        <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>Exact Core</span></nav>
           <p class="eyebrow">Announcement · Hardware · Open source</p>
-          <h1 class="display">Introducing TDCC Exact Core</h1>
+          <h1 class="display">Exact Core. A chip you can check.</h1>
           <p class="lede">An AI chip whose every answer anyone can re-check, and a Solana market to rent it.</p>
           <div class="actions">
             <a class="btn solid" href="https://github.com/anilyagiz/tdcc-exact-core" target="_blank" rel="noreferrer">View on GitHub</a>
@@ -246,76 +199,9 @@
           </div>
           <div class="page-meta"><span>EC-01</span><span>Kintex-7 xc7k480t</span><span>Built on openTPU</span></div>
         </div>
-        <div class="stage">
-          <div class="fig"><span>TDCC Exact Core · <b>EC-01</b></span><span>Illustration</span></div>
-          <div class="chip-stage" id="chip-stage">
-            <div class="chip-tilt" id="chip-tilt">
-              <div class="chip-shadow"></div>
-              <svg class="chip-svg" viewBox="0 0 400 400" role="img" aria-labelledby="chip-svg-title">
-                <title id="chip-svg-title">TDCC Exact Core package with matrix unit, vector unit, trace log, and sequencer</title>
-                <defs>
-                  <linearGradient id="sub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13233b"/><stop offset="1" stop-color="#07111f"/></linearGradient>
-                  <linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c3150"/><stop offset=".5" stop-color="#0b1628"/><stop offset="1" stop-color="#16294a"/></linearGradient>
-                  <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#dfe7f0"/><stop offset="1" stop-color="#9fb0c4"/></linearGradient>
-                  <pattern id="cells" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="none"/><rect x="1" y="1" width="6" height="6" fill="rgba(156,192,250,.16)"/></pattern>
-                  <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="1" fill="rgba(156,192,250,.2)"/></pattern>
-                </defs>
-                <!-- substrate -->
-                <rect x="20" y="20" width="360" height="360" rx="18" fill="url(#sub)" stroke="rgba(156,192,250,.3)"/>
-                <g fill="#8fa3bd" opacity=".85">
-                  <g id="pins-top"><rect x="44" y="24" width="6" height="10" rx="1"/><rect x="62" y="24" width="6" height="10" rx="1"/><rect x="80" y="24" width="6" height="10" rx="1"/><rect x="98" y="24" width="6" height="10" rx="1"/><rect x="116" y="24" width="6" height="10" rx="1"/><rect x="134" y="24" width="6" height="10" rx="1"/><rect x="152" y="24" width="6" height="10" rx="1"/><rect x="170" y="24" width="6" height="10" rx="1"/><rect x="188" y="24" width="6" height="10" rx="1"/><rect x="206" y="24" width="6" height="10" rx="1"/><rect x="224" y="24" width="6" height="10" rx="1"/><rect x="242" y="24" width="6" height="10" rx="1"/><rect x="260" y="24" width="6" height="10" rx="1"/><rect x="278" y="24" width="6" height="10" rx="1"/><rect x="296" y="24" width="6" height="10" rx="1"/><rect x="314" y="24" width="6" height="10" rx="1"/><rect x="332" y="24" width="6" height="10" rx="1"/><rect x="350" y="24" width="6" height="10" rx="1"/></g>
-                  <use href="#pins-top" transform="translate(0 342)"/>
-                  <use href="#pins-top" transform="rotate(90 200 200)"/>
-                  <use href="#pins-top" transform="rotate(-90 200 200)"/>
-                </g>
-                <!-- traces from die to pins -->
-                <g class="traces" fill="none" stroke="rgba(156,192,250,.24)" stroke-width="1">
-                  <path d="M120 120 L60 60 L60 34"/><path d="M280 120 L340 60 L340 34"/><path d="M120 280 L60 340 L60 366"/><path d="M280 280 L340 340 L340 366"/>
-                  <path d="M150 110 V34"/><path d="M200 110 V34"/><path d="M250 110 V34"/>
-                  <path d="M150 290 V366"/><path d="M200 290 V366"/><path d="M250 290 V366"/>
-                  <path d="M110 150 H34"/><path d="M110 200 H34"/><path d="M110 250 H34"/>
-                  <path d="M290 150 H366"/><path d="M290 200 H366"/><path d="M290 250 H366"/>
-                </g>
-                <g class="traces-live" fill="none" stroke="#b9ff78" stroke-width="1.6" stroke-linecap="round">
-                  <path d="M200 110 V34" style="--dl:0s"/><path d="M110 200 H34" style="--dl:.7s"/><path d="M290 250 H366" style="--dl:1.3s"/><path d="M250 290 V366" style="--dl:1.9s"/><path d="M120 120 L60 60 L60 34" style="--dl:2.4s"/><path d="M280 280 L340 340 L340 366" style="--dl:3s"/>
-                </g>
-                <!-- die -->
-                <rect x="104" y="104" width="192" height="192" rx="6" fill="url(#die)" stroke="rgba(199,211,227,.45)"/>
-                <!-- matrix unit -->
-                <rect x="116" y="116" width="104" height="104" rx="3" fill="url(#cells)" stroke="rgba(156,192,250,.42)"/>
-                <rect class="mm-glow" x="116" y="116" width="104" height="104" rx="3" fill="rgba(185,255,120,.1)"/>
-                <text x="120" y="232" class="chip-lbl">MATRIX · INT8</text>
-                <!-- vector unit -->
-                <rect x="228" y="116" width="56" height="64" rx="3" fill="url(#lines)" stroke="rgba(156,192,250,.42)"/>
-                <text x="231" y="190" class="chip-lbl">VECTOR</text>
-                <!-- trace log -->
-                <rect x="228" y="196" width="56" height="88" rx="3" fill="rgba(185,255,120,.08)" stroke="rgba(185,255,120,.55)"/>
-                <g class="log-rows" fill="rgba(185,255,120,.7)"><rect x="234" y="204" width="44" height="2"/><rect x="234" y="211" width="36" height="2"/><rect x="234" y="218" width="40" height="2"/><rect x="234" y="225" width="30" height="2"/><rect x="234" y="232" width="44" height="2"/><rect x="234" y="239" width="26" height="2"/><rect x="234" y="246" width="38" height="2"/><rect x="234" y="253" width="42" height="2"/></g>
-                <text x="231" y="278" class="chip-lbl" fill="rgba(185,255,120,.9)">TRACE</text>
-                <!-- sequencer + dma -->
-                <rect x="116" y="240" width="104" height="44" rx="3" fill="none" stroke="rgba(156,192,250,.42)"/>
-                <g fill="rgba(156,192,250,.45)"><rect x="124" y="250" width="10" height="10"/><rect x="140" y="250" width="10" height="10"/><rect x="156" y="250" width="10" height="10"/><rect x="172" y="250" width="10" height="10"/><rect x="188" y="250" width="10" height="10"/><rect x="204" y="250" width="10" height="10"/></g>
-                <rect class="seq-run" x="124" y="250" width="10" height="10" fill="#b9ff78"/>
-                <text x="120" y="278" class="chip-lbl">SEQ · DMA</text>
-              </svg>
-              <!-- lid / heat spreader, lifted -->
-              <div class="chip-lid">
-                <svg viewBox="0 0 180 180" aria-hidden="true">
-                  <rect x="1" y="1" width="178" height="178" rx="8" fill="url(#lid)" />
-                  <g transform="translate(46 38) scale(.74)" fill="none" stroke="#0e2e47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
-                    <path d="M9 70 H111 A15 15 0 0 0 95 47 A33 33 0 0 0 29 47 A17 17 0 0 0 9 70 Z"/>
-                    <path d="M62 14 V70 M62 14 C49 22 46 46 48 70 M62 14 C75 22 78 46 76 70 M38 26 Q62 31 86 26 M31 39 Q62 45 93 39 M29 54 Q62 60 95 54" stroke-width="1.4"/>
-                  </g>
-                  <text x="90" y="128" text-anchor="middle" class="lid-t">TDCC EXACT CORE</text>
-                  <text x="90" y="144" text-anchor="middle" class="lid-s">OPENTPU · BIT-EXACT</text>
-                  <text x="90" y="160" text-anchor="middle" class="lid-s">XC7K480T · EC-01</text>
-                </svg>
-              </div>
-            </div>
-            <div class="chip-caption"><span>Exact Core, exploded</span><span>Illustration</span></div>
-          </div>
-        </div>
-      </div>
+        </div></div>
+    </header>
+    <section class="specs-band" aria-label="Highlights">
       <div class="wrap">
         <div class="grid c4 specs reveal" aria-label="Highlights">
           <div class="card"><span class="k">Determinism</span><div class="stat-n">Bit-exact</div><p class="stat-l">The card produces the same tokens as its simulator</p></div>
@@ -324,7 +210,7 @@
           <div class="card"><span class="k">Overhead</span><div class="stat-n">+14%</div><p class="stat-l">Cost of the trace log on the simulator</p></div>
         </div>
       </div>
-    </header>
+    </section>
 
     <section class="section flush" aria-label="Overview">
       <div class="wrap intro reveal">
@@ -336,7 +222,7 @@
     <section class="section" id="why" aria-labelledby="why-h">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="eyebrow">01 · The problem</p><h2 class="h2" id="why-h">Why exact matters</h2></div>
+          <div><p class="eyebrow">The problem</p><h2 class="h2" id="why-h">Why exact matters</h2></div>
         </div>
         <div class="split">
           <div class="text">
@@ -351,7 +237,7 @@
     <section class="section" id="inside" aria-labelledby="inside-h">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="eyebrow">02 · Architecture</p><h2 class="h2" id="inside-h">What's inside</h2></div>
+          <div><p class="eyebrow">Architecture</p><h2 class="h2" id="inside-h">What's inside</h2></div>
           <p class="lede">Exact Core runs on a Kintex-7 FPGA PCIe card (Inspur YPCB-00338, xc7k480t, two DDR3 channels). The only change to the openTPU design is an observer hook that runs after every instruction.</p>
         </div>
         <figure class="mt-0" style="margin:0">
@@ -379,7 +265,7 @@
     <section class="section" id="performance" aria-labelledby="perf-h">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="eyebrow">03 · Measured on the card</p><h2 class="h2" id="perf-h">Performance</h2></div>
+          <div><p class="eyebrow">Measured on the card</p><h2 class="h2" id="perf-h">Performance</h2></div>
           <p class="lede">The design runs ten modern models with their real weights on the card, and the card's tokens match the simulator's bit for bit.<sup><a href="#fn1" id="r1" aria-label="Footnote 1">1</a></sup></p>
         </div>
         <div class="charts">
@@ -429,7 +315,7 @@
     <section class="section" id="how" aria-labelledby="how-h">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="eyebrow">04 · The market</p><h2 class="h2" id="how-h">How TDCC Exact works</h2></div>
+          <div><p class="eyebrow">The market</p><h2 class="h2" id="how-h">How TDCC Exact works</h2></div>
           <p class="lede">Compute runs off-chain. Money, proofs, and penalties live on Solana.</p>
         </div>
         <ol class="grid c4 reveal" style="list-style:none;margin:0;padding:0">
@@ -459,7 +345,7 @@
     <section class="section" id="try" aria-labelledby="try-h">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="eyebrow">05 · Ten seconds, no card</p><h2 class="h2" id="try-h">Try it</h2></div>
+          <div><p class="eyebrow">Ten seconds, no card</p><h2 class="h2" id="try-h">Try it</h2></div>
           <p class="lede">The demo runs on a laptop in about ten seconds using the built-in tiny model, with no card required. Provider A runs honestly; provider B skips layer 1 to save time.</p>
         </div>
         <figure class="panel term reveal" style="margin:0">
@@ -486,7 +372,7 @@
     <section class="section limits" id="limitations" aria-labelledby="lim-h">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="eyebrow">06 · Status</p><h2 class="h2" id="lim-h">Limitations</h2></div>
+          <div><p class="eyebrow">Status</p><h2 class="h2" id="lim-h">Limitations</h2></div>
           <p class="lede">We want to be precise about what is built today.</p>
         </div>
         <div class="table-wrap reveal">
@@ -508,7 +394,7 @@
     <section class="section" id="opentpu" aria-labelledby="otpu-h">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="eyebrow">07 · Upstream</p><h2 class="h2" id="otpu-h">Built on openTPU</h2></div>
+          <div><p class="eyebrow">Upstream</p><h2 class="h2" id="otpu-h">Built on openTPU</h2></div>
           <p class="lede">openTPU lives in one small repository you can read end to end: the hardware design in SystemVerilog, the instruction set, a bit-exact simulator, a kernel language and its compiler, and the host software that drives a real PCIe card. Exact Core keeps upstream's command and package names so that upstream improvements merge in cleanly. We're grateful to its authors.</p>
         </div>
         <div class="cta-band reveal">
@@ -536,7 +422,7 @@
       <div class="foot-grid">
         <div>
           <a class="brand" href="/" aria-label="TDCC home"><svg aria-hidden="true"><use href="#mark" /></svg><span class="brand-name">The Decentralized Compute Company</span></a>
-          <p class="about">A GPU marketplace, a job network that checks its own work, and Exact Core, an AI chip whose answers anyone can re-check.</p>
+          <p class="about">One account for AI compute: chat, an API, GPUs by the hour, and jobs that are checked before you pay.</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -551,27 +437,13 @@
           <ul><li><a href="https://x.com/computecompany" target="_blank" rel="noreferrer">X / @computecompany</a></li><li><a href="https://www.linkedin.com/in/anilyagiz/" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:anil@decentralizedcompute.company">Email</a></li><li><a href="https://github.com/anilyagiz/tdcc-exact-core" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="/feed.xml">RSS</a></li></ul>
         </div>
       </div>
-      <div class="wordmark" aria-hidden="true">decentralized compute</div>
       <div class="legal"><span>© 2026 The Decentralized Compute Company</span><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/facts.html">Facts</a></span></div>
     </div>
   </footer>
   <!-- /chrome:footer -->
 
-  <script>
-    // Chip illustration: tilt toward the pointer (skipped with reduced motion).
-    (() => {
-      const stage = document.getElementById('chip-stage'), tilt = document.getElementById('chip-tilt');
-      if (!stage || !tilt || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      stage.addEventListener('pointermove', (e) => {
-        const r = stage.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        tilt.style.setProperty('--rx', `${52 - y * 22}deg`);
-        tilt.style.setProperty('--rz', `${-38 + x * 28}deg`);
-      });
-      stage.addEventListener('pointerleave', () => { tilt.style.removeProperty('--rx'); tilt.style.removeProperty('--rz'); });
-    })();
-  </script>
   <script src="/js/market.js"></script>
   <script src="/js/site.js"></script>
+  <script src="/js/scene.js"></script>
 </body>
 </html>

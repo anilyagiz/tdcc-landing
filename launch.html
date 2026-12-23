@@ -3,53 +3,45 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#f1f3f3" />
   <meta name="color-scheme" content="light" />
   <title>Three launches in twelve days | TDCC</title>
-  <meta name="description" content="The TDCC rebrand is live today. The desktop apps become generally available on October 20, and the GPU marketplace opens to everyone on October 31." />
+  <meta name="description" content="The TDCC rebrand is live today. The Windows desktop app enters public beta, and the GPU marketplace opens to everyone on October 31." />
   <link rel="canonical" href="https://decentralizedcompute.company/launch.html" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="The Decentralized Compute Company" />
   <meta property="og:title" content="TDCC: three launches in twelve days" />
-  <meta property="og:description" content="Rebrand live today. Desktop apps GA on October 20. The GPU marketplace opens to everyone on October 31." />
+  <meta property="og:description" content="Rebrand live today. Windows desktop app in public beta. The GPU marketplace opens to everyone on October 31." />
   <meta property="og:url" content="https://decentralizedcompute.company/launch.html" />
-  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v2.jpg" />
+  <meta property="og:image" content="https://decentralizedcompute.company/assets/og-image-v4.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@computecompany" />
   <meta name="twitter:title" content="TDCC: three launches in twelve days" />
-  <meta name="twitter:description" content="Rebrand live today. Desktop apps GA on October 20. The GPU marketplace opens to everyone on October 31." />
-  <meta name="twitter:image" content="https://decentralizedcompute.company/assets/og-image-v2.jpg" />
+  <meta name="twitter:description" content="Rebrand live today. Windows desktop app in public beta. The GPU marketplace opens to everyone on October 31." />
+  <meta name="twitter:image" content="https://decentralizedcompute.company/assets/og-image-v4.jpg" />
   <link rel="stylesheet" href="/styles/site.css" />
   <link rel="stylesheet" href="/styles/motion.css" />
   <style>
     /* Header: the shared landscape page-head, with the network canvas on top */
-    .launch-head .net-stage { z-index: 0; }
-    .launch-head .net-stage canvas { opacity: .45; }
-    .launch-head .display { max-width: 14ch; }
-    .launch-head .display em { font-style: normal; color: var(--heading); }
-    .launch-head .eyebrow::before { content: none; }
-    .launch-head .eyebrow { padding: 5px 14px 5px 12px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 999px; background: rgba(255, 255, 255, .75); color: var(--body); box-shadow: var(--shadow); }
-    .launch-head .lede { margin-top: 24px; }
-    .launch-head .actions { margin-top: 32px; }
 
     /* Three launches as rounded cards */
     .timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .milestone { position: relative; display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 2.6vw, 32px); overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
+    .milestone { position: relative; display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 2.6vw, 32px); overflow: hidden; border-radius: 14px; background: var(--surface); }
     .milestone::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--line); }
-    .milestone.now::before { background: linear-gradient(90deg, var(--ok), #b9ff78); }
-    .milestone.next::before { background: linear-gradient(90deg, #2f7cf6, #9ad1ff); }
-    .milestone.soon::before { background: linear-gradient(90deg, #f59e0b, #fde2c3); }
-    .milestone.now { border-color: #c7f0d6; }
-    .milestone.next .tag { border-color: #d4e4fd; background: #eff6ff; color: #1d4ed8; }
-    .milestone.soon .tag { border-color: #fde2c3; background: #fff7ed; color: #b45309; }
-    .m-when { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 13.5px; font-weight: 500; }
+    .milestone.now::before { background: var(--hot); }
+    .milestone.next::before { background: var(--text); }
+    .milestone.soon::before { background: var(--line-2); }
+    .milestone.now { border-color: var(--ok-wash); }
+    .milestone.next .tag { border-color: var(--hot-wash); background: var(--hot-wash); color: var(--hot-ink); }
+    .milestone.soon .tag { border-color: var(--warn-wash); background: var(--warn-wash); color: var(--warn); }
+    .m-when { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; font-weight: 500; }
     .m-when b { font-weight: 500; }
-    .m-day { margin-top: 6px; font-family: var(--serif); font-weight: 700; font-size: clamp(56px, 6vw, 84px); line-height: .9; letter-spacing: -.03em; color: var(--heading); font-variant-numeric: tabular-nums; }
+    .m-day { margin-top: 6px; font-family: var(--sans); font-weight: 700; font-size: clamp(56px, 6vw, 84px); line-height: .9; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
     .m-day small { display: block; margin-top: 12px; color: var(--muted); font-family: var(--sans); font-size: 14px; font-weight: 500; letter-spacing: 0; }
-    .milestone h3 { margin-top: 6px; color: var(--text); font-size: clamp(20px, 1.9vw, 23px); font-weight: 600; line-height: 1.22; letter-spacing: -.02em; }
+    .milestone h3 { margin-top: 6px; color: var(--text); font-size: clamp(20px, 1.9vw, 23px); font-weight: 500; line-height: 1.22; letter-spacing: -.02em; }
     .milestone p { color: var(--body); font-size: 15px; }
-    .milestone ul { list-style: none; margin: 2px 0 0; padding: 14px 16px; display: grid; gap: 8px; border-radius: 14px; background: var(--panel); }
+    .milestone ul { list-style: none; margin: 2px 0 0; padding: 14px 16px; display: grid; gap: 8px; border-radius: 14px; background: var(--sunk); }
     .milestone li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; color: var(--body); font-size: 14px; }
     .milestone li::before { content: ""; width: 6px; height: 6px; margin: 8px 0 0 4px; border-radius: 50%; background: var(--text); opacity: .55; }
     .milestone .link { margin-top: auto; padding-top: 8px; }
@@ -57,17 +49,17 @@
 
     .countdown { display: inline-grid; grid-auto-flow: column; gap: 8px; margin-top: 4px; justify-content: start; }
     .countdown[hidden] { display: none; }
-    .countdown div { min-width: 68px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-align: center; }
-    .countdown b { display: block; color: var(--heading); font-family: var(--serif); font-size: 28px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-    .countdown span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .countdown div { min-width: 68px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--sunk); text-align: center; }
+    .countdown b { display: block; color: var(--text); font-family: var(--sans); font-size: 28px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+    .countdown span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; font-weight: 500; }
 
     /* $COMPUTE */
     .token { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
-    .token .h2 em { font-style: normal; color: var(--heading); }
+    .token .h2 em { font-style: normal; color: var(--text); }
     .token-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-    .token-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px 20px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow); color: var(--muted); font-size: 15px; }
-    .token-list span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--text); font-family: var(--mono); font-size: 12.5px; }
-    .token-list li:first-child span { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+    .token-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px 20px; border-radius: 14px; background: var(--surface); color: var(--muted); font-size: 15px; }
+    .token-list span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--sunk); border: 1px solid var(--line); color: var(--text); font-family: var(--mono); font-size: 13px; }
+    .token-list li:first-child span { background: var(--hot); border-color: var(--hot); color: var(--hot-ink); }
     .token-list b { display: block; margin-bottom: 2px; color: var(--text); font-size: 16px; font-weight: 600; }
     .token .callout { margin-top: 24px; }
     .token .callout a { text-decoration: underline; text-underline-offset: 3px; }
@@ -111,7 +103,7 @@
         <a href="/exact-core.html">Exact Core</a>
         <a href="/cask-q.html">Research</a>
         <a href="/team.html">Company</a>
-        <a class="btn solid sm nav-cta" href="/#join">Get early access</a>
+        <a class="btn solid sm nav-cta" href="/account.html">Get started</a>
       </nav>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
     </div>
@@ -119,18 +111,19 @@
   <!-- /chrome:nav -->
 
   <main id="content">
-    <header class="page-head launch-head">
-      <div class="net-stage" aria-hidden="true"><canvas data-network></canvas></div>
-      <div class="wrap" style="position:relative">
+    <header class="page-head night launch-head" data-scene3d="hall">
+      <div class="stage" aria-hidden="true"></div>
+      <div><div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>Announcement</span></nav>
         <p class="eyebrow"><span class="live-dot"></span>&nbsp; Announcement · October 19, 2026</p>
-        <h1 class="display">A new TDCC. Three launches in <em>twelve days.</em></h1>
-        <p class="lede">Today the rebrand is live. Tomorrow the TDCC desktop apps become generally available. On October 31 the GPU marketplace opens to everyone. One network, one account, and everything we have been building in public now ships.</p>
+        <h1 class="display long">A new TDCC. Three launches in <em>twelve days.</em></h1>
+        <p class="lede">Today the rebrand is live. The TDCC desktop app for Windows is in public beta. On October 31 the GPU marketplace opens to everyone. One network, one account, and everything we have been building in public now ships.</p>
         <div class="actions">
-          <a class="btn solid shine" href="/app.html#downloads">Get the desktop app</a>
+          <a class="btn solid" href="/app.html#downloads">Get the desktop app</a>
           <a class="btn" href="/marketplace.html">Preview the marketplace</a>
         </div>
       </div>
+    </div>
     </header>
 
     <section class="section flush" aria-labelledby="timeline-title">
@@ -158,9 +151,9 @@
           </article>
 
           <article class="milestone next reveal">
-            <div class="m-when"><span>02 · Tomorrow</span><b class="tag">GA</b></div>
+            <div class="m-when"><span>02 · Desktop</span><b class="tag">Beta</b></div>
             <div class="m-day">20<small>October · Tuesday</small></div>
-            <h3>Desktop apps go generally available.</h3>
+            <h3>The Windows desktop app is in public beta.</h3>
             <p>The TDCC desktop apps leave beta. Install them, connect your machine, and run the network from your own computer.</p>
             <ul>
               <li>Out of beta and ready for everyday use</li>
@@ -195,7 +188,7 @@
           <p class="eyebrow">$COMPUTE</p>
           <h2 class="h2" id="token-title">Every launch lands on the network <em>$COMPUTE</em> is built around.</h2>
           <p class="lede" style="margin-top:22px">$COMPUTE is the token of The Decentralized Compute Company. The site, the desktop apps, and the marketplace are not separate products: they are three doors into the same compute network.</p>
-          <div class="callout"><b>Stay safe</b>The only official $COMPUTE contract address is the one posted by <a href="https://x.com/computecompany" target="_blank" rel="noreferrer" style="color:var(--sand)">@computecompany</a>. TDCC will never DM you first or ask for your seed phrase. Nothing on this page is financial advice or an offer of any kind.</div>
+          <div class="callout"><b>Stay safe</b>The only official $COMPUTE contract address is the one posted by <a href="https://x.com/computecompany" target="_blank" rel="noreferrer" style="color:var(--text)">@computecompany</a>. TDCC will never DM you first or ask for your seed phrase. Nothing on this page is financial advice or an offer of any kind.</div>
         </div>
         <ol class="token-list reveal">
           <li><span>01</span><div><b>A brand built for scale</b>One identity for the company, the research, the chip, and the marketplace.</div></li>
@@ -228,7 +221,7 @@
       <div class="foot-grid">
         <div>
           <a class="brand" href="/" aria-label="TDCC home"><svg aria-hidden="true"><use href="#mark" /></svg><span class="brand-name">The Decentralized Compute Company</span></a>
-          <p class="about">A GPU marketplace, a job network that checks its own work, and Exact Core, an AI chip whose answers anyone can re-check.</p>
+          <p class="about">One account for AI compute: chat, an API, GPUs by the hour, and jobs that are checked before you pay.</p>
         </div>
         <div>
           <h4>Product</h4>
@@ -243,7 +236,6 @@
           <ul><li><a href="https://x.com/computecompany" target="_blank" rel="noreferrer">X / @computecompany</a></li><li><a href="https://www.linkedin.com/in/anilyagiz/" target="_blank" rel="noreferrer">LinkedIn</a></li><li><a href="mailto:anil@decentralizedcompute.company">Email</a></li><li><a href="https://github.com/anilyagiz/tdcc-exact-core" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="/feed.xml">RSS</a></li></ul>
         </div>
       </div>
-      <div class="wordmark" aria-hidden="true">decentralized compute</div>
       <div class="legal"><span>© 2026 The Decentralized Compute Company</span><span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/facts.html">Facts</a></span></div>
     </div>
   </footer>
@@ -267,5 +259,6 @@
       if (tick()) setInterval(tick, 30000);
     })();
   </script>
+  <script src="/js/scene.js"></script>
 </body>
 </html>

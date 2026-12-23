@@ -2,6 +2,7 @@
 // menu, the nav background once the page scrolls, .reveal entrances, and the
 // active entry in a .toc table of contents.
 (() => {
+  document.documentElement.classList.add('js');
   const nav = document.querySelector('.nav');
   const btn = document.getElementById('menu-btn');
   const links = document.getElementById('nav-links');

@@ -1,257 +1,67 @@
-// Home page motion: the live console in the hero, the chat and job-flow demos,
-// the bento tiles, the network mosaic, count-ups, the swapping CTA word and the
-// Exact Core terminal. The markup already holds every final state, so with
-// reduced motion (or without JS) the page simply shows it; each scene only runs
-// while it is on screen.
+// Home page: the working product views (rental request, chat, job, earnings) and
+// the scroll-driven pieces around them. The dot-matrix scenes are js/scene.js.
 (() => {
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const $ = (id) => document.getElementById(id), all = (s, r = document) => [...r.querySelectorAll(s)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const fill = (el) => el.style.setProperty('--f', ((el.value - el.min) / (el.max - el.min)) * 100 + '%');
+  const seen = (el, fn, opt) => { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); fn(e.target); } }), opt || { threshold: 0.2 }); io.observe(el); };
+  all('.rise').forEach((el) => seen(el, (t) => t.classList.add('in'), { threshold: 0.12 }));
 
-  // The network mosaic is drawn for everyone; only its flicker is motion.
-  const mosaic = $('#mosaic');
-  if (mosaic) {
-    mosaic.innerHTML = Array.from({ length: 32 * 5 }, () => {
-      const r = Math.random();
-      return `<span class="${r < 0.42 ? 'on' : r < 0.6 ? 'dc' : ''}"></span>`;
-    }).join('');
+  // ---------- rental request: a rehearsal, nothing is sent ----------
+  const ticket = $('ticket');
+  if (ticket) {
+    const h = $('t-h'), RATE = 2.1, say = ['Draft', 'Requested', 'Accepted', 'Running'], go = ['Try a request', 'Asking the host', 'Opening the machine', 'Start again']; let timers = [];
+    const step = (n) => { ticket.dataset.step = n; $('t-state').textContent = say[n]; $('t-go').firstElementChild.textContent = go[n]; };
+    const sum = () => { $('t-sum').textContent = '$' + (h.value * RATE).toFixed(2); $('t-hours').textContent = h.value; fill(h); };
+    const reset = () => { timers.forEach(clearTimeout); timers = []; step(0); };
+    h.addEventListener('input', () => { sum(); if (ticket.dataset.step !== '0') reset(); });
+    const seg = all('.seg button', ticket), pick = (b) => { seg.forEach((x) => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; }); $('t-line').textContent = b.dataset.line; };
+    seg.forEach((b, i) => { b.addEventListener('click', () => pick(b)); b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const n = seg[(i + d + seg.length) % seg.length]; pick(n); n.focus(); } }); });
+    ticket.addEventListener('submit', (e) => { e.preventDefault(); if (ticket.dataset.step !== '0') return reset(); step(1); timers = [setTimeout(() => step(2), 1300), setTimeout(() => step(3), 2500)]; });
+    pick(seg[0]); sum();
   }
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const money = (n, d = 2) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-
-  // A scene is an async loop that runs while its element is visible. `wait`
-  // rejects once the scene is paused, which unwinds the loop; it restarts from
-  // the top the next time the element scrolls into view.
-  class Stop extends Error {}
-  function scene(el, run, { loop = true } = {}) {
-    if (!el) return;
-    let gen = 0, active = false, done = false;
-    const start = async () => {
-      if (active || done) return;
-      active = true;
-      const my = ++gen;
-      const wait = (ms) => new Promise((res, rej) => setTimeout(() => (my === gen && active ? res() : rej(new Stop())), ms));
-      try {
-        do { await run(wait); } while (loop && my === gen && active);
-        if (!loop) done = true;
-      } catch (e) { if (!(e instanceof Stop)) throw e; }
-      if (my === gen) active = false;
-    };
-    const stop = () => { active = false; gen++; };
-    new IntersectionObserver(([en]) => (en.isIntersecting && !document.hidden ? start() : stop()), { threshold: 0.25 }).observe(el);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stop();
-      else if (el.getBoundingClientRect().top < innerHeight && el.getBoundingClientRect().bottom > 0) start();
-    });
+  // ---------- chat: the answer arrives word by word, and so does the bill ----------
+  const answer = $('talk-a');
+  if (answer) {
+    const words = answer.textContent.split(' '); answer.innerHTML = words.map((w) => `<span class="${still ? '' : 'wait'}">${w}</span>`).join(' ');
+    const spans = all('span', answer), count = (n) => { $('talk-n').textContent = Math.round(n * 1.3) + ' tokens'; };
+    if (still) count(words.length); else seen(answer, () => { let i = 0; const next = () => { if (i >= spans.length) return; spans[i++].classList.remove('wait'); count(i); setTimeout(next, 45 + Math.random() * 60); }; setTimeout(next, 500); }, { threshold: 0.6 });
   }
 
-  const click = async (el, wait) => {
-    if (!el) return;
-    el.classList.remove('click'); void el.offsetWidth; el.classList.add('click');
-    await wait(450);
-    el.classList.remove('click');
+  // ---------- job: the record on the right follows the step on the left ----------
+  const steps = all('.steps li'), job = document.querySelector('.job'), rows = document.querySelector('.rows'); let at = 0, shown = 0, goal = 0;
+  const TOTAL = [0, 0, 1440, 2000];
+  const count = () => { shown += (goal - shown) * 0.08; if (Math.abs(goal - shown) < 1) shown = goal; rows.textContent = Math.round(shown).toLocaleString('en-US') + ' / 2,000'; if (shown !== goal) requestAnimationFrame(count); };
+  const creed = document.querySelector('[data-words]');
+  if (creed) creed.innerHTML = creed.textContent.split(' ').map((w) => `<span>${w}</span>`).join(' ');
+  const lit = creed ? all('span', creed) : []; let busy = false;
+  const scroll = () => {
+    busy = false; const H = innerHeight;
+    if (steps.length) { const line = H * (innerWidth < 900 ? 0.78 : 0.6); let n = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < line) n = i; }); if (n !== at) { at = n; job.dataset.step = n; steps.forEach((s, i) => s.classList.toggle('on', i === n)); goal = TOTAL[n]; count(); } }
+    if (lit.length && !still) { const r = creed.getBoundingClientRect(), k = clamp((H * 0.86 - r.top) / (H * 0.5)); lit.forEach((s, i) => s.style.setProperty('--o', clamp(k * (lit.length + 5) - i) .toFixed(2))); }
   };
+  addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(scroll); } }, { passive: true }); addEventListener('resize', scroll); scroll();
 
-  async function typeInto(el, text, wait, speed = 34) {
-    el.textContent = '';
-    const caret = document.createElement('span');
-    caret.className = 'caret';
-    for (const ch of text) {
-      el.textContent += ch;
-      el.appendChild(caret);
-      await wait(speed + Math.random() * 30);
-    }
-    return caret;
-  }
+  // ---------- four panels, one open ----------
+  const fan = all('.fan article');
+  fan.forEach((a) => a.querySelector('button').addEventListener('click', () => fan.forEach((x) => { x.classList.toggle('on', x === a); x.querySelector('button').setAttribute('aria-expanded', x === a); })));
 
-  // ---------- hero console: jobs move on, the balance goes down ----------
-  scene($('#hero-demo'), async (wait) => {
-    const root = $('#hero-demo');
-    const bal = $('[data-bal]', root), bar = $('.side-foot .bar i', root);
-    const step = $('[data-step]', root);
-    const ft = $('[data-job="ft"]', root), em = $('[data-job="em"]', root), ev = $('[data-job="ev"]', root), ch = $('[data-job="ch"]', root);
-    const running = $('[data-running]', root);
-    const set = (meta, cls, label, value) => {
-      const dot = $('.dot', meta);
-      dot.className = 'dot ' + cls; dot.textContent = label;
-      if (value !== undefined) $('.mono', meta).textContent = value;
-      meta.closest('.job').classList.remove('pop'); void meta.offsetWidth; meta.closest('.job').classList.add('pop');
+  // ---------- questions: one is always open ----------
+  const qs = all('.faq details');
+  qs.forEach((d) => d.querySelector('summary').addEventListener('click', (e) => { e.preventDefault(); if (innerWidth < 900 && d.open) { d.open = false; return; } qs.forEach((x) => { x.open = x === d; }); }));
+
+  // ---------- earnings ----------
+  const form = $('earn'), plot = $('plot');
+  if (form) {
+    const FEE = 0.1, DAYS = 30, [n, p, h] = ['e-n', 'e-p', 'e-h'].map($); // the fee is PLATFORM_FEE_BPS in wrangler.toml
+    plot.innerHTML = Array.from({ length: DAYS }, (_, i) => `<i style="--i:${i}"></i>`).join(''); const bars = all('i', plot);
+    const update = () => {
+      for (const el of [n, p, h]) { fill(el); el.parentElement.querySelector('output').textContent = el === p ? '$' + Number(p.value).toFixed(2) : el.value; }
+      const sum = n.value * p.value * h.value * DAYS * (1 - FEE); $('earn-sum').textContent = '$' + Math.round(sum).toLocaleString('en-US');
+      const top = 20 + 80 * Math.pow(sum / (8 * 10 * 24 * DAYS * (1 - FEE)), 0.26); bars.forEach((b, i) => b.style.setProperty('--h', (top * (i + 1) / DAYS).toFixed(1)));
     };
-    let balance = 18.42, steps = 1840, spent = 38.40, tok = 1.2, evc = 4.02;
-    set(em, 'wait', 'Requeued', '$3.10'); set(ev, 'run', 'Running', '$4.02');
-    for (let i = 0; i < 8; i++) {
-      await wait(1300);
-      steps += 40 + Math.floor(Math.random() * 30); spent += 0.62; tok += 0.03; balance -= 0.07 + Math.random() * 0.05;
-      step.textContent = steps.toLocaleString('en-US');
-      $('.mono', ft).textContent = `${money(spent)} / $120`;
-      $('.mono', ch).textContent = `${tok.toFixed(2)}M tok`;
-      bal.textContent = money(balance);
-      bar.style.width = `${Math.max(20, (balance / 30) * 100)}%`;
-      if (i === 2) { set(em, 'run', 'Running'); running.textContent = '8 running'; }
-      if (i === 4) { evc += 0.38; set(ev, 'ok', 'Accepted', money(evc)); running.textContent = '7 running'; }
-      if (i === 6) { set(em, 'ok', 'Accepted', '$3.42'); running.textContent = '6 running'; }
-    }
-    await wait(2200);
-  });
-
-  // ---------- chat: type, send, stream, charge ----------
-  scene($('#chat-demo'), async (wait) => {
-    const root = $('#chat-demo');
-    const chat = $('.chat', root), composer = $('.composer', root), typed = $('.typed', composer), send = $('.send', composer);
-    const bal = $('[data-bal]', root), req = $('[data-req]', root), tokEl = $('[data-tok]', root), spentEl = $('[data-spent]', root);
-    const prompts = [
-      ['Write a Python function that retries a request with exponential backoff.',
-       'Here is a small helper using time.sleep that doubles the wait after each failure and gives up after five tries…', 612, 0.0019],
-      ['Summarize this changelog in three bullet points for the release email.',
-       'Sure. The release adds marketplace rentals, signs every access grant, and ships the CLI for Linux ARM64…', 438, 0.0013],
-      ['Translate “your balance is running low” into Turkish and German.',
-       'Turkish: “Bakiyeniz azalıyor.” German: “Ihr Guthaben wird knapp.”', 186, 0.0006],
-    ];
-    let balance = 4.9981, requests = 1284, tokens = 2.41, spent = 3.62;
-    for (const [q, a, t, cost] of prompts) {
-      chat.innerHTML = '';
-      composer.classList.add('has-text');
-      const caret = await typeInto(typed, q, wait);
-      await wait(350);
-      await click(send, wait);
-      caret.remove();
-      typed.textContent = 'Message TDCC Chat…'; composer.classList.remove('has-text');
-      const user = document.createElement('div'); user.className = 'msg user pop'; user.textContent = q; chat.appendChild(user);
-      await wait(500);
-      const bot = document.createElement('div'); bot.className = 'msg bot pop streaming'; chat.appendChild(bot);
-      for (const word of a.split(' ')) { bot.textContent += (bot.textContent ? ' ' : '') + word; await wait(55 + Math.random() * 50); }
-      bot.classList.remove('streaming');
-      const c = document.createElement('div'); c.className = 'cost pop';
-      c.innerHTML = `<span>${t} tokens</span><span>·</span><b>−$${cost.toFixed(4)}</b>`;
-      chat.appendChild(c);
-      balance -= cost; requests += 1; tokens += t / 1e6; spent += cost;
-      bal.textContent = '$' + balance.toFixed(4);
-      req.textContent = requests.toLocaleString('en-US');
-      tokEl.textContent = tokens.toFixed(2) + 'M';
-      spentEl.textContent = money(spent);
-      await wait(2600);
-    }
-  });
-
-  // ---------- job flow: submit → match → run → verify ----------
-  scene($('#flow-demo'), async (wait) => {
-    const root = $('#flow-demo');
-    const nodes = $$(':scope > .node', root), wires = $$(':scope > .wire', root);
-    const [pass, fail] = $$('.branch .node', root);
-    const runChip = $('.chip', nodes[2]);
-    const reset = () => { root.classList.add('playing'); $$('.node', root).forEach((n) => n.classList.remove('lit', 'done', 'lose')); };
-    reset();
-    for (let i = 0; i < nodes.length; i++) {
-      nodes[i].classList.add('lit');
-      if (i === 2 && runChip) for (let s = 1800; s <= 3000; s += 300) { runChip.textContent = `step ${s}`; await wait(260); }
-      else await wait(900);
-      nodes[i].classList.replace('lit', 'done');
-      if (wires[i]) { wires[i].classList.remove('go'); void wires[i].offsetWidth; wires[i].classList.add('go'); await wait(560); }
-    }
-    pass.classList.add('lit'); fail.classList.add('lose');
-    await click(pass, wait);
-    await wait(1800);
-    root.classList.remove('playing');
-    if (runChip) runChip.textContent = 'step 1840';
-    $$('.node', root).forEach((n) => n.classList.remove('lit', 'done', 'lose'));
-    await wait(1400);
-  });
-
-  // ---------- bento: receipt checks, top-up, requeue timeline, chart ----------
-  scene($('#receipt'), async (wait) => {
-    const root = $('#receipt'), rows = $$('.lrow', root);
-    root.classList.add('playing'); rows.forEach((r) => r.classList.remove('on'));
-    for (const r of rows) { await wait(650); r.classList.add('on'); }
-    await wait(400); root.classList.remove('playing');
-    await wait(3200);
-  });
-
-  scene($('#topup'), async (wait) => {
-    const opts = $$('#topup span'), go = $('#topup-go');
-    for (const pick of [0, 2, 1]) {
-      await wait(1100);
-      opts.forEach((o, i) => o.classList.toggle('on', i === pick));
-      await click(opts[pick], wait);
-    }
-    await wait(500);
-    await click(go, wait);
-    go.classList.add('ok'); go.textContent = 'Added $20 ✓';
-    await wait(1800);
-    go.classList.remove('ok'); go.textContent = 'Continue';
-  });
-
-  scene($('#tl'), async (wait) => {
-    const root = $('#tl'), rows = $$(':scope > div', root);
-    root.classList.add('playing'); rows.forEach((r) => r.classList.remove('on'));
-    for (const r of rows) { await wait(r.classList.contains('re') ? 1100 : 700); r.classList.add('on'); }
-    await wait(500); root.classList.remove('playing');
-    await wait(3000);
-  });
-
-  scene($('#spark'), async (wait) => {
-    const root = $('#spark'), bars = $$('i', root);
-    bars.forEach((b, i) => b.style.setProperty('--i', i));
-    root.classList.add('pre'); void root.offsetWidth;
-    await wait(50); root.classList.remove('pre');
-    await wait(1400);
-    bars.forEach((b) => b.style.setProperty('--i', 0));
-    // New day comes in on the right; the oldest drops off.
-    const heights = bars.map((b) => parseFloat(b.style.height));
-    for (let k = 0; k < 6; k++) {
-      await wait(1500);
-      heights.shift(); heights.push(Math.min(100, Math.max(40, heights[heights.length - 1] + (Math.random() * 18 - 7))));
-      bars.forEach((b, i) => { b.style.height = heights[i] + '%'; });
-    }
-  });
-
-  // ---------- network mosaic ----------
-  if (mosaic) {
-    const cells = $$('span', mosaic);
-    scene(mosaic, async (wait) => {
-      for (let i = 0; i < 12; i++) {
-        await wait(220);
-        const c = cells[Math.floor(Math.random() * cells.length)];
-        const next = c.classList.contains('hot') ? 'on' : Math.random() < 0.35 ? 'hot' : Math.random() < 0.6 ? 'on' : '';
-        c.className = next;
-      }
-    });
-  }
-
-  // ---------- count-ups ----------
-  $$('[data-count]').forEach((el) => scene(el, async (wait) => {
-    const to = parseFloat(el.dataset.count), dec = String(el.dataset.count).includes('.') ? 1 : 0, fmt = el.dataset.fmt;
-    const t0 = performance.now(), dur = 1100;
-    for (;;) {
-      const p = Math.min(1, (performance.now() - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt.replace('{n}', (to * e).toFixed(dec));
-      if (p === 1) break;
-      await wait(16);
-    }
-  }, { loop: false }));
-
-  // ---------- swapping word in the CTA ----------
-  const swap = $('.swap');
-  if (swap) scene(swap, async (wait) => {
-    for (const w of swap.dataset.words.split(',')) {
-      await wait(2000);
-      swap.classList.add('out'); await wait(300);
-      swap.textContent = w; swap.classList.remove('out');
-    }
-  });
-
-  // ---------- Exact Core terminal ----------
-  const term = $('#term');
-  if (term) {
-    // Wrap each line so it can appear on its own.
-    term.innerHTML = term.innerHTML.split('\n').map((l) => `<span class="line">${l || ' '}</span>`).join('');
-    const lines = $$('.line', term);
-    scene(term, async (wait) => {
-      term.classList.add('typing');
-      lines.forEach((l) => l.classList.remove('on'));
-      for (const l of lines) { await wait(/^\s*<span class="d">\d/.test(l.innerHTML) ? 420 : 240); l.classList.add('on'); }
-      await wait(300);
-      term.classList.remove('typing');
-    }, { loop: false });
+    form.addEventListener('input', update); form.addEventListener('submit', (e) => e.preventDefault()); update();
   }
 })();
